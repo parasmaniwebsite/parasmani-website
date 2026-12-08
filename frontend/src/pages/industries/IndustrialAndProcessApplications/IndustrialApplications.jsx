@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 
 // Asset Image Imports
-import ColdStorage from "../../../assets/industries/IndustrialAndProcessApplications/coldStorage.png";
-import FoodBeverage  from "../../../assets/industries/IndustrialAndProcessApplications/foodBeverage.png";
-import LifeSciences from "../../../assets/industries/IndustrialAndProcessApplications/life.png";
-import ProcessIndustrial from "../../../assets/industries/IndustrialAndProcessApplications/process.png";
-import Infrastructure from "../../../assets/industries/IndustrialAndProcessApplications/infrastructure.png";
+import ColdStorage from "../../../assets/industries/IndustrialAndProcessApplications/coldStorage.webp";
+import FoodBeverage  from "../../../assets/industries/IndustrialAndProcessApplications/foodBeverage.webp";
+import LifeSciences from "../../../assets/industries/IndustrialAndProcessApplications/life.webp";
+import ProcessIndustrial from "../../../assets/industries/IndustrialAndProcessApplications/process.webp";
+import Infrastructure from "../../../assets/industries/IndustrialAndProcessApplications/infrastructure.webp";
 
 /**
  * Reusable Functional Sub-Component for individual Grid Cards

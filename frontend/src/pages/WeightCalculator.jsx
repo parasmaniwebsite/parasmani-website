@@ -1,8 +1,8 @@
 import { useMemo, useState, useEffect } from "react";
 import { Trash2, Check } from "lucide-react";
-import heroMobileImg from "../assets/tools/weightCalHero.png";
-import heroImg from '../assets/tools/weightCalHero.jpeg'
-import pdfLogo from "../assets/products/sct/availableBrandNew1.png"; // Imported logo asset
+import heroMobileImg from "../assets/tools/weightCalHero-png.webp";
+import heroImg from '../assets/tools/weightCalHero-jpeg.webp'
+import pdfLogo from "../assets/products/sct/availableBrandNew1.webp"; // Imported logo asset
 import { FaWhatsapp } from "react-icons/fa";
 import { FiMessageSquare } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";

@@ -2,9 +2,9 @@ import React from "react";
 
 import { LuMapPin, LuMail } from "react-icons/lu";
 import { FiPhone } from "react-icons/fi";
-import logoWhite from "../assets/footer/logo_white.png";
-import certIcons from "../assets/footer/certIcons.png";
-import footerArt from "../assets/footer/footer_piping_art.png";
+import logoWhite from "../assets/footer/logo_white.webp";
+import certIcons from "../assets/footer/certIcons.webp";
+import footerArt from "../assets/footer/footer_piping_art.webp";
 
 import { FaFacebook } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa";

@@ -1,6 +1,6 @@
 import React from 'react';
-import heroImg from "../../assets/tools/pressureCalHero.jpeg";
-import heroMobileImg from '../../assets/tools/pressureCalHero.png'
+import heroImg from "../../assets/tools/pressureCalHero-jpeg.webp";
+import heroMobileImg from '../../assets/tools/pressureCalHero-png.webp'
 /**
  * Decorative top banner. The reference design shows a photographic strip of
  * a pressure gauge and coiled copper pipe. We use a CSS gradient backdrop

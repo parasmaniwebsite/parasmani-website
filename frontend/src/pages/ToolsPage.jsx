@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import heroBg from "../assets/tools/dashboard/img1.png";
-import imgWeight from "../assets/tools/dashboard/img2.png";
-import imgPressure from "../assets/tools/dashboard/img3.png";
-import imgEstimator from "../assets/tools/dashboard/img4.png";
-import imgConverter from "../assets/tools/dashboard/img5.png";
+import heroBg from "../assets/tools/dashboard/img1.webp";
+import imgWeight from "../assets/tools/dashboard/img2.webp";
+import imgPressure from "../assets/tools/dashboard/img3.webp";
+import imgEstimator from "../assets/tools/dashboard/img4.webp";
+import imgConverter from "../assets/tools/dashboard/img5.webp";
 
 // Per-tool line icons (reproduced from the source design)
 const ICONS = {

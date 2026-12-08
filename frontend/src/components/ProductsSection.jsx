@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { GoArrowRight } from "react-icons/go";
-import straightTubes from "../assets/homePage/straight-tubes.png";
-import copperPipes2 from "../assets/homePage/SCT-BLUE-Photoroom.png";
-// import copperPipes2 from "../assets/homePage/sct-outline-3.png";
-import pancakeCoils from "../assets/homePage/pancake-coils.png";
-import copperFittings from "../assets/homePage/copper-fittings.png";
-import copperFittings2 from "../assets/homePage/CF-BLUE-Photoroom.png";
-import copperCoil2 from "../assets/homePage/PC-BLUE-Photoroom.png";
+import straightTubes from "../assets/homePage/straight-tubes.webp";
+import copperPipes2 from "../assets/homePage/SCT-BLUE-Photoroom.webp";
+// import copperPipes2 from "../assets/homePage/sct-outline-3.webp";
+import pancakeCoils from "../assets/homePage/pancake-coils.webp";
+import copperFittings from "../assets/homePage/copper-fittings.webp";
+import copperFittings2 from "../assets/homePage/CF-BLUE-Photoroom.webp";
+import copperCoil2 from "../assets/homePage/PC-BLUE-Photoroom.webp";
 import { useNavigate } from "react-router-dom";
 import AskAISection from "./AskAISection";
 

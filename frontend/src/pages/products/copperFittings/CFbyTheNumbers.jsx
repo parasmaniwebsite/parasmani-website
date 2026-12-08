@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 // Trimmed variants: the originals carry large transparent margins that make
 // object-contain letterbox the subject down to a fraction of the frame.
-import od from "../../../assets/products/copperFitting/specificationImg1Trim.png";
-import wallthickness from "../../../assets/products/copperFitting/specificationImg2Trim.png";
-import standardlength from "../../../assets/products/copperFitting/specificationImg4Trim.png";
-import temper from "../../../assets/products/copperFitting/specificationImg3Trim.png";
+import od from "../../../assets/products/copperFitting/specificationImg1Trim.webp";
+import wallthickness from "../../../assets/products/copperFitting/specificationImg2Trim.webp";
+import standardlength from "../../../assets/products/copperFitting/specificationImg4Trim.webp";
+import temper from "../../../assets/products/copperFitting/specificationImg3Trim.webp";
 
 export default function CFbyTheNumbers() {
   const [activeTab, setActiveTab] = useState('od');

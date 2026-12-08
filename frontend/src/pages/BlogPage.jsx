@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../utils/serviceAPI";
 
-import heroImg from "../assets/blogs/heroImg.png";
+import heroImg from "../assets/blogs/heroImg.webp";
 
 const backendURL = import.meta.env.VITE_BACKEND_URI;
 

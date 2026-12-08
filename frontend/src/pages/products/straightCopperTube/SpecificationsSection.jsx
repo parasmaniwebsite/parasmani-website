@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 // Alpha-trimmed copy: the padded original is ~92% transparent, which would make
 // the OD view stretch empty space instead of the pipe itself.
-import copperTube1 from "../../../assets/products/sct/copperPipeTrim.png";
-import copperTube3 from "../../../assets/products/sct/copperPipeTrim.png";
-import copperTube4 from "../../../assets/products/copperFitting/copperPipe4.png";
+import copperTube1 from "../../../assets/products/sct/copperPipeTrim.webp";
+import copperTube3 from "../../../assets/products/sct/copperPipeTrim.webp";
+import copperTube4 from "../../../assets/products/copperFitting/copperPipe4.webp";
 
 // The length slider opens on the 3000 mm standard length. Starting it at 50%
 // instead put it at the midpoint of the 300-6000 range, which is 3150 mm.

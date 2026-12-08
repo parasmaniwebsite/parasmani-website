@@ -1,7 +1,7 @@
 
 
 import React from 'react';
-import section2 from "../../../assets/industries/IndustrialAndProcessApplications/section2.png";
+import section2 from "../../../assets/industries/IndustrialAndProcessApplications/section2.webp";
 
 // Reusable Feature Block Component
 const FeatureBlock = ({ label, value, description }) => {

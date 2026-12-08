@@ -2,22 +2,22 @@ import React, { useState } from "react";
 import AvailableBrands from "../../components/AvailableBrands";
 
 // Given Assets Imports
-import heroImg from "../../assets/products/copperFitting/heroImg.png";
-import fittingType1 from "../../assets/products/copperFitting/fittingType1.png";
-import fittingType2 from "../../assets/products/copperFitting/fittingType2.png";
-import fittingType3 from "../../assets/products/copperFitting/fittingType3.png";
+import heroImg from "../../assets/products/copperFitting/heroImg.webp";
+import fittingType1 from "../../assets/products/copperFitting/fittingType1.webp";
+import fittingType2 from "../../assets/products/copperFitting/fittingType2.webp";
+import fittingType3 from "../../assets/products/copperFitting/fittingType3.webp";
 
-import packagingBigImg1 from "../../assets/products/copperFitting/packagingBigImg1.png";
-import packagingBigImg2 from "../../assets/products/copperFitting/packagingBigImg2.png";
-import packagingBigImg3 from "../../assets/products/copperFitting/packagingBigImg3.png";
+import packagingBigImg1 from "../../assets/products/copperFitting/packagingBigImg1.webp";
+import packagingBigImg2 from "../../assets/products/copperFitting/packagingBigImg2.webp";
+import packagingBigImg3 from "../../assets/products/copperFitting/packagingBigImg3.webp";
 
 import packagingImg1 from "../../assets/products/copperFitting/packagingImg1.svg";
 import packagingImg2 from "../../assets/products/copperFitting/packagingImg2.svg";
 import packagingImg3 from "../../assets/products/copperFitting/packagingImg3.svg";
 
-import fromParasManiImg1 from "../../assets/products/copperFitting/fromParasManiImg1.png";
-import fromParasManiImg2 from "../../assets/products/copperFitting/fromParasManiImg2.png";
-import bottomImg from "../../assets/products/copperFitting/bottomImg.png";
+import fromParasManiImg1 from "../../assets/products/copperFitting/fromParasManiImg1.webp";
+import fromParasManiImg2 from "../../assets/products/copperFitting/fromParasManiImg2.webp";
+import bottomImg from "../../assets/products/copperFitting/bottomImg.webp";
 import FittingTypesSection from "./copperFittings/FittingTypesSection";
 
 import CFAPplicationSection from "./copperFittings/CFApplicationSection";

@@ -1,6 +1,6 @@
-import kFlexLogo from "../assets/hvac/kflex.png";
-import refronLogo from "../assets/hvac/refron.png";
-import activeLogo from "../assets/hvac/active.png";
+import kFlexLogo from "../assets/hvac/kflex.webp";
+import refronLogo from "../assets/hvac/refron.webp";
+import activeLogo from "../assets/hvac/active.webp";
 
 const HVACSolutions = () => {
   const partners = [

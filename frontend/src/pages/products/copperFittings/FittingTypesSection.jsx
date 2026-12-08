@@ -5,12 +5,12 @@ import { motion } from 'framer-motion';
 // Card width (342px) + flex gap (24px) = per-card slide step.
 const CARD_STEP = 342 + 24;
 
-import fittingType1 from "../../../assets/products/copperFitting/fittingType1White.png";
-import fittingType2 from "../../../assets/products/copperFitting/fittingType2White.png";
-import fittingType3 from "../../../assets/products/copperFitting/fittingType3White.png";
-import fittingType4 from "../../../assets/products/copperFitting/fittingType4White.png"; // Note: Swap with coupling png if needed!
-import fittingType5 from "../../../assets/products/copperFitting/SCR-20260608-trgiWhite.png";
-import fittingType6 from "../../../assets/products/copperFitting/SCR-20260608-trojWhite.png";
+import fittingType1 from "../../../assets/products/copperFitting/fittingType1White.webp";
+import fittingType2 from "../../../assets/products/copperFitting/fittingType2White.webp";
+import fittingType3 from "../../../assets/products/copperFitting/fittingType3White.webp";
+import fittingType4 from "../../../assets/products/copperFitting/fittingType4White.webp"; // Note: Swap with coupling png if needed!
+import fittingType5 from "../../../assets/products/copperFitting/SCR-20260608-trgiWhite.webp";
+import fittingType6 from "../../../assets/products/copperFitting/SCR-20260608-trojWhite.webp";
 import { useNavigate } from 'react-router-dom';
 
 export default function FittingTypesSection() {

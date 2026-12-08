@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 
-import approvalDownload from "../assets/about/approval NIDJ.png";
+import approvalDownload from "../assets/about/approval NIDJ.webp";
 
-import isoCertificate1 from "../assets/certifications/isoCertificate1.png";
-import isoCertificate2 from "../assets/certifications/isoCertificate2.png";
-import BIScertificate from "../assets/certifications/BIScertificate.png";
+import isoCertificate1 from "../assets/certifications/isoCertificate1.webp";
+import isoCertificate2 from "../assets/certifications/isoCertificate2.webp";
+import BIScertificate from "../assets/certifications/BIScertificate.webp";
 import { useNavigate } from "react-router-dom";
 
 // Approval and VRF brand logos resolve by filename instead of individual

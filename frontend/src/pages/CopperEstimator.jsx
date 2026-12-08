@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { jsPDF } from "jspdf";
 import { FaWhatsapp } from "react-icons/fa";
 import api from "../utils/serviceAPI";
-import heroImg from "../assets/tools/copperEstimator/estimator-hero.png";
+import heroImg from "../assets/tools/copperEstimator/estimator-hero.webp";
 
 /* ────────────────────────────────────────────────────────────
    HVAC Copper Estimator — cloned from the standalone mock.

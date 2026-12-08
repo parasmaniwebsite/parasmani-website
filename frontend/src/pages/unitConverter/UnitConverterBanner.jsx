@@ -1,4 +1,4 @@
-import heroBg from "../../assets/tools/unitConverter/heroBg.png";
+import heroBg from "../../assets/tools/unitConverter/heroBg.webp";
 
 /**
  * Hero for the Unit Converter — same design and typography as the other tool

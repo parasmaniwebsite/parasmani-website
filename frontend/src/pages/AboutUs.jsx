@@ -3,13 +3,13 @@ import { motion } from "framer-motion";
 
 import BrandsServed from "../components/BrandsServed";
 
-import brand1 from "../assets/parasmani-logo.png";
-import brand2 from "../assets/about/parasmaniabt2.png";
-import down1 from "../assets/about/left.png";
-import down2 from "../assets/about/right.png";
-import factory from "../assets/about/factory.png";
-import built1 from "../assets/Built/build1.png";
-import built2 from "../assets/Built/build2.png";
+import brand1 from "../assets/parasmani-logo.webp";
+import brand2 from "../assets/about/parasmaniabt2.webp";
+import down1 from "../assets/about/left.webp";
+import down2 from "../assets/about/right.webp";
+import factory from "../assets/about/factory.webp";
+import built1 from "../assets/Built/build1.webp";
+import built2 from "../assets/Built/build2.webp";
 import InfraStructureSection from "./about/InfraStructureSection";
 import ABoutPM from "./about/AboutPM";
 

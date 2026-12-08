@@ -1,13 +1,13 @@
 import React from 'react';
 
-import LGlogo from "../../../assets/industries/HVAC/LGlogo.png";
-import adaniLogo from "../../../assets/industries/HVAC/AdaniLogo.png";
-import SBIlogo from "../../../assets/industries/HVAC/SBIlogo.png";
-import DelhiMetroLogo from "../../../assets/industries/HVAC/DelhiMetroLogo.png";
-import HAIERlogo from "../../../assets/industries/HVAC/Hairelogo.png";
-import PanasonicLogo from "../../../assets/industries/HVAC/Panasonic.png";
-import IndianRailwaysLogo from "../../../assets/industries/HVAC/IndianRailwayLogo.png";
-import CSIRlogo from "../../../assets/industries/HVAC/CSIRlogo.png";
+import LGlogo from "../../../assets/industries/HVAC/LGlogo.webp";
+import adaniLogo from "../../../assets/industries/HVAC/AdaniLogo.webp";
+import SBIlogo from "../../../assets/industries/HVAC/SBIlogo.webp";
+import DelhiMetroLogo from "../../../assets/industries/HVAC/DelhiMetroLogo.webp";
+import HAIERlogo from "../../../assets/industries/HVAC/Hairelogo.webp";
+import PanasonicLogo from "../../../assets/industries/HVAC/Panasonic.webp";
+import IndianRailwaysLogo from "../../../assets/industries/HVAC/IndianRailwayLogo.webp";
+import CSIRlogo from "../../../assets/industries/HVAC/CSIRlogo.webp";
 import { useNavigate } from 'react-router-dom';
 
 const APPROVALS_DATA = [

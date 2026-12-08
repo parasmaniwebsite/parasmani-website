@@ -1,10 +1,10 @@
 import React from 'react';
 
 // Imported PNG assets as requested
-import GovtHospitalIcon from "../../../assets/industries/medicalGas/govtIcon.png";
-import MGPSSystemIcon from "../../../assets/industries/medicalGas/mgpsicon.png";
-import PrivateHospitalIcon from "../../../assets/industries/medicalGas/privateIcon.png";
-import PharmaIcon from "../../../assets/industries/medicalGas/pharmaIcon.png";
+import GovtHospitalIcon from "../../../assets/industries/medicalGas/govtIcon.webp";
+import MGPSSystemIcon from "../../../assets/industries/medicalGas/mgpsicon.webp";
+import PrivateHospitalIcon from "../../../assets/industries/medicalGas/privateIcon.webp";
+import PharmaIcon from "../../../assets/industries/medicalGas/pharmaIcon.webp";
 import { useNavigate } from 'react-router-dom';
 
 // ============================================================================
