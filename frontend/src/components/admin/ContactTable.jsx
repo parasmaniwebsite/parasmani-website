@@ -119,7 +119,7 @@ const WhatsAppButton = ({ contact, compact = false }) => {
   );
 };
 
-const SpamButton = ({ contact, onToggleSpam }) => (
+const SpamButton = ({ contact, onToggleSpam, compact = false }) => (
   <button
     type="button"
     onClick={() => onToggleSpam(contact._id, !contact.isSpam)}
@@ -131,7 +131,7 @@ const SpamButton = ({ contact, onToggleSpam }) => (
     title={contact.isSpam ? "Move back to enquiries" : "Move to spam"}
   >
     {contact.isSpam ? <ShieldCheck size={15} /> : <ShieldAlert size={15} />}
-    <span>{contact.isSpam ? "Not spam" : "Spam"}</span>
+    {!compact && <span>{contact.isSpam ? "Not spam" : "Spam"}</span>}
   </button>
 );
 
@@ -220,12 +220,12 @@ const ContactTable = ({
               />
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#F1F1F1] pt-4">
+            <div className="mt-4 flex flex-col gap-3 border-t border-[#F1F1F1] pt-4">
               <span className="text-[13px] text-[#6D7487]">
                 {formatDate(item.createdAt)}
               </span>
 
-              <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <WhatsAppButton contact={item} compact />
                 {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} />}
                 <button
@@ -260,11 +260,11 @@ const ContactTable = ({
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[60px]">#</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">NAME</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">PHONE</th>
-            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">EMAIL</th>
-            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] max-w-[320px]">MESSAGE</th>
+            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] min-w-[200px]">EMAIL</th>
+            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] min-w-[320px]">MESSAGE</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[160px]">STATUS</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">DATE</th>
-            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[260px] text-center">ACTION</th>
+            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[200px] text-center">ACTION</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-[#ECECEC]">
@@ -286,14 +286,14 @@ const ContactTable = ({
                     </a>
                   ) : "—"}
                 </td>
-                <td className="px-6 py-5 text-[14px] text-[#C27847] break-all">
+                <td className="px-6 py-5 text-[14px] text-[#C27847] [overflow-wrap:anywhere]">
                   {item.email ? (
                     <a href={`mailto:${item.email}`} className="hover:underline">
                       {item.email}
                     </a>
                   ) : "—"}
                 </td>
-                <td className="px-6 py-5 text-[14px] leading-[21px] text-[#5F6472] min-w-[280px] max-w-[420px] align-top">
+                <td className="px-6 py-5 text-[14px] leading-[21px] text-[#5F6472] min-w-[280px] max-w-[420px]">
                   <MessageText
                     text={item.message}
                     expanded={expanded.has(item._id)}
@@ -310,16 +310,15 @@ const ContactTable = ({
                   {formatDate(item.createdAt)}
                 </td>
                 <td className="px-6 py-5">
-                  <div className="flex flex-wrap items-center justify-center gap-2">
+                  <div className="flex flex-nowrap items-center justify-center gap-2">
                     <WhatsAppButton contact={item} compact />
-                    {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} />}
+                    {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} compact />}
                     <button
                       onClick={() => setViewing(item)}
                       className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-50 px-3 py-2 text-[13px] font-semibold text-[#141C3A] border border-[#E2E5EC] transition-all hover:bg-slate-100 active:scale-95"
                       title="View Enquiry"
                     >
                       <Eye size={15} />
-                      <span>View</span>
                     </button>
                     <button
                       onClick={() => onDelete(item._id)}
@@ -327,7 +326,6 @@ const ContactTable = ({
                       title="Delete Enquiry"
                     >
                       <Trash2 size={15} />
-                      <span>Delete</span>
                     </button>
                   </div>
                 </td>

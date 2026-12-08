@@ -236,14 +236,14 @@ const AdminContact = () => {
 
         <div className="mx-auto max-w-[1600px]">
           {/* OVERVIEW CARDS (spam excluded) */}
-          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+          <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:gap-6 xl:grid-cols-4">
             {metricCards.map(({ label, value, color, box, Icon }) => (
-              <div key={label} className="rounded-xl border border-[#ECECEC] bg-white p-6 shadow-sm flex items-start justify-between">
+              <div key={label} className="rounded-xl border border-[#ECECEC] bg-white p-4 sm:p-6 shadow-sm flex items-start justify-between">
                 <div>
-                  <div className="text-[13px] font-semibold tracking-wider text-[#8A8FA3] uppercase">{label}</div>
-                  <div className={`mt-2 text-[38px] font-bold leading-none ${color}`}>{value}</div>
+                  <div className="text-[11px] sm:text-[13px] font-semibold tracking-wider text-[#8A8FA3] uppercase">{label}</div>
+                  <div className={`mt-2 text-[28px] sm:text-[38px] font-bold leading-none ${color}`}>{value}</div>
                 </div>
-                <div className={`p-3 rounded-xl border ${box}`}>
+                <div className={`hidden sm:block p-3 rounded-xl border ${box}`}>
                   <Icon size={20} />
                 </div>
               </div>
