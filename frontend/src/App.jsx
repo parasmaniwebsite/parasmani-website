@@ -45,6 +45,7 @@ const AdminForgotPassword = lazy(() => import("./pages/admin/AdminForgotPassword
 const Dashboard = lazy(() => import("./pages/admin/Dashboard.jsx"));
 const Blogs = lazy(() => import("./pages/admin/Blogs.jsx"));
 const AdminContact = lazy(() => import("./pages/admin/AdminContact.jsx"));
+const SiteContent = lazy(() => import("./pages/admin/SiteContent.jsx"));
 import BlogPage from "./pages/BlogPage.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
@@ -171,6 +172,15 @@ const App = () => {
           element={
             <ProtectedRoute>
               <AdminContact />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/site-content"
+          element={
+            <ProtectedRoute>
+              <SiteContent />
             </ProtectedRoute>
           }
         />

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Newspaper, Mail, X } from "lucide-react";
+import { LayoutDashboard, Newspaper, Mail, Images, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const links = [
@@ -16,6 +16,11 @@ const links = [
     name: "Enquiries",
     path: "/admin/enquiries",
     icon: Mail,
+  },
+  {
+    name: "Site Content",
+    path: "/admin/site-content",
+    icon: Images,
   },
 ];
 

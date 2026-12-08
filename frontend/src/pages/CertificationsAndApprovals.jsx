@@ -3,10 +3,8 @@ import { jsPDF } from "jspdf";
 
 import approvalDownload from "../assets/about/approval NIDJ.webp";
 
-import isoCertificate1 from "../assets/certifications/isoCertificate1.webp";
-import isoCertificate2 from "../assets/certifications/isoCertificate2.webp";
-import BIScertificate from "../assets/certifications/BIScertificate.webp";
 import { useNavigate } from "react-router-dom";
+import useSiteContent from "../content/useSiteContent.js";
 
 // Approval and VRF brand logos resolve by filename instead of individual
 // imports, so adding an image to assets/certifications puts it on the page
@@ -79,36 +77,15 @@ const CertificatesAndApprovals = () => {
   const [activeTab, setActiveTab] = useState("Certificates");
     const navigate = useNavigate()
 
-  const certificatesData = [
-    {
-      id: 1,
-      type: "ISO Certificate",
-      title: "ISO 9001:2015",
-      issuer: "Certificate of Registration",
-      imgUrl: isoCertificate1,
-      isAvailable: true,
-    },
-    {
-      id: 2,
-      type: "ISO Certificate",
-      title: "ISO 9001:2015",
-      issuer: "Certificate of Registration",
-      imgUrl: isoCertificate2,
-      isAvailable: true,
-    },
-    {
-      id: 3,
-      type: "BIS Certificate",
-      title: "BUREAU OF INDIAN STANDARDS",
-      issuer: "CM/L - 7200083993",
-      imgUrl: BIScertificate,
-      isAvailable: true,
-    },
-    // 6 "Coming Soon" Slots to make it a perfect 9-card matrix
-    { id: 4, type: "Certification", title: "Coming Soon", isAvailable: false },
-    { id: 5, type: "Certification", title: "Coming Soon", isAvailable: false },
-    { id: 6, type: "Certification", title: "Coming Soon", isAvailable: false },
-  ];
+  // Six cards, editable from Admin → Site Content. A card only shows as a
+  // certificate once it has an image; otherwise it stays "Coming Soon".
+  const certificatesData = useSiteContent("certificates", "imgUrl").map(
+    (cert, index) => ({
+      ...cert,
+      id: cert.id ?? index + 1,
+      isAvailable: Boolean(cert.isAvailable && cert.imgUrl),
+    }),
+  );
 
   const approvalsLogos = APPROVAL_BRANDS.map((brand) => ({
     name: brand.name,
