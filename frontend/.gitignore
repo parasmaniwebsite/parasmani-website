@@ -27,3 +27,6 @@ dist-ssr
 node_modules
 dist
 build
+
+# Generated at build by scripts/generate-sitemap.js
+public/sitemap.xml
