@@ -16,9 +16,10 @@ import {
  * seo/pageMeta.js — that file keys on exact pathnames and a 404 can be any
  * path. React 19 hoists these into <head> the same way PageMeta's are.
  *
- * Note this is a soft 404: the SPA host rewrites every path to index.html, so
- * the response status is still 200. The noindex tag is what actually keeps a
- * mistyped URL out of the index.
+ * Unknown URLs get this page with a real 404 status: scripts/prerender.js
+ * writes it to dist/404.html, which Vercel serves for any path that matches no
+ * file or rewrite. In-app links to a missing route still land here client-side;
+ * the noindex tag covers that case.
  */
 
 const DESTINATIONS = [
@@ -57,7 +58,11 @@ const NotFound = () => {
   // throw them off it entirely. React Router stamps an incrementing `idx` on
   // history state, so a non-zero one means there is a real in-app entry
   // behind us. Read once — it cannot change while this page is mounted.
-  const [canGoBack] = useState(() => (window.history.state?.idx ?? 0) > 0);
+  // `typeof window` guard: this page is also rendered at build time into
+  // 404.html (scripts/prerender.js), where there is no window.
+  const [canGoBack] = useState(
+    () => typeof window !== "undefined" && (window.history.state?.idx ?? 0) > 0,
+  );
 
   return (
     <>

@@ -138,6 +138,11 @@ const CertificatesAndApprovals = () => {
   return (
     <div className="w-full bg-[#FAFAFA] selection:bg-[#C68344]/20 py-16 md:py-24 px-4 sm:px-6 lg:px-16 min-h-screen flex flex-col relative overflow-hidden">
       
+      {/* The page's one h1, for search engines and screen readers. Visually
+          hidden because the page was designed without a title; showing it
+          would be a design change. */}
+      <h1 className="sr-only">Certifications &amp; OEM Approvals</h1>
+
       {/* ================= HEADER CONTROLS NAVIGATION MATRIX ================= */}
       <div className="max-w-7xl mx-auto w-full flex flex-col md:flex-row flex-wrap items-center justify-between gap-6 md:gap-8 mb-16 md:mb-20">
         {/* min-w-0 so the heading wraps inside its share of the row instead of

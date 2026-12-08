@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, Calendar, Folder } from "lucide-react";
 import api from "../utils/serviceAPI"; // adjust path to match your configuration
 import { BRAND_SUFFIX, SITE_URL } from "../seo/pageMeta";
 import { buildArticleGraph } from "../seo/schema";
 import JsonLd from "../components/JsonLd";
+import { getPrerenderData } from "../seo/prerenderData";
 
 const checkerPattern = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3Crect x='40' y='40' width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3C/svg%3E`;
 
@@ -13,14 +14,26 @@ const backendURL = import.meta.env.VITE_BACKEND_URI;
 const BlogDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // A prerendered post page carries the post itself (seo/prerenderData.js), so
+  // it shows at once instead of a skeleton. It is still re-fetched below in
+  // case the post was edited after the last deploy.
+  const [seed] = useState(() => {
+    const embedded = getPrerenderData()?.blog;
+    return embedded && embedded.slug === slug ? embedded : null;
+  });
+  const [blog, setBlog] = useState(seed);
+  const [loading, setLoading] = useState(!seed);
   const [error, setError] = useState("");
+  // Slug of the post on screen, so a refresh of that same post never drops
+  // back to the skeleton or an error.
+  const shownSlug = useRef(seed ? slug : null);
 
   useEffect(() => {
+    const keepSeedOnError = shownSlug.current === slug;
+
     const fetchBlogDetail = async () => {
       try {
-        setLoading(true);
+        if (!keepSeedOnError) setLoading(true);
         setError("");
 
         // Dynamic endpoint parameter parsing
@@ -28,11 +41,14 @@ const BlogDetail = () => {
 
         if (response.data.success) {
           setBlog(response.data.blog);
-        } else {
+          shownSlug.current = slug;
+        } else if (!keepSeedOnError) {
           setError("Failed to load the article details.");
         }
       } catch (err) {
         console.error("Error fetching blog details:", err);
+        // The embedded copy is still a good page; don't swap it for an error.
+        if (keepSeedOnError) return;
         setError(
           err.response?.data?.message ||
             "The article you are looking for could not be retrieved.",

@@ -21,7 +21,11 @@ const Counter = ({ value }) => {
   const match = value.match(/[0-9]+(.*)/);
   const suffix = match ? match[1] : "";
 
-  const count = useMotionValue(0);
+  // Starts at 0 in the browser so it can count up. The build-time prerender
+  // (no window) writes the real figure, so crawlers read "35+", not "0+".
+  const count = useMotionValue(
+    typeof window === "undefined" ? numericTarget : 0,
+  );
   
   // FIX: Cast the rounded value explicitly to a String to ensure stable node updates
   const rounded = useTransform(count, (latest) => String(Math.round(latest)));
