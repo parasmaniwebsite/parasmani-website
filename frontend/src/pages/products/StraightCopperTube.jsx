@@ -16,15 +16,7 @@ import heroImg from "../../assets/products/sct/sct-hero-image.webp";
 import chooseRightForm1 from "../../assets/products/sct/chooseRightForm.webp";
 import chooseRightForm2 from "../../assets/products/sct/chooseRightForm2.webp";
 import chooseRightForm3 from "../../assets/products/sct/chooseRightForm3.webp";
-import packagingBigImg1 from "../../assets/products/sct/packagingBigImg.webp";
-import packagingBigImg2 from "../../assets/products/sct/packagingBigImg2.webp";
-import packagingBigImg3 from "../../assets/products/sct/packagingBigImg3.webp";
-import packagingBigImg4 from "../../assets/products/sct/packagingBigImg4.webp";
 
-import packaginImg1 from "../../assets/products/pancake/packagingImg1.svg";
-import packaginImg2 from "../../assets/products/pancake/packagingImg2.svg";
-import packaginImg3 from "../../assets/products/pancake/packagingImg3.svg";
-import packaginImg4 from "../../assets/products/pancake/packagingImg4.svg";
 
 import fromParasManiImg1 from "../../assets/products/sct/completeYourSystemImg1.webp";
 import fromParasManiImg2 from "../../assets/products/sct/completeYourSystemImg2.webp";
@@ -36,6 +28,7 @@ import PuritySection from "./straightCopperTube/PuritySection";
 import { motion, useScroll, useTransform } from "framer-motion";
 import ProductHeroActions from "../../components/ProductHeroActions";
 import { faqs } from "./straightCopperTube/faqData";
+import useSiteContent from "../../content/useSiteContent.js";
 
 /* Module scope and exported so seo/schema.js can emit these as FAQPage
    markup from the same array the accordion renders -- structured data must
@@ -80,32 +73,7 @@ const StraightCopperTube = () => {
         },
     };
 
-    const packingSteps = [
-        {
-            label: "Plastic End Caps",
-            desc: "Both ends sealed to prevent contamination and moisture ingress during transit and storage.",
-            icon: packaginImg1,
-            bigImage: packagingBigImg1,
-        },
-        {
-            label: "Dual Hologram Authentication",
-            desc: "Each pipe carries two holograms for brand authentication — eliminating counterfeit risk on site.",
-            icon: packaginImg2,
-            bigImage: packagingBigImg2,
-        },
-        {
-            label: "Four-Layer Protective Wrap",
-            desc: "Inner polythene wrap → protective cardboard layer → thick white plastic covering → outer polythene wrap. Surface arrives exactly as it left the factory.",
-            icon: packaginImg3,
-            bigImage: packagingBigImg3,
-        },
-        {
-            label: "Full Traceability Label",
-            desc: "Every bundle labelled with brand name, size, batch number, and complete pipe specifications — matching the ink stamp on every length.",
-            icon: packaginImg4,
-            bigImage: packagingBigImg4,
-        },
-    ];
+    const packingSteps = useSiteContent("packaging-sct", "bigImage");
 
     const tabs = [
         { id: "Hard", label: "Hard", short: "H" },

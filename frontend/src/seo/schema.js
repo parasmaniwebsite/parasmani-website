@@ -78,12 +78,13 @@ const absAsset = (value) => {
    One literal, used by both ORGANIZATION and LOCAL_BUSINESS, so the two can
    never drift apart. Transcribed from Footer.jsx.
 
-   NOTE FOR THE TEAM, NOT A CODE ISSUE: the Google Business Profile for this
-   plant currently reads "Mahavir Industries, 6/1, GIDC Umbergaon, Umargam".
-   The site and the profile disagree on the plot number and on the spelling of
-   the locality. Schema that contradicts a verified GBP weakens the local
-   entity rather than strengthening it. Whichever is correct, make the site,
-   the GBP, IndiaMART and every other listing say the same thing. */
+   Confirmed by the owner (Dec 2026): the one address is
+   "5/2, GIDC, Umbergaon, Valsad, Gujarat - 396171, India", under the name
+   "Parasmani Tubes Copper Pvt. Ltd.". The Mumbai office is virtual and is
+   deliberately not published. The Google Business Profile, IndiaMART and
+   other listings should say exactly the same; a profile reading
+   "Mahavir Industries, 6/1, GIDC Umbergaon" was reported earlier and weakens
+   the local entity until it matches. */
 const POSTAL_ADDRESS = {
   "@type": "PostalAddress",
   streetAddress: "5/2, GIDC, Umbergaon",

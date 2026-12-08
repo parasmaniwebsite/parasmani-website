@@ -3,14 +3,6 @@ import AvailableBrands from "../../components/AvailableBrands";
 
 // Production Asset Imports
 import heroImg from "../../assets/products/pancake/heroImg.webp";
-import packagingBigImg1 from "../../assets/products/pancake/packagingBigImg1.webp";
-import packagingBigImg2 from "../../assets/products/pancake/packagingBigImg2.webp";
-import packagingBigImg3 from "../../assets/products/pancake/packagingBigImg3.webp";
-import packagingBigImg4 from "../../assets/products/pancake/packagingBigImg4.webp";
-import packagingImg1 from "../../assets/products/pancake/packagingImg1.svg";
-import packagingImg2 from "../../assets/products/pancake/packagingImg2.svg";
-import packagingImg3 from "../../assets/products/pancake/packagingImg3.svg";
-import packagingImg4 from "../../assets/products/pancake/packagingImg4.svg";
 import fromParasManiImg1 from "../../assets/products/pancake/fromParasManiImg1.webp";
 import fromParasManiImg2 from "../../assets/products/pancake/fromParasManiImg2.webp";
 // Alpha-trimmed copy: the original is 2480x3508 with 1453px of transparent
@@ -32,6 +24,7 @@ import ISI from "../../assets/about/qualityAssurance/ISI.webp";
 import { useNavigate } from "react-router-dom";
 import ProductHeroActions from "../../components/ProductHeroActions";
 import { faqs } from "./pancake/faqData";
+import useSiteContent from "../../content/useSiteContent.js";
 
 /* Module scope and exported so seo/schema.js can emit these as FAQPage
    markup from the same array the accordion renders -- structured data must
@@ -72,32 +65,7 @@ const PancakeCoil = () => {
         },
     ];
 
-    const packingSteps = [
-        {
-            label: "Plastic End Caps",
-            desc: "Both ends sealed to prevent contamination and moisture ingress during transit and storage.",
-            icon: packagingImg1,
-            bigImage: packagingBigImg1,
-        },
-        {
-            label: "Dual Hologram Authentication",
-            desc: "Each coil carries two holograms and is clearly marked with brand name, size  and batch number for full on-site verfication",
-            icon: packagingImg2,
-            bigImage: packagingBigImg2,
-        },
-        {
-            label: "Four-Layer Protective Wrap",
-            desc: "Heavy-duty localized polymer skin bundling safeguards standard shipments against deep surface friction and abrasion scratches.",
-            icon: packagingImg3,
-            bigImage: packagingBigImg3,
-        },
-        {
-            label: "Full Traceability Label",
-            desc: "Laser-printed micro-identifiers containing unique mill metrics tracking metallurgical formulation history timelines.",
-            icon: packagingImg4,
-            bigImage: packagingBigImg4,
-        },
-    ];
+    const packingSteps = useSiteContent("packaging-pancake", "bigImage");
 
     const navigate = useNavigate();
 

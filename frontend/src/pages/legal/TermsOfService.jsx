@@ -10,7 +10,7 @@ const SECTIONS = [
     id: "introduction",
     heading: "Introduction",
     body: [
-      'Parasmani Tubes Copper Pvt. Ltd. ("Parasmani", "we", "us", or "our"), with its registered office at GIDC Umbergaon, Valsad, Gujarat, and a sales office in Mumbai, Maharashtra, India, operates the website parasmanicopper.com (the "Website").',
+      'Parasmani Tubes Copper Pvt. Ltd. ("Parasmani", "we", "us", or "our"), with its registered office at 5/2, GIDC, Umbergaon, Valsad, Gujarat - 396171, India, operates the website parasmanicopper.com (the "Website").',
       'By accessing or using the Website, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Website. These Terms should be read together with our Privacy Policy, which explains how we handle personal information, and any applicable Cookie Policy governing the use of cookies on the Website.',
     ],
   },

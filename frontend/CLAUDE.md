@@ -83,6 +83,10 @@ The one deliberate exception is the PDF export template in `pages/WeightCalculat
 
 Images in `src/assets` are WebP, at most 1920px wide (certificates kept at higher quality so their text stays sharp). The originals were PNG/JPEG of up to 8 MB each; they are still in git history. When adding a PNG or JPEG, run `node scripts/optimize-images.mjs` (dry run) and then `--write`: it converts new files, rewrites their imports and deletes the originals. It keeps a file as-is when the WebP would be larger (two small brand logos are PNG for that reason).
 
+## Admin-editable content
+
+The packaging steps (straight tube, pancake coil, fittings) and the six certificate cards are edited from Admin → Site Content. Their built-in text and images live in `src/content/siteContentDefaults.js`; the backend (`/api/content`) stores only the admin's overrides plus a dated change history, and `useSiteContent` merges them. Item counts are fixed and must match `SECTIONS` in `backend/src/controllers/siteContentController.js`. If the API is down the pages show the built-in content.
+
 ## Conventions
 
 Styling is Tailwind utilities written inline, heavily using arbitrary values for colours and spacing (`text-[#18234D]`, `rounded-[20px]`). There is no design-token layer beyond the fonts, and brand colours are repeated as literals — `#18234D`/`#19234D` navy, `#C68344`/`#BC6C3D` copper, `#C43A26` red.

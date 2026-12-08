@@ -262,7 +262,7 @@ const ToolsPage = () => {
             All calculations provided by these tools are for reference and
             estimation purposes only. Results should not be used as a substitute
             for professional engineering judgement or certified design
-            calculations. Parasmani Copper Pvt. Ltd. makes no warranty as to the
+            calculations. Parasmani Tubes Copper Pvt. Ltd. makes no warranty as to the
             accuracy or completeness of outputs. Always verify critical
             dimensions and pressures against applicable IS, ASTM, EN, JIS, or BS
             standards before use in actual projects.

@@ -11,6 +11,7 @@ import testRoute from "./routes/testRoute.js";
 import contactRoute from "./routes/contactRoute.js";
 import blogRoute from "./routes/blogRoute.js";
 import categoryRoutes from "./routes/categoryRoute.js";
+import siteContentRoute from "./routes/siteContentRoute.js";
 
 const app = express();
 
@@ -68,6 +69,8 @@ app.use("/api/contact", contactRoute);
 app.use("/api/blog", blogRoute);
 
 app.use("/api/category", categoryRoutes);
+
+app.use("/api/content", siteContentRoute);
 
 // Static Folder
 app.use("/uploads", express.static("src/uploads"));

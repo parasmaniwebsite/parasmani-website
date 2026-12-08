@@ -7,13 +7,7 @@ import fittingType1 from "../../assets/products/copperFitting/fittingType1.webp"
 import fittingType2 from "../../assets/products/copperFitting/fittingType2.webp";
 import fittingType3 from "../../assets/products/copperFitting/fittingType3.webp";
 
-import packagingBigImg1 from "../../assets/products/copperFitting/packagingBigImg1.webp";
-import packagingBigImg2 from "../../assets/products/copperFitting/packagingBigImg2.webp";
-import packagingBigImg3 from "../../assets/products/copperFitting/packagingBigImg3.webp";
 
-import packagingImg1 from "../../assets/products/copperFitting/packagingImg1.svg";
-import packagingImg2 from "../../assets/products/copperFitting/packagingImg2.svg";
-import packagingImg3 from "../../assets/products/copperFitting/packagingImg3.svg";
 
 import fromParasManiImg1 from "../../assets/products/copperFitting/fromParasManiImg1.webp";
 import fromParasManiImg2 from "../../assets/products/copperFitting/fromParasManiImg2.webp";
@@ -29,6 +23,7 @@ import { HiArrowNarrowRight } from "react-icons/hi";
 import { useNavigate } from "react-router-dom";
 import ProductHeroActions from "../../components/ProductHeroActions";
 import { faqs } from "./copperFittings/faqData";
+import useSiteContent from "../../content/useSiteContent.js";
 
 /* Module scope and exported so seo/schema.js can emit these as FAQPage
    markup from the same array the accordion renders -- structured data must
@@ -60,26 +55,7 @@ const CopperFittings = () => {
     },
   ];
 
-  const packingSteps = [
-    {
-      label: "Individually Bagged",
-      desc: "Each fitting type is sealed in its own plastic bag — keeping the surface clean and oxide-free from factory to installation, ready to braze straight from the pack.",
-      icon: packagingImg1,
-      bigImage: packagingBigImg1,
-    },
-    {
-      label: "Specification Label on Every Pack",
-      desc: "Each plastic bag carries a printed label with fitting type, size, alloy grade, and applicable standard — so every piece is identified before it reaches the joint.",
-      icon: packagingImg2,
-      bigImage: packagingBigImg2,
-    },
-    {
-      label: "Corrugated Box Packing",
-      desc: "Individually packed fittings are grouped by size and type into labelled corrugated boxes — easy to sort, count, and store on site with no mix-ups.",
-      icon: packagingImg3,
-      bigImage: packagingBigImg3,
-    },
-  ];
+  const packingSteps = useSiteContent("packaging-fittings", "bigImage");
 
 
   const systems = [
