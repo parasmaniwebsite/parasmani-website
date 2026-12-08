@@ -1,19 +1,20 @@
 import express from "express";
 import {
   getContent,
-  updateContentItem,
+  saveContentBatch,
   getContentHistory,
   restoreContentChange,
 } from "../controllers/siteContentController.js";
 import authMiddleware from "../middlewares/authMiddleware.js";
-import upload from "../middlewares/uploadMiddleware.js";
+import { contentUpload } from "../middlewares/uploadMiddleware.js";
+import { contentConfirmLimiter } from "../middlewares/rateLimiters.js";
 
 const router = express.Router();
 
 // ADMIN (declared before "/:key" so "history" is never read as a key)
-router.post("/history/:id/restore", authMiddleware, restoreContentChange);
+router.post("/history/:id/restore", authMiddleware, contentConfirmLimiter, restoreContentChange);
 router.get("/:key/history", authMiddleware, getContentHistory);
-router.put("/:key/:index", authMiddleware, upload.single("image"), updateContentItem);
+router.put("/:key", authMiddleware, contentConfirmLimiter, contentUpload.any(), saveContentBatch);
 
 // PUBLIC
 router.get("/:key", getContent);

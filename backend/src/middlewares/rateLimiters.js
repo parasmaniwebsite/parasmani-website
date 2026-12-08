@@ -72,3 +72,15 @@ export const contactLimiter = rateLimit({
   ...contactLimiterOptions,
   store: new MongoStore({ prefix: "contact" }),
 });
+
+
+// Password re-confirmation on Site Content saves and undo. Only failures
+// count, so normal editing is never slowed down.
+export const contentConfirmLimiter = rateLimit({
+  ...baseOptions,
+  store: new MongoStore({ prefix: "contentConfirm" }),
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  handler: tooMany("Too many wrong passwords. Please wait 15 minutes and try again."),
+});
