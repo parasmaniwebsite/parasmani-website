@@ -20,7 +20,7 @@ Plus three outside services the backend uses:
 |---|---|
 | **MongoDB** (database) | Stores blogs, blog categories, enquiries/leads, admin accounts, password-reset codes. |
 | **ImageKit** (image hosting) | Stores the pictures uploaded for blog posts. |
-| **Resend** (email sending) | Sends the "forgot password" code email to admins. |
+| **Resend** (email sending) | Sends the "forgot password" code email to admins, and the "New enquiry" alert to `LEAD_ALERT_EMAILS`. |
 
 Simple way to think about it:
 - Most of the site (product pages, industry pages, about, quality, downloads, calculators) is **fixed content** built into the frontend. Changing it means editing code.
@@ -193,7 +193,9 @@ Which websites may talk to the backend (set in `backend/src/app.js`): `www.paras
 
 ### Settings (secret keys) the backend needs
 
-Entered in Render → service → Environment. Never put real values in the code. Full list with explanations: `backend/.env.example`.
+> **Hosting check, 8 Dec 2026:** the live API at `api.parasmanicopper.com` answers from **Vercel** (response header `Server: Vercel`), not Render. Check the backend project's settings in Vercel first; the Render service at `parasmani.onrender.com` looks like a leftover and should be deleted if unused.
+
+Entered in the backend host's dashboard → Environment (Vercel now; Render before). Never put real values in the code. Full list with explanations: `backend/.env.example`.
 
 | Setting | Meaning |
 |---|---|
@@ -203,7 +205,8 @@ Entered in Render → service → Environment. Never put real values in the code
 | `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY`, `IMAGEKIT_URL_ENDPOINT` | Image hosting keys |
 | `RESEND_API_KEY`, `MAIL_FROM`, `APP_NAME` | Email sending |
 | `PORT` | Set automatically by Render |
-| `TRUST_PROXY` | Should be `1` on Render so rate-limiting sees real visitor addresses |
+| `TRUST_PROXY` | Should be `1` on Vercel/Render so rate-limiting sees real visitor addresses |
+| `LEAD_ALERT_EMAILS` | Who gets the "New enquiry" email, comma-separated (e.g. `sales@parasmanicopper.com,owner@…`). Empty = no alerts. Needs the Resend domain verified and `MAIL_FROM` on that domain. |
 
 Frontend has one setting: `VITE_BACKEND_URI` = backend address **without** `/api` at the end (e.g. `https://api.parasmanicopper.com`). Set in Vercel. (Note: `frontend/.env.example` wrongly shows `/api` at the end — don't copy that part.)
 
@@ -265,3 +268,12 @@ Blog posts (title, summary, content, category, order), blog categories, enquirie
 - Root folder has many older guide files (`README.md`, `QUICKSTART.md`, `SETUP.md`, `FIXES.md`, `COMPLETION_SUMMARY.md`, etc.) that may be out of date. This file and `frontend/CLAUDE.md` are the most current.
 - `backend/src/uploads/` contains leftover test images (WhatsApp photo, QR code) that can probably be removed.
 - One image file has an unusual name with a special space: `frontend/src/assets/products/copperFitting/Screenshot 2026-06-08 at 10.37.59 PM.png` — can cause trouble on Windows; worth renaming.
+
+
+## Enquiry spam filter and alerts (added Dec 2026)
+
+- Every enquiry is scored by `backend/src/utils/spam.js`. Junk (agencies, finance, crypto, link-stuffed, brass/scrap sellers) is **saved and tagged**, never deleted, and shows in the admin **Spam** tab without sending an alert. Edit the word lists at the top of that file to tune it; the admin can also click **Spam / Not spam** on any lead.
+- Bots that fill the hidden `website` field on the enquiry form get a normal "thank you" but nothing is saved.
+- One connection can send at most 5 enquiries per hour. Login and password-reset limits are stored in MongoDB (`ratelimits` collection) so they work on serverless hosting.
+- Real enquiries email everyone in `LEAD_ALERT_EMAILS`, with a one-tap WhatsApp button; replying to the email goes to the customer.
+- Backend tests: `cd backend && npm test` (uses a throwaway in-memory database, never the live one).

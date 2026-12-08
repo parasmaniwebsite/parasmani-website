@@ -17,12 +17,13 @@ const Dashboard = () => {
 
         const [blogsRes, contactsRes] = await Promise.all([
           api.get("/api/blog"),
-          api.get("/api/contact"),
+          // One row is enough: the response carries the totals.
+          api.get("/api/contact", { params: { limit: 1 } }),
         ]);
 
         setStats({
           totalBlogs: blogsRes.data.blogs?.length || 0,
-          totalEnquiries: contactsRes.data.contacts?.length || 0,
+          totalEnquiries: contactsRes.data.counts?.all ?? contactsRes.data.total ?? 0,
           adminUsers: 1,
         });
       } catch (error) {

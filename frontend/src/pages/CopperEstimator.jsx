@@ -513,6 +513,7 @@ const CopperEstimator = () => {
 
             await api.post("/api/contact", {
                 fullName: name,
+                countryCode: "91",
                 contactNumber: phone,
                 email: lead.email.trim() || undefined,
                 message: summary,

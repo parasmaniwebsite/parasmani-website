@@ -14,6 +14,9 @@ import {
   Wind,
   CalendarClock,
   Calculator,
+  MessageCircle,
+  ShieldAlert,
+  ShieldCheck,
 } from "lucide-react";
 
 /* Shared by the table and the detail modal, so a date or a status badge looks
@@ -58,6 +61,80 @@ const getBadgeColors = (status) => {
    that is not explicitly the estimator is treated as a plain enquiry. */
 const isEstimatorLead = (contact) => contact.source === "Project Estimator";
 
+/* Older leads were saved without a country code; those show as typed. */
+const phoneDisplay = (contact) =>
+  contact.countryCode
+    ? `+${contact.countryCode} ${contact.contactNumber || ""}`.trim()
+    : contact.contactNumber || "";
+
+/* Same rules as the alert email: digits only, no trunk zero, and the
+   country code (India by default) added unless the number already has it. */
+const whatsappHref = (contact) => {
+  const digits = String(contact.contactNumber || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (!digits) return null;
+  const code = String(contact.countryCode || "").replace(/\D/g, "") || "91";
+  const full = digits.startsWith(code) && digits.length > 10 ? digits : code + digits;
+  return `https://wa.me/${full}`;
+};
+
+const SpamReason = ({ contact }) =>
+  contact.isSpam ? (
+    <span
+      className="mt-1 block max-w-[220px] truncate rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-600"
+      title={contact.spamReason || "Spam"}
+    >
+      Spam · {contact.spamReason?.replace(/^Matched: /, "") || "flagged"}
+    </span>
+  ) : null;
+
+/* Message preview: three lines, click to read the whole thing in place. */
+const MessageText = ({ text, expanded, onToggle }) =>
+  text ? (
+    <button
+      type="button"
+      onClick={onToggle}
+      className={`w-full cursor-pointer text-left whitespace-pre-wrap break-words ${expanded ? "" : "line-clamp-3"}`}
+      title={expanded ? "Click to collapse" : "Click to read full message"}
+    >
+      {text}
+    </button>
+  ) : (
+    "—"
+  );
+
+const WhatsAppButton = ({ contact, compact = false }) => {
+  const href = whatsappHref(contact);
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-[13px] font-semibold text-green-700 transition-all hover:bg-green-100 active:scale-95"
+      title="Reply on WhatsApp"
+    >
+      <MessageCircle size={15} />
+      {!compact && <span>WhatsApp</span>}
+    </a>
+  );
+};
+
+const SpamButton = ({ contact, onToggleSpam, compact = false }) => (
+  <button
+    type="button"
+    onClick={() => onToggleSpam(contact._id, !contact.isSpam)}
+    className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-semibold transition-all active:scale-95 ${
+      contact.isSpam
+        ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+        : "border-[#E2E5EC] bg-white text-[#6D7487] hover:bg-slate-50"
+    }`}
+    title={contact.isSpam ? "Move back to enquiries" : "Move to spam"}
+  >
+    {contact.isSpam ? <ShieldCheck size={15} /> : <ShieldAlert size={15} />}
+    {!compact && <span>{contact.isSpam ? "Not spam" : "Spam"}</span>}
+  </button>
+);
+
 const SourceBadge = ({ contact }) =>
   isEstimatorLead(contact) ? (
     <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-[#F6EDE6] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#C27847] uppercase">
@@ -65,8 +142,27 @@ const SourceBadge = ({ contact }) =>
     </span>
   ) : null;
 
-const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
+const ContactTable = ({
+  contacts,
+  onStatusChange,
+  onDelete,
+  onToggleSpam,
+  total = contacts.length,
+  offset = 0,
+}) => {
   const [viewing, setViewing] = useState(null);
+  const [expanded, setExpanded] = useState(() => new Set());
+
+  const toggleExpanded = (id) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  // Numbered newest = highest, counting across pages.
+  const rowNumber = (index) => total - offset - index;
 
   return (
     <>
@@ -82,12 +178,13 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-[12px] font-medium text-[#8A8FA3]">
-                  #{contacts.length - index}
+                  #{rowNumber(index)}
                 </div>
                 <div className="mt-0.5 truncate text-[16px] font-semibold text-[#141C3A]">
                   {item.fullName || "—"}
                 </div>
                 <SourceBadge contact={item} />
+                <SpamReason contact={item} />
               </div>
 
               <StatusDropdown
@@ -99,10 +196,10 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
             <div className="mt-4 flex flex-col gap-1.5 text-[14px]">
               {item.contactNumber && (
                 <a
-                  href={`tel:${item.contactNumber}`}
+                  href={`tel:${phoneDisplay(item).replace(/ /g, "")}`}
                   className="font-medium text-[#C27847]"
                 >
-                  {item.contactNumber}
+                  {phoneDisplay(item)}
                 </a>
               )}
               {item.email && (
@@ -115,16 +212,22 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
               )}
             </div>
 
-            <p className="mt-3 line-clamp-2 text-[14px] leading-[21px] text-[#5F6472]">
-              {item.message || "—"}
-            </p>
+            <div className="mt-3 text-[14px] leading-[21px] text-[#5F6472]">
+              <MessageText
+                text={item.message}
+                expanded={expanded.has(item._id)}
+                onToggle={() => toggleExpanded(item._id)}
+              />
+            </div>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#F1F1F1] pt-4">
+            <div className="mt-4 flex flex-col gap-3 border-t border-[#F1F1F1] pt-4">
               <span className="text-[13px] text-[#6D7487]">
                 {formatDate(item.createdAt)}
               </span>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <WhatsAppButton contact={item} compact />
+                {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} />}
                 <button
                   onClick={() => setViewing(item)}
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E5EC] bg-slate-50 px-3 py-2 text-[13px] font-semibold text-[#141C3A] transition-all hover:bg-slate-100 active:scale-95"
@@ -157,8 +260,8 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[60px]">#</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">NAME</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">PHONE</th>
-            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">EMAIL</th>
-            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] max-w-[320px]">MESSAGE</th>
+            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] min-w-[200px]">EMAIL</th>
+            <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] min-w-[320px]">MESSAGE</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[160px]">STATUS</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">DATE</th>
             <th className="px-6 py-5 text-[14px] font-semibold text-[#141C3A] w-[200px] text-center">ACTION</th>
@@ -169,28 +272,33 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
             contacts.map((item, index) => (
               <tr key={item._id || index} className="hover:bg-[#FAFAFA] transition-colors">
                 <td className="px-6 py-5 text-[14px] text-[#6D7487]">
-                  {contacts.length - index}
+                  {rowNumber(index)}
                 </td>
                 <td className="px-6 py-5 text-[14px] font-semibold text-[#141C3A]">
                   <div>{item.fullName || "—"}</div>
                   <SourceBadge contact={item} />
+                  <SpamReason contact={item} />
                 </td>
                 <td className="px-6 py-5 text-[14px] text-[#C27847] font-medium whitespace-nowrap">
                   {item.contactNumber ? (
-                    <a href={`tel:${item.contactNumber}`} className="hover:underline">
-                      {item.contactNumber}
+                    <a href={`tel:${phoneDisplay(item).replace(/ /g, "")}`} className="hover:underline">
+                      {phoneDisplay(item)}
                     </a>
                   ) : "—"}
                 </td>
-                <td className="px-6 py-5 text-[14px] text-[#C27847] break-all">
+                <td className="px-6 py-5 text-[14px] text-[#C27847] [overflow-wrap:anywhere]">
                   {item.email ? (
                     <a href={`mailto:${item.email}`} className="hover:underline">
                       {item.email}
                     </a>
                   ) : "—"}
                 </td>
-                <td className="px-6 py-5 text-[14px] text-[#5F6472] max-w-[320px] truncate" title={item.message}>
-                  {item.message || "—"}
+                <td className="px-6 py-5 text-[14px] leading-[21px] text-[#5F6472] min-w-[280px] max-w-[420px]">
+                  <MessageText
+                    text={item.message}
+                    expanded={expanded.has(item._id)}
+                    onToggle={() => toggleExpanded(item._id)}
+                  />
                 </td>
                 <td className="px-6 py-5">
                   <StatusDropdown
@@ -202,14 +310,15 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
                   {formatDate(item.createdAt)}
                 </td>
                 <td className="px-6 py-5">
-                  <div className="flex items-center justify-center gap-2">
+                  <div className="flex flex-nowrap items-center justify-center gap-2">
+                    <WhatsAppButton contact={item} compact />
+                    {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} compact />}
                     <button
                       onClick={() => setViewing(item)}
                       className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-50 px-3 py-2 text-[13px] font-semibold text-[#141C3A] border border-[#E2E5EC] transition-all hover:bg-slate-100 active:scale-95"
                       title="View Enquiry"
                     >
                       <Eye size={15} />
-                      <span>View</span>
                     </button>
                     <button
                       onClick={() => onDelete(item._id)}
@@ -217,7 +326,6 @@ const ContactTable = ({ contacts, onStatusChange, onDelete }) => {
                       title="Delete Enquiry"
                     >
                       <Trash2 size={15} />
-                      <span>Delete</span>
                     </button>
                   </div>
                 </td>
@@ -274,8 +382,8 @@ const EnquiryModal = ({ contact, onClose }) => {
     {
       icon: Phone,
       label: "Phone",
-      value: contact.contactNumber,
-      href: contact.contactNumber ? `tel:${contact.contactNumber}` : null,
+      value: phoneDisplay(contact),
+      href: contact.contactNumber ? `tel:${phoneDisplay(contact).replace(/ /g, "")}` : null,
     },
     {
       icon: Mail,

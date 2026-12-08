@@ -283,6 +283,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     return true;
   };
 
+  const honeypotRef = useRef(null);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -296,6 +298,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
         contactNumber: formData.contactNumber.trim(),
         email: formData.email.trim(),
         message: formData.message.trim(),
+        // Hidden "website" field: people never see it, bots fill it in.
+        website: honeypotRef.current?.value || undefined,
       });
       setSuccess("Thank you! Your enquiry has been submitted successfully.");
       setFormData({ fullName: "", countryCode: "91", contactNumber: "", email: "", message: "" });
@@ -328,6 +332,13 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-8">
+        {/* Spam trap: off-screen and skipped by keyboard and screen readers. */}
+        <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+          <label>
+            Website
+            <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </label>
+        </div>
         {/* Full Name */}
         <div className="relative border-b border-gray-400/80 pb-2 group">
           <input

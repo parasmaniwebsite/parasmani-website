@@ -3,6 +3,7 @@ dotenv.config();
 
 import resend from "./resend.js";
 import { OTP_TTL_MS } from "./otp.js";
+import { buildLeadAlert } from "./leadFormat.js";
 
 const APP_NAME = process.env.APP_NAME || "Parasmani Copper";
 
@@ -19,7 +20,7 @@ const OTP_TTL_MINUTES = Math.round(OTP_TTL_MS / 60000);
  * so callers can decide whether a delivery failure should surface to the user.
  * Errors are logged here and never bubble the OTP into a log line.
  */
-const send = async ({ to, subject, html, text }) => {
+const send = async ({ to, subject, html, text, replyTo }) => {
   if (!resend) {
     console.warn(`Email skipped (no RESEND_API_KEY): "${subject}" to ${to}`);
     return false;
@@ -33,6 +34,7 @@ const send = async ({ to, subject, html, text }) => {
       subject,
       html,
       text,
+      ...(replyTo ? { replyTo } : {}),
     });
 
     if (error) {
@@ -133,4 +135,38 @@ export const sendPasswordChangedNotice = async ({ to }) => {
     html,
     text,
   });
+};
+
+// Kept short: on serverless the wait adds to a cold database connect, and the
+// whole request must finish inside the function's time limit.
+export const LEAD_ALERT_TIMEOUT_MS = 3000;
+
+/**
+ * Emails the sales team about a new (non-spam) enquiry. Recipients come from
+ * LEAD_ALERT_EMAILS (comma-separated), so people can be added in the hosting
+ * dashboard without a code change. Never throws, and gives up after 3 s so a
+ * slow mail API can't hold up the visitor's form submission.
+ */
+export const sendLeadAlert = async (contact) => {
+  const to = (process.env.LEAD_ALERT_EMAILS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (to.length === 0) {
+    console.warn("Lead alert skipped: LEAD_ALERT_EMAILS is not set");
+    return false;
+  }
+
+  const { subject, html, text } = buildLeadAlert(contact);
+  const replyTo =
+    typeof contact.email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)
+      ? contact.email
+      : undefined;
+
+  const timeout = new Promise((resolve) =>
+    setTimeout(() => resolve(false), LEAD_ALERT_TIMEOUT_MS).unref?.(),
+  );
+
+  return Promise.race([send({ to, subject, html, text, replyTo }), timeout]);
 };

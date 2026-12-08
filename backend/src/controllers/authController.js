@@ -1,3 +1,4 @@
+import { sendServerError } from "../utils/http.js";
 import Admin from "../models/admin.js";
 import PasswordReset from "../models/PasswordReset.js";
 import bcrypt from "bcryptjs";
@@ -64,9 +65,19 @@ const validatePassword = (password) => {
 
 export const registerAdmin = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = normaliseEmail(req.body?.email);
+    const { password } = req.body ?? {};
 
-    const existingAdmin = await Admin.findOne({ email });
+    if (!EMAIL_PATTERN.test(email)) {
+      return res.status(400).json({ message: "A valid email address is required." });
+    }
+
+    const passwordError = validatePassword(password);
+    if (passwordError) {
+      return res.status(400).json({ message: passwordError });
+    }
+
+    const existingAdmin = await findAdminByEmail(email);
 
     if (existingAdmin) {
       return res.status(400).json({
@@ -81,35 +92,42 @@ export const registerAdmin = async (req, res) => {
       password: hashedPassword,
     });
 
+    // Never echo the stored record: it carries the password hash.
     res.status(201).json({
       message: "Admin registered",
-      admin,
+      admin: { _id: admin._id, email: admin.email },
     });
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
 export const loginAdmin = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { password } = req.body ?? {};
+    // normaliseEmail returns "" for anything that isn't a string, so an
+    // operator object like {"$regex": "..."} never reaches the query.
+    const email = normaliseEmail(req.body?.email);
 
-    const admin = await Admin.findOne({ email });
+    // One message for every failure, so login can't reveal which emails are
+    // admin accounts.
+    const invalid = () =>
+      res.status(400).json({ message: "Invalid email or password" });
+
+    if (!email || typeof password !== "string" || !password) {
+      return invalid();
+    }
+
+    const admin = await findAdminByEmail(email);
 
     if (!admin) {
-      return res.status(400).json({
-        message: "Invalid email",
-      });
+      return invalid();
     }
 
     const isMatch = await bcrypt.compare(password, admin.password);
 
     if (!isMatch) {
-      return res.status(400).json({
-        message: "Invalid password",
-      });
+      return invalid();
     }
 
     const token = jwt.sign(
@@ -123,9 +141,7 @@ export const loginAdmin = async (req, res) => {
       token,
     });
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -144,9 +160,7 @@ export const getMe = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({
-      message: error.message,
-    });
+    return sendServerError(res, error);
   }
 };
 

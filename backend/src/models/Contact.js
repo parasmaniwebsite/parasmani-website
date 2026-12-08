@@ -76,6 +76,25 @@ const contactSchema = new mongoose.Schema(
 
     estimate: estimateSchema,
 
+    /* Dialling code without "+", e.g. "91". Older leads don't have it. */
+    countryCode: {
+      type: String,
+      trim: true,
+    },
+
+    /* Spam is tagged, never deleted. Older leads have no value, which the
+       admin treats as "not spam". */
+    isSpam: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+
+    spamReason: {
+      type: String,
+      trim: true,
+    },
+
     status: {
       type: String,
       enum: ["New", "Contacted", "Converted", "Closed"],

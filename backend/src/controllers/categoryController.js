@@ -1,3 +1,4 @@
+import { sendServerError } from "../utils/http.js";
 import Category from "../models/Category.js";
 
 // Create Category
@@ -7,7 +8,15 @@ export const createCategory = async (
 ) => {
   try {
 
-    const { name } = req.body;
+    const name =
+      typeof req.body?.name === "string" ? req.body.name.trim() : "";
+
+    if (!name || name.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: "Category name is required (max 100 characters).",
+      });
+    }
 
     const exists =
       await Category.findOne({
@@ -34,10 +43,7 @@ export const createCategory = async (
 
   } catch(error){
 
-    res.status(500).json({
-      success:false,
-      message:error.message
-    });
+    sendServerError(res, error);
 
   }
 };
@@ -61,10 +67,7 @@ categories
 
 }catch(error){
 
-res.status(500).json({
-success:false,
-message:error.message
-});
+sendServerError(res, error);
 
 }
 
@@ -88,10 +91,7 @@ message:"Deleted"
 
 }catch(error){
 
-res.status(500).json({
-success:false,
-message:error.message
-});
+sendServerError(res, error);
 
 }
 
