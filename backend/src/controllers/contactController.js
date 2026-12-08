@@ -58,15 +58,28 @@ export const getContacts = async (req, res) => {
 };
 
 // Update Status
+export const CONTACT_STATUSES = ["New", "Contacted", "Converted", "Closed"];
+
 export const updateContactStatus = async (req, res) => {
   try {
-    const { status } = req.body;
+    const { status } = req.body ?? {};
+
+    if (!CONTACT_STATUSES.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: `Status must be one of: ${CONTACT_STATUSES.join(", ")}.`,
+      });
+    }
 
     const contact = await Contact.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true },
+      { new: true, runValidators: true },
     );
+
+    if (!contact) {
+      return res.status(404).json({ success: false, message: "Contact not found" });
+    }
 
     res.status(200).json({
       success: true,

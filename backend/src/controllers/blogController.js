@@ -275,6 +275,7 @@ export const updateBlog = async (req, res) => {
 
     const blog = await Blog.findByIdAndUpdate(req.params.id, updatedData, {
       new: true,
+      runValidators: true,
     });
 
     res.status(200).json({

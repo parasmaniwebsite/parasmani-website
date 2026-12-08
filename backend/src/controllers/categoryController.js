@@ -8,7 +8,15 @@ export const createCategory = async (
 ) => {
   try {
 
-    const { name } = req.body;
+    const name =
+      typeof req.body?.name === "string" ? req.body.name.trim() : "";
+
+    if (!name || name.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: "Category name is required (max 100 characters).",
+      });
+    }
 
     const exists =
       await Category.findOne({

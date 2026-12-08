@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import multer from "multer";
 import helmet from "helmet";
 
 import connectDB from "./utils/db.js";
@@ -71,5 +72,29 @@ app.use("/api/category", categoryRoutes);
 
 // Static Folder
 app.use("/uploads", express.static("src/uploads"));
+
+// Upload problems (too big, wrong type) are the sender's fault: answer 400 with
+// a readable reason. Anything else that reaches here is unexpected; log it and
+// keep internals out of the response.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    const message =
+      err.code === "LIMIT_FILE_SIZE"
+        ? "Image is too large. Maximum size is 5 MB."
+        : err.message || "Invalid upload.";
+    return res.status(400).json({ success: false, message });
+  }
+
+  if (err?.type === "entity.too.large" || err?.type === "entity.parse.failed") {
+    return res.status(400).json({ success: false, message: "Invalid request." });
+  }
+
+  console.error(err);
+  return res.status(500).json({
+    success: false,
+    message: "Something went wrong. Please try again.",
+  });
+});
 
 export default app;
