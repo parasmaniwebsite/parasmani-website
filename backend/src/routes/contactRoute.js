@@ -4,6 +4,7 @@ import {
   getContacts,
   updateContactStatus,
   deleteContact,
+  setContactSpam,
 } from "../controllers/contactController.js";
 
 import authMiddleware from "../middlewares/authMiddleware.js";
@@ -20,6 +21,8 @@ router.patch(
   authMiddleware,
   updateContactStatus
 );
+
+router.patch("/:id/spam", authMiddleware, setContactSpam);
 
 router.delete(
   "/:id",

@@ -98,16 +98,126 @@ export const createContact = async (req, res) => {
 };
 
 // Get Contacts
+const DEFAULT_PAGE_SIZE = 50;
+// High enough for the CSV export to fetch every matching lead in one call.
+const MAX_PAGE_SIZE = 5000;
+const SEARCH_FIELDS = ["fullName", "contactNumber", "email", "company", "message"];
+const SOURCES = ["Enquiry Form", "Project Estimator"];
+
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const toInt = (value, fallback) => {
+  const n = Number.parseInt(value, 10);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+};
+
+// Dates from the admin's date pickers are Indian calendar days.
+const istDay = (value) => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}T00:00:00+05:30`);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+
+// Older leads have no isSpam field at all, so "not spam" must be $ne: true.
+const NOT_SPAM = { isSpam: { $ne: true } };
+
+/**
+ * GET /api/contact?page&limit&tab=spam&status&source&q&from&to
+ * Everything except paging is a filter; `counts` ignores status (so every tab
+ * badge stays visible) but respects search, source and dates.
+ */
 export const getContacts = async (req, res) => {
   try {
-    const contacts = await Contact.find().sort({
-      createdAt: -1,
-    });
+    const query = req.query ?? {};
+    const limit = Math.min(toInt(query.limit, DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
+    const page = toInt(query.page, 1);
+
+    const base = {};
+
+    if (typeof query.q === "string" && query.q.trim()) {
+      const pattern = new RegExp(escapeRegex(query.q.trim().slice(0, 100)), "i");
+      base.$or = SEARCH_FIELDS.map((field) => ({ [field]: pattern }));
+    }
+
+    if (SOURCES.includes(query.source)) {
+      base.source = query.source === "Enquiry Form"
+        ? { $in: ["Enquiry Form", null] }
+        : query.source;
+    }
+
+    const from = istDay(query.from);
+    const to = istDay(query.to);
+    if (from || to) {
+      base.createdAt = {};
+      if (from) base.createdAt.$gte = from;
+      if (to) base.createdAt.$lt = new Date(to.getTime() + 24 * 60 * 60 * 1000);
+    }
+
+    const filter =
+      query.tab === "spam"
+        ? { ...base, isSpam: true }
+        : {
+            ...base,
+            ...NOT_SPAM,
+            ...(CONTACT_STATUSES.includes(query.status) ? { status: query.status } : {}),
+          };
+
+    const [contacts, total, statusCounts, spamCount] = await Promise.all([
+      Contact.find(filter)
+        .sort({ createdAt: -1, _id: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+      Contact.countDocuments(filter),
+      Contact.aggregate([
+        { $match: { ...base, ...NOT_SPAM } },
+        { $group: { _id: { $ifNull: ["$status", "New"] }, n: { $sum: 1 } } },
+      ]),
+      Contact.countDocuments({ ...base, isSpam: true }),
+    ]);
+
+    const counts = { all: 0, New: 0, Contacted: 0, Converted: 0, Closed: 0, spam: spamCount };
+    for (const { _id, n } of statusCounts) {
+      counts.all += n;
+      if (_id in counts) counts[_id] += n;
+    }
 
     res.status(200).json({
       success: true,
       contacts,
+      total,
+      page,
+      limit,
+      pages: Math.max(1, Math.ceil(total / limit)),
+      counts,
     });
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
+// Mark / unmark spam
+export const setContactSpam = async (req, res) => {
+  try {
+    const { isSpam } = req.body ?? {};
+
+    if (typeof isSpam !== "boolean") {
+      return res.status(400).json({ success: false, message: "isSpam must be true or false." });
+    }
+
+    const contact = await Contact.findByIdAndUpdate(
+      req.params.id,
+      isSpam
+        ? { isSpam: true, spamReason: "Marked as spam by admin" }
+        : { isSpam: false, $unset: { spamReason: 1 } },
+      { new: true, runValidators: true },
+    );
+
+    if (!contact) {
+      return res.status(404).json({ success: false, message: "Contact not found" });
+    }
+
+    res.status(200).json({ success: true, contact });
   } catch (error) {
     sendServerError(res, error);
   }
