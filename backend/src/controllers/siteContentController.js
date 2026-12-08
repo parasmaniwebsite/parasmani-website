@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+import Admin from "../models/admin.js";
 import SiteContent from "../models/SiteContent.js";
 import ContentChange from "../models/ContentChange.js";
 import { uploadContentImage } from "../utils/contentUpload.js";
@@ -66,49 +68,95 @@ export const getContent = async (req, res) => {
   }
 };
 
-export const updateContentItem = async (req, res) => {
+/* Turns one item's submitted fields into changes, or returns an error
+   message. Empty text means "use the built-in default again". */
+const parseFields = (section, fields) => {
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) return { error: "Invalid fields." };
+  const changes = {};
+  for (const [field, raw] of Object.entries(fields)) {
+    if (field in section.text) {
+      if (typeof raw !== "string") return { error: `Invalid ${field}.` };
+      const value = raw.trim();
+      if (value.length > section.text[field]) {
+        return { error: `${field} must be at most ${section.text[field]} characters.` };
+      }
+      changes[field] = value || null;
+    } else if (section.boolean?.includes(field)) {
+      if (raw !== true && raw !== false && raw !== "true" && raw !== "false") return { error: `Invalid ${field}.` };
+      changes[field] = raw === true || raw === "true";
+    } else {
+      return { error: `Unknown field: ${field}.` };
+    }
+  }
+  return { changes };
+};
+
+/* Changes to live content need the admin's login password again, so a
+   stolen session token alone cannot replace what visitors see. */
+const passwordConfirmed = async (req) => {
+  const password = req.body?.password;
+  if (typeof password !== "string" || !password || password.length > 200) return false;
+  const admin = await Admin.findById(req.adminId).select("password");
+  return Boolean(admin) && bcrypt.compare(password, admin.password);
+};
+
+const wrongPassword = (res) =>
+  res.status(403).json({ success: false, message: "Password is incorrect. Changes were not saved." });
+
+const IMAGE_FIELD = /^image-(\d+)$/;
+
+/* Saves every edited item of one section in one go: validates everything,
+   checks the password, uploads the images, then writes. Nothing is written
+   if any step fails. */
+export const saveContentBatch = async (req, res) => {
   try {
     const { key } = req.params;
     const section = SECTIONS[key];
     if (!section) return res.status(404).json({ success: false, message: "Not found." });
 
-    const index = Number(req.params.index);
-    if (!Number.isInteger(index) || index < 0 || index >= section.count) {
-      return badRequest(res, "Unknown item.");
+    let items;
+    try {
+      items = JSON.parse(req.body?.items ?? "");
+    } catch {
+      return badRequest(res, "Invalid request.");
     }
+    if (!Array.isArray(items)) return badRequest(res, "Invalid request.");
 
-    const changes = {};
-    for (const [field, raw] of Object.entries(req.body || {})) {
-      if (field in section.text) {
-        if (typeof raw !== "string") return badRequest(res, `Invalid ${field}.`);
-        const value = raw.trim();
-        if (value.length > section.text[field]) {
-          return badRequest(res, `${field} must be at most ${section.text[field]} characters.`);
-        }
-        // Empty text means "use the built-in default again".
-        changes[field] = value || null;
-      } else if (section.boolean?.includes(field)) {
-        if (raw !== "true" && raw !== "false" && typeof raw !== "boolean") {
-          return badRequest(res, `Invalid ${field}.`);
-        }
-        changes[field] = raw === true || raw === "true";
-      } else {
-        return badRequest(res, `Unknown field: ${field}.`);
+    const plan = new Map(); // index -> changes
+    for (const item of items) {
+      const index = item?.index;
+      if (!Number.isInteger(index) || index < 0 || index >= section.count || plan.has(index)) {
+        return badRequest(res, "Unknown item.");
       }
+      const { changes, error } = parseFields(section, item.fields ?? {});
+      if (error) return badRequest(res, error);
+      plan.set(index, changes);
     }
 
-    if (req.file) {
-      try {
-        changes.image = await uploadContentImage(req.file);
-      } catch (error) {
-        console.error("[site-content] image upload failed:", error);
-        return res.status(502).json({ success: false, message: "Image upload failed. Please try again." });
-      }
+    const files = new Map();
+    for (const file of req.files || []) {
+      const match = IMAGE_FIELD.exec(file.fieldname);
+      const index = match ? Number(match[1]) : NaN;
+      if (!plan.has(index) || files.has(index)) return badRequest(res, "Unexpected image.");
+      files.set(index, file);
     }
 
-    if (Object.keys(changes).length === 0) return badRequest(res, "Nothing to change.");
+    const total = [...plan.values()].reduce((n, c) => n + Object.keys(c).length, 0) + files.size;
+    if (total === 0) return badRequest(res, "Nothing to change.");
 
-    const changed = await applyChanges(key, index, changes, req.admin?.email);
+    if (!(await passwordConfirmed(req))) return wrongPassword(res);
+
+    try {
+      for (const [index, file] of files) plan.get(index).image = await uploadContentImage(file);
+    } catch (error) {
+      console.error("[site-content] image upload failed:", error);
+      return res.status(502).json({ success: false, message: "Image upload failed. Nothing was saved. Please try again." });
+    }
+
+    let changed = 0;
+    for (const [index, changes] of plan) {
+      if (Object.keys(changes).length) changed += await applyChanges(key, index, changes, req.admin?.email);
+    }
     return res.json({ success: true, changed });
   } catch (error) {
     return sendServerError(res, error);
@@ -133,6 +181,7 @@ export const restoreContentChange = async (req, res) => {
     if (!change || !SECTIONS[change.key]) {
       return res.status(404).json({ success: false, message: "Change not found." });
     }
+    if (!(await passwordConfirmed(req))) return wrongPassword(res);
     await applyChanges(change.key, change.index, { [change.field]: change.before ?? null }, req.admin?.email);
     return res.json({ success: true });
   } catch (error) {
