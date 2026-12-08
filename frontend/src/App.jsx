@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
 
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home.jsx";
@@ -37,11 +38,13 @@ import TermsOfService from "./pages/legal/TermsOfService.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Admin Pages
-import AdminLogin from "./pages/admin/AdminLogin.jsx";
-import AdminForgotPassword from "./pages/admin/AdminForgotPassword.jsx";
-import Dashboard from "./pages/admin/Dashboard.jsx";
-import Blogs from "./pages/admin/Blogs.jsx";
-import AdminContact from "./pages/admin/AdminContact.jsx";
+// Admin screens load on demand, so public visitors never download them and the
+// admin doesn't wait for the public site's code.
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin.jsx"));
+const AdminForgotPassword = lazy(() => import("./pages/admin/AdminForgotPassword.jsx"));
+const Dashboard = lazy(() => import("./pages/admin/Dashboard.jsx"));
+const Blogs = lazy(() => import("./pages/admin/Blogs.jsx"));
+const AdminContact = lazy(() => import("./pages/admin/AdminContact.jsx"));
 import BlogPage from "./pages/BlogPage.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
@@ -65,6 +68,7 @@ const App = () => {
       {/* Hide Navbar/Footer in Admin */}
       {!isAdminRoute && <Navbar />}
 
+      <Suspense fallback={null}>
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<Home />} />
@@ -181,6 +185,7 @@ const App = () => {
         {/* Catch-all. Must stay last — anything below it is unreachable. */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
 
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <WhatsAppFloat />}
