@@ -240,6 +240,8 @@ const SiteContent = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [version, setVersion] = useState(0);
+  // Bumped when fresh data arrives, so the editors restart from saved values.
+  const [loadedAt, setLoadedAt] = useState(0);
   const [restoring, setRestoring] = useState(null);
 
   const section = SECTIONS.find((s) => s.key === sectionKey);
@@ -254,6 +256,7 @@ const SiteContent = () => {
         if (!active) return;
         setOverrides(content.data.items || []);
         setChanges(history.data.changes || []);
+        setLoadedAt(Date.now());
         setError("");
       })
       .catch(() => active && setError("Could not load this section. Check your connection and refresh."))
@@ -325,7 +328,7 @@ const SiteContent = () => {
           <div className="flex flex-col gap-4">
             {items.map((item, index) => (
               <ItemEditor
-                key={`${sectionKey}-${index}-${version}`}
+                key={`${sectionKey}-${index}-${loadedAt}`}
                 section={section}
                 index={index}
                 item={item}
