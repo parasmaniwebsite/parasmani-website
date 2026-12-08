@@ -1,9 +1,46 @@
 import { sendServerError } from "../utils/http.js";
 import Contact from "../models/Contact.js";
+import { scoreSpam } from "../utils/spam.js";
 
 // Create Contact
+const MAX_LENGTH = {
+  fullName: 120,
+  contactNumber: 30,
+  email: 200,
+  message: 5000,
+  company: 200,
+  brand: 120,
+  timeline: 120,
+  countryCode: 4,
+};
+
+// Hidden field on the public forms. People never see it; bots fill it in.
+export const HONEYPOT_FIELD = "website";
+
 export const createContact = async (req, res) => {
   try {
+    const body = req.body ?? {};
+
+    // Bots get the normal success reply so they learn nothing, but nothing is
+    // saved.
+    if (typeof body[HONEYPOT_FIELD] === "string" && body[HONEYPOT_FIELD].trim()) {
+      return res.status(201).json({
+        success: true,
+        message: "Enquiry submitted successfully",
+      });
+    }
+
+    for (const [field, max] of Object.entries(MAX_LENGTH)) {
+      const value = body[field];
+      if (value === undefined || value === null) continue;
+      if (typeof value !== "string" || value.length > max) {
+        return res.status(400).json({
+          success: false,
+          message: "Please check the details and try again.",
+        });
+      }
+    }
+
     const {
       fullName,
       contactNumber,
@@ -14,13 +51,21 @@ export const createContact = async (req, res) => {
       brand,
       timeline,
       estimate,
-    } = req.body;
+    } = body;
+
+    const countryCode =
+      typeof body.countryCode === "string"
+        ? body.countryCode.replace(/[^0-9]/g, "") || undefined
+        : undefined;
+
+    const spam = scoreSpam({ fullName, email, message, company });
 
     /* Everything after `message` is optional and only the project estimator
        sends it. Left undefined, `source` falls back to its schema default and
        the rest are simply absent. */
     const contact = await Contact.create({
       fullName,
+      countryCode,
       contactNumber,
       email,
       message,
@@ -29,12 +74,13 @@ export const createContact = async (req, res) => {
       brand,
       timeline,
       estimate,
+      isSpam: spam.isSpam,
+      spamReason: spam.reason ?? undefined,
     });
 
     res.status(201).json({
       success: true,
       message: "Enquiry submitted successfully",
-      contact,
     });
   } catch (error) {
     sendServerError(res, error);
