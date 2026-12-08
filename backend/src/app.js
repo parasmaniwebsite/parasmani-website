@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 
 import connectDB from "./utils/db.js";
 
@@ -10,6 +11,11 @@ import blogRoute from "./routes/blogRoute.js";
 import categoryRoutes from "./routes/categoryRoute.js";
 
 const app = express();
+
+// Standard API security headers (nosniff, no x-powered-by, HSTS, etc.). CSP is
+// off here: the API serves JSON only, and the site's CSP lives in the
+// frontend's vercel.json.
+app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
 // Rate limiting keys on req.ip, which is the proxy's address unless Express is
 // told how many hops to trust. Set TRUST_PROXY to the number of proxies in

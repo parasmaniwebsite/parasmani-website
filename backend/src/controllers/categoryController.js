@@ -1,3 +1,4 @@
+import { sendServerError } from "../utils/http.js";
 import Category from "../models/Category.js";
 
 // Create Category
@@ -34,10 +35,7 @@ export const createCategory = async (
 
   } catch(error){
 
-    res.status(500).json({
-      success:false,
-      message:error.message
-    });
+    sendServerError(res, error);
 
   }
 };
@@ -61,10 +59,7 @@ categories
 
 }catch(error){
 
-res.status(500).json({
-success:false,
-message:error.message
-});
+sendServerError(res, error);
 
 }
 
@@ -88,10 +83,7 @@ message:"Deleted"
 
 }catch(error){
 
-res.status(500).json({
-success:false,
-message:error.message
-});
+sendServerError(res, error);
 
 }
 

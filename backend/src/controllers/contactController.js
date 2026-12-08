@@ -1,3 +1,4 @@
+import { sendServerError } from "../utils/http.js";
 import Contact from "../models/Contact.js";
 
 // Create Contact
@@ -36,10 +37,7 @@ export const createContact = async (req, res) => {
       contact,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -55,10 +53,7 @@ export const getContacts = async (req, res) => {
       contacts,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -78,10 +73,7 @@ export const updateContactStatus = async (req, res) => {
       contact,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -102,9 +94,6 @@ export const deleteContact = async (req, res) => {
       message: "Contact deleted",
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };

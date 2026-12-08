@@ -16,6 +16,9 @@ export const startTestDb = async () => {
   process.env.IMAGEKIT_PUBLIC_KEY = "test";
   process.env.IMAGEKIT_PRIVATE_KEY = "test";
   process.env.IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/test";
+  // Tests create documents directly, before any request has opened the pool.
+  const { connectDB } = await import("../src/utils/db.js");
+  await connectDB();
 };
 
 export const stopTestDb = async () => {

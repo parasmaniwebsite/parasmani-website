@@ -1,8 +1,10 @@
+import { sendServerError } from "../utils/http.js";
 import fs from "fs";
 
 import mongoose from "mongoose";
 
 import Blog from "../models/Blog.js";
+import Category from "../models/Category.js";
 
 import imagekit from "../utils/imagekit.js";
 
@@ -117,10 +119,7 @@ export const createBlog = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -138,10 +137,7 @@ export const getBlogs = async (req, res) => {
       blogs,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -204,10 +200,7 @@ export const reorderBlogs = async (req, res) => {
       message: "Blog order updated",
     });
   } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    return sendServerError(res, error);
   }
 };
 
@@ -231,7 +224,7 @@ export const getSingleBlog = async (req, res) => {
 
     res.status(200).json({ success: true, blog });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    sendServerError(res, error);
   }
 };
 
@@ -290,10 +283,7 @@ export const updateBlog = async (req, res) => {
       blog,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -307,30 +297,25 @@ export const deleteBlog = async (req, res) => {
       message: "Blog deleted",
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
 // GET ALL UNIQUE CATEGORIES
 export const getBlogCategories = async (req, res) => {
   try {
-    const categories = await Blog.distinct("category");
-
-    const filteredCategories = categories.filter(
-      (item) => item && item.trim() !== "",
-    );
+    // Blog.category is an ObjectId reference, so resolve the ids to names.
+    const ids = await Blog.distinct("category");
+    const docs = await Category.find({ _id: { $in: ids } }).sort({ name: 1 });
+    const filteredCategories = docs
+      .map((doc) => doc.name)
+      .filter((name) => name && name.trim() !== "");
 
     res.status(200).json({
       success: true,
       categories: filteredCategories,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };

@@ -1,3 +1,4 @@
+import { sendServerError } from "../utils/http.js";
 import Admin from "../models/admin.js";
 import PasswordReset from "../models/PasswordReset.js";
 import bcrypt from "bcryptjs";
@@ -86,9 +87,7 @@ export const registerAdmin = async (req, res) => {
       admin,
     });
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -123,9 +122,7 @@ export const loginAdmin = async (req, res) => {
       token,
     });
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
+    sendServerError(res, error);
   }
 };
 
@@ -144,9 +141,7 @@ export const getMe = async (req, res) => {
       },
     });
   } catch (error) {
-    return res.status(500).json({
-      message: error.message,
-    });
+    return sendServerError(res, error);
   }
 };
 
