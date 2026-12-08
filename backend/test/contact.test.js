@@ -61,3 +61,14 @@ test("6th enquiry from one IP within an hour is limited", async () => {
   assert.equal(last.status, 429);
   assert.equal(await Contact.countDocuments(), 5);
 });
+
+test("enquiry still saves when alerts are configured but mail can't send", async () => {
+  process.env.LEAD_ALERT_EMAILS = "sales@test.local";
+  try {
+    const res = await request(app).post("/api/contact").send(real);
+    assert.equal(res.status, 201);
+    assert.equal(await Contact.countDocuments(), 1);
+  } finally {
+    process.env.LEAD_ALERT_EMAILS = "";
+  }
+});

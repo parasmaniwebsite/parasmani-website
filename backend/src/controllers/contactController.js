@@ -1,6 +1,7 @@
 import { sendServerError } from "../utils/http.js";
 import Contact from "../models/Contact.js";
 import { scoreSpam } from "../utils/spam.js";
+import { sendLeadAlert } from "../utils/sendEmail.js";
 
 // Create Contact
 const MAX_LENGTH = {
@@ -77,6 +78,15 @@ export const createContact = async (req, res) => {
       isSpam: spam.isSpam,
       spamReason: spam.reason ?? undefined,
     });
+
+    // The lead is already saved; the alert is best-effort. Awaited (not
+    // fire-and-forget) because a serverless function can be frozen as soon as
+    // it responds, which would drop the email.
+    if (!contact.isSpam) {
+      await sendLeadAlert(contact).catch((error) => {
+        console.error("Lead alert failed:", error);
+      });
+    }
 
     res.status(201).json({
       success: true,
