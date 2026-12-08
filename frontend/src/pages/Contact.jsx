@@ -1,5 +1,5 @@
 import { FaWhatsapp } from "react-icons/fa";
-import contectpageimg from "../assets/contactpage/contactpage.jpeg";
+import contectpageimg from "../assets/contactpage/contactpage.webp";
 import EnquiryForm from "../components/EnquiryForm";
 import { WHATSAPP_URL } from "../components/WhatsAppFloat";
 import { IoCallOutline, IoLocationOutline } from "react-icons/io5";

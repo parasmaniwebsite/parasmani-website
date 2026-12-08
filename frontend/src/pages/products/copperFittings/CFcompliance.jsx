@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import ASTM from "../../../assets/about/qualityAssurance/astm.png";
-import JIS from "../../../assets/about/qualityAssurance/JIS.png";
-import CEN from "../../../assets/about/qualityAssurance/CEN.png";
-import BSI from "../../../assets/about/qualityAssurance/BSI.png";
-import ISI from "../../../assets/about/qualityAssurance/ISI.png";
+import ASTM from "../../../assets/about/qualityAssurance/astm.webp";
+import JIS from "../../../assets/about/qualityAssurance/JIS.webp";
+import CEN from "../../../assets/about/qualityAssurance/CEN.webp";
+import BSI from "../../../assets/about/qualityAssurance/BSI.webp";
+import ISI from "../../../assets/about/qualityAssurance/ISI.webp";
 
 export default function ComplianceSection() {
   const complianceData = [

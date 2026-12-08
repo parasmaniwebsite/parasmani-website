@@ -2,8 +2,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 // Replace these with your actual image paths
-import blueprintImg from "../../../assets/industries/HVAC/hero.png"; 
-import realisticImg from "../../../assets/industries/HVAC/hero2img.png"; 
+import blueprintImg from "../../../assets/industries/HVAC/hero.webp"; 
+import realisticImg from "../../../assets/industries/HVAC/hero2img.webp"; 
 import { useNavigate } from "react-router-dom";
 
 export default function HVACSection() {

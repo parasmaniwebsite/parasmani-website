@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import copperCoilLg from "../assets/homePage/copper_coil_lg.png";
-import ShieldCheck from "../assets/homePage/iso.png";
-import CalendarDays from "../assets/homePage/sheildCheck.png";
-import Factory from "../assets/homePage/factory.png";
-import Award from "../assets/homePage/bis.png";
-import Pan from "../assets/homePage/pan.png";
+import copperCoilLg from "../assets/homePage/copper_coil_lg.webp";
+import ShieldCheck from "../assets/homePage/iso.webp";
+import CalendarDays from "../assets/homePage/sheildCheck.webp";
+import Factory from "../assets/homePage/factory.webp";
+import Award from "../assets/homePage/bis.webp";
+import Pan from "../assets/homePage/pan.webp";
 import { useNavigate } from "react-router-dom";
 
 const trustFeatures = [

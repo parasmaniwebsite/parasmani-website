@@ -1,5 +1,5 @@
-import availableBrand1 from "../assets/products/sct/availableBrand1.png";
-import availableBrand2 from "../assets/about/parasmaniabt2.png";
+import availableBrand1 from "../assets/products/sct/availableBrand1.webp";
+import availableBrand2 from "../assets/about/parasmaniabt2.webp";
 
 /**
  * Shared "Available Brands" band used across every product page

@@ -1,7 +1,7 @@
 import React from "react";
 import { useRef } from "react";
-import bottomLogo from "../../../assets/industries/HVAC/footerIMG.jpeg";
-import mobilebottomLogo from '../../../assets/industries/HVAC/footerIMG.png'
+import bottomLogo from "../../../assets/industries/HVAC/footerIMG-jpeg.webp";
+import mobilebottomLogo from '../../../assets/industries/HVAC/footerIMG-png.webp'
 import { useNavigate } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 

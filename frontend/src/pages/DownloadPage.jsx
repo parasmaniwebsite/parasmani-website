@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { FiDownload, FiBookOpen, FiArrowUpRight } from "react-icons/fi";
 import EnquiryModal from "../components/EnquiryModal";
-import heroImage from "../assets/downloads/catalog-stack.png";
+import heroImage from "../assets/downloads/catalog-stack.webp";
 
 /* Vite emits each of these as a hashed asset URL. The `download` attribute on
    the row's anchor supplies the clean filename the visitor actually saves, so

@@ -1,6 +1,6 @@
-import supplyProduct1 from "../assets/industries/HVAC/supplyProduct1.png";
-import supplyProduct2 from "../assets/industries/HVAC/supplyProduct2.png";
-import supplyProduct3 from "../assets/industries/HVAC/supplyProduct3.png";
+import supplyProduct1 from "../assets/industries/HVAC/supplyProduct1.webp";
+import supplyProduct2 from "../assets/industries/HVAC/supplyProduct2.webp";
+import supplyProduct3 from "../assets/industries/HVAC/supplyProduct3.webp";
 
 /**
  * Card content for <WhatWeSupplySection />.

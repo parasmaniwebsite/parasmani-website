@@ -1,7 +1,7 @@
 import React from 'react';
-import StressIcon from "../../../assets/industries/medicalGas/stressIcon.png";
-import ThermalIcon from "../../../assets/industries/medicalGas/thermalIcon.png";
-import VibrationIcon from "../../../assets/industries/medicalGas/AbsorbIcon.png";
+import StressIcon from "../../../assets/industries/medicalGas/stressIcon.webp";
+import ThermalIcon from "../../../assets/industries/medicalGas/thermalIcon.webp";
+import VibrationIcon from "../../../assets/industries/medicalGas/AbsorbIcon.webp";
 
 // --- Custom SVGs for Table Status Marks matching image_d76869.png ---
 const CustomCheckIcon = () => (

@@ -1,16 +1,16 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 
-import plumbingSmall from "../assets/industryMain/Component 31.png";
-import medicalSmall from "../assets/industryMain/Component 5.png";
-import hvacSmall from "../assets/industryMain/Component 1.png";
-import industrialSmall from "../assets/industryMain/Component 4.png";
-import householdSmall from "../assets/industryMain/Component 3.png";
+import plumbingSmall from "../assets/industryMain/Component 31.webp";
+import medicalSmall from "../assets/industryMain/Component 5.webp";
+import hvacSmall from "../assets/industryMain/Component 1.webp";
+import industrialSmall from "../assets/industryMain/Component 4.webp";
+import householdSmall from "../assets/industryMain/Component 3.webp";
 
-import plumbingBig from "../assets/industryMain/Component 32.png";
-import medicalBig from "../assets/industryMain/Component 33.png";
-import hvacBig from "../assets/industryMain/Component 34.png";
-import industrialBig from "../assets/industryMain/Component 36.png";
-import householdBig from "../assets/industryMain/Component 35.png";
+import plumbingBig from "../assets/industryMain/Component 32.webp";
+import medicalBig from "../assets/industryMain/Component 33.webp";
+import hvacBig from "../assets/industryMain/Component 34.webp";
+import industrialBig from "../assets/industryMain/Component 36.webp";
+import householdBig from "../assets/industryMain/Component 35.webp";
 import { FaArrowUpLong } from "react-icons/fa6";
 
 

@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import built1 from "../../assets/Built/build1.png";
-import built2 from "../../assets/Built/build2.png";
-import built3 from "../../assets/Built/build3.png";
+import built1 from "../../assets/Built/build1.webp";
+import built2 from "../../assets/Built/build2.webp";
+import built3 from "../../assets/Built/build3.webp";
 
 export default function InfrastructureSection() {
   const [activeTab, setActiveTab] = useState("facility");

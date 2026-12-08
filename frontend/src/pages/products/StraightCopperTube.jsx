@@ -5,30 +5,30 @@ import { MdOutlineCheck } from "react-icons/md";
 import { HiArrowNarrowRight } from "react-icons/hi";
 
 // Compliance images
-import ASTM from "../../assets/about/qualityAssurance/astm.png";
-import JIS from "../../assets/about/qualityAssurance/JIS.png";
-import CEN from "../../assets/about/qualityAssurance/CEN.png";
-import BSI from "../../assets/about/qualityAssurance/BSI.png";
-import ISI from "../../assets/about/qualityAssurance/ISI.png";
+import ASTM from "../../assets/about/qualityAssurance/astm.webp";
+import JIS from "../../assets/about/qualityAssurance/JIS.webp";
+import CEN from "../../assets/about/qualityAssurance/CEN.webp";
+import BSI from "../../assets/about/qualityAssurance/BSI.webp";
+import ISI from "../../assets/about/qualityAssurance/ISI.webp";
 
 // Provided Asset Imports
-import heroImg from "../../assets/products/sct/sct-hero-image.png";
-import chooseRightForm1 from "../../assets/products/sct/chooseRightForm.png";
-import chooseRightForm2 from "../../assets/products/sct/chooseRightForm2.png";
-import chooseRightForm3 from "../../assets/products/sct/chooseRightForm3.png";
-import packagingBigImg1 from "../../assets/products/sct/packagingBigImg.png";
-import packagingBigImg2 from "../../assets/products/sct/packagingBigImg2.png";
-import packagingBigImg3 from "../../assets/products/sct/packagingBigImg3.png";
-import packagingBigImg4 from "../../assets/products/sct/packagingBigImg4.png";
+import heroImg from "../../assets/products/sct/sct-hero-image.webp";
+import chooseRightForm1 from "../../assets/products/sct/chooseRightForm.webp";
+import chooseRightForm2 from "../../assets/products/sct/chooseRightForm2.webp";
+import chooseRightForm3 from "../../assets/products/sct/chooseRightForm3.webp";
+import packagingBigImg1 from "../../assets/products/sct/packagingBigImg.webp";
+import packagingBigImg2 from "../../assets/products/sct/packagingBigImg2.webp";
+import packagingBigImg3 from "../../assets/products/sct/packagingBigImg3.webp";
+import packagingBigImg4 from "../../assets/products/sct/packagingBigImg4.webp";
 
 import packaginImg1 from "../../assets/products/pancake/packagingImg1.svg";
 import packaginImg2 from "../../assets/products/pancake/packagingImg2.svg";
 import packaginImg3 from "../../assets/products/pancake/packagingImg3.svg";
 import packaginImg4 from "../../assets/products/pancake/packagingImg4.svg";
 
-import fromParasManiImg1 from "../../assets/products/sct/completeYourSystemImg1.png";
-import fromParasManiImg2 from "../../assets/products/sct/completeYourSystemImg2.png";
-import getStartedImg from "../../assets/products/sct/getStartedImg.png";
+import fromParasManiImg1 from "../../assets/products/sct/completeYourSystemImg1.webp";
+import fromParasManiImg2 from "../../assets/products/sct/completeYourSystemImg2.webp";
+import getStartedImg from "../../assets/products/sct/getStartedImg.webp";
 import ApplicationsSection from "./straightCopperTube/ApplicationsSection";
 import Compliance from "./straightCopperTube/Compliance";
 import SpecificationsSection from "./straightCopperTube/SpecificationsSection";

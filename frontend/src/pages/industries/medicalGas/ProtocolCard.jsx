@@ -1,9 +1,9 @@
 import React from 'react';
-import DrawIcon from "../../../assets/industries/medicalGas/drawicon.png";
-import DegreaseIcon from "../../../assets/industries/medicalGas/internalIcon.png";
-import VisualIcon from "../../../assets/industries/medicalGas/visualIcon.png";
-import CapIcon from "../../../assets/industries/medicalGas/capIcon.png";
-import CarbonIcon from "../../../assets/industries/medicalGas/carbonIcon.png";
+import DrawIcon from "../../../assets/industries/medicalGas/drawicon.webp";
+import DegreaseIcon from "../../../assets/industries/medicalGas/internalIcon.webp";
+import VisualIcon from "../../../assets/industries/medicalGas/visualIcon.webp";
+import CapIcon from "../../../assets/industries/medicalGas/capIcon.webp";
+import CarbonIcon from "../../../assets/industries/medicalGas/carbonIcon.webp";
 
 // --- Reusable Protocol Feature Card Component ---
 const ProtocolCard = ({ iconSrc, title, description, isTransparent }) => {

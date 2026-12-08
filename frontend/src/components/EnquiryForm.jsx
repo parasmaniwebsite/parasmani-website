@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import api from "../utils/serviceAPI";
-import icon1 from "../assets/contact/Icon1.png";
-import icon2 from "../assets/contact/Icon2.png";
-import icon3 from "../assets/contact/Icon3.png";
-import icon4 from "../assets/contact/Icon4.png";
+import icon1 from "../assets/contact/Icon1.webp";
+import icon2 from "../assets/contact/Icon2.webp";
+import icon3 from "../assets/contact/Icon3.webp";
+import icon4 from "../assets/contact/Icon4.webp";
 
 // Static country codes registry extracted from your options
 const COUNTRY_CODES = [

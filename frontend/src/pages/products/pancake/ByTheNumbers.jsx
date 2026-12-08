@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 
-import od from "../../../assets/products/pancake/specificationImg1.png";
-import standardlength from "../../../assets/products/pancake/specificationImg3.png";
-import temper from "../../../assets/products/pancake/specificationImg4.png";
+import od from "../../../assets/products/pancake/specificationImg1.webp";
+import standardlength from "../../../assets/products/pancake/specificationImg3.webp";
+import temper from "../../../assets/products/pancake/specificationImg4.webp";
 
 export default function SpecificationsSection() {
     const [activeTab, setActiveTab] = useState('od');

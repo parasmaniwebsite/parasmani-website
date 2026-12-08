@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-import img1 from "../../../assets/products/sct/applicationImg1.png";
-import img2 from "../../../assets/products/sct/applicationImg2.png";
-import img3 from "../../../assets/products/sct/applicationImg3.png";
-import img4 from "../../../assets/products/sct/applicationImg4.png";
-import img5 from "../../../assets/products/sct/applicationImg5.jpg";
+import img1 from "../../../assets/products/sct/applicationImg1.webp";
+import img2 from "../../../assets/products/sct/applicationImg2.webp";
+import img3 from "../../../assets/products/sct/applicationImg3.webp";
+import img4 from "../../../assets/products/sct/applicationImg4.webp";
+import img5 from "../../../assets/products/sct/applicationImg5-jpg.webp";
 
 const industries = [
   {

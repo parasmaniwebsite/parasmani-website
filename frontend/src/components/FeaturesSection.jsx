@@ -1,7 +1,7 @@
-import precisionImg from "../assets/homePage/precision-engineering.png";
-import complianceImg from "../assets/homePage/standards-compliance.png";
-import supplyChainImg from "../assets/homePage/india-map.png";
-import solutionsImg from "../assets/homePage/application-icons.png";
+import precisionImg from "../assets/homePage/precision-engineering.webp";
+import complianceImg from "../assets/homePage/standards-compliance.webp";
+import supplyChainImg from "../assets/homePage/india-map.webp";
+import solutionsImg from "../assets/homePage/application-icons.webp";
 
 const FeaturesSection = () => {
   const features = [

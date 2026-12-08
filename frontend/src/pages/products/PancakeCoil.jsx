@@ -2,21 +2,21 @@ import { useState } from "react";
 import AvailableBrands from "../../components/AvailableBrands";
 
 // Production Asset Imports
-import heroImg from "../../assets/products/pancake/heroImg.png";
-import packagingBigImg1 from "../../assets/products/pancake/packagingBigImg1.png";
-import packagingBigImg2 from "../../assets/products/pancake/packagingBigImg2.png";
-import packagingBigImg3 from "../../assets/products/pancake/packagingBigImg3.png";
-import packagingBigImg4 from "../../assets/products/pancake/packagingBigImg4.png";
+import heroImg from "../../assets/products/pancake/heroImg.webp";
+import packagingBigImg1 from "../../assets/products/pancake/packagingBigImg1.webp";
+import packagingBigImg2 from "../../assets/products/pancake/packagingBigImg2.webp";
+import packagingBigImg3 from "../../assets/products/pancake/packagingBigImg3.webp";
+import packagingBigImg4 from "../../assets/products/pancake/packagingBigImg4.webp";
 import packagingImg1 from "../../assets/products/pancake/packagingImg1.svg";
 import packagingImg2 from "../../assets/products/pancake/packagingImg2.svg";
 import packagingImg3 from "../../assets/products/pancake/packagingImg3.svg";
 import packagingImg4 from "../../assets/products/pancake/packagingImg4.svg";
-import fromParasManiImg1 from "../../assets/products/pancake/fromParasManiImg1.png";
-import fromParasManiImg2 from "../../assets/products/pancake/fromParasManiImg2.png";
+import fromParasManiImg1 from "../../assets/products/pancake/fromParasManiImg1.webp";
+import fromParasManiImg2 from "../../assets/products/pancake/fromParasManiImg2.webp";
 // Alpha-trimmed copy: the original is 2480x3508 with 1453px of transparent
 // padding above the coil, so fitting it by height spent most of the box on
 // empty space and rendered the coil small.
-import bottomImg from "../../assets/products/pancake/bottomImgTrim.png";
+import bottomImg from "../../assets/products/pancake/bottomImgTrim.webp";
 import PancakeApplicationSection from "./pancake/PancakeApplicationSection";
 import MaterialSpecsSection from "./pancake/MaterialSpecsSection";
 import ByTheNumbers from "./pancake/ByTheNumbers.jsx";
@@ -24,11 +24,11 @@ import { HiArrowNarrowRight } from "react-icons/hi";
 import ComplianceSection from "./straightCopperTube/Compliance";
 
 // Compliance images
-import ASTM from "../../assets/about/qualityAssurance/astm.png";
-import JIS from "../../assets/about/qualityAssurance/JIS.png";
-import CEN from "../../assets/about/qualityAssurance/CEN.png";
-import BSI from "../../assets/about/qualityAssurance/BSI.png";
-import ISI from "../../assets/about/qualityAssurance/ISI.png";
+import ASTM from "../../assets/about/qualityAssurance/astm.webp";
+import JIS from "../../assets/about/qualityAssurance/JIS.webp";
+import CEN from "../../assets/about/qualityAssurance/CEN.webp";
+import BSI from "../../assets/about/qualityAssurance/BSI.webp";
+import ISI from "../../assets/about/qualityAssurance/ISI.webp";
 import { useNavigate } from "react-router-dom";
 import ProductHeroActions from "../../components/ProductHeroActions";
 import { faqs } from "./pancake/faqData";

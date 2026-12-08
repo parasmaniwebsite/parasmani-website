@@ -2,25 +2,25 @@ import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
 
 // Clean static imports provided by the engineering schema
-import built1 from "../../assets/Built/build1.png";
-import built2 from "../../assets/Built/build2.png";
-import built3 from "../../assets/Built/build3.png";
-import built4 from "../../assets/Built/build4.png";
-import built5 from "../../assets/Built/build5.png";
-import built6 from "../../assets/Built/build6.png";
-import built7 from "../../assets/Built/build7.png";
-import built8 from "../../assets/Built/build8.jpg";
-import built9 from "../../assets/Built/build9.png";
+import built1 from "../../assets/Built/build1.webp";
+import built2 from "../../assets/Built/build2.webp";
+import built3 from "../../assets/Built/build3.webp";
+import built4 from "../../assets/Built/build4.webp";
+import built5 from "../../assets/Built/build5.webp";
+import built6 from "../../assets/Built/build6.webp";
+import built7 from "../../assets/Built/build7.webp";
+import built8 from "../../assets/Built/build8.webp";
+import built9 from "../../assets/Built/build9.webp";
 
-import machiner1 from "../../assets/about/machinery/machinary/Mask group 9.png";
-import machiner2 from "../../assets/about/machinery/machinary/Mask group-1.png";
-import machiner3 from "../../assets/about/machinery/machinary/Mask group-2.png";
-import machiner4 from "../../assets/about/machinery/machinary/Mask group-3.png";
-import machiner5 from "../../assets/about/machinery/machinary/Mask group-4.png";
-import machiner6 from "../../assets/about/machinery/machinary/Mask group-5.png";
-import machiner7 from "../../assets/about/machinery/machinary/Mask group-6.png";
-import machiner8 from "../../assets/about/machinery/machinary/Mask group-7.png";
-import machiner9 from "../../assets/about/machinery/machinary/Mask group.png";
+import machiner1 from "../../assets/about/machinery/machinary/Mask group 9.webp";
+import machiner2 from "../../assets/about/machinery/machinary/Mask group-1.webp";
+import machiner3 from "../../assets/about/machinery/machinary/Mask group-2.webp";
+import machiner4 from "../../assets/about/machinery/machinary/Mask group-3.webp";
+import machiner5 from "../../assets/about/machinery/machinary/Mask group-4.webp";
+import machiner6 from "../../assets/about/machinery/machinary/Mask group-5.webp";
+import machiner7 from "../../assets/about/machinery/machinary/Mask group-6.webp";
+import machiner8 from "../../assets/about/machinery/machinary/Mask group-7.webp";
+import machiner9 from "../../assets/about/machinery/machinary/Mask group.webp";
 
 const SPRING = { type: "spring", stiffness: 260, damping: 34, mass: 0.9 };
 

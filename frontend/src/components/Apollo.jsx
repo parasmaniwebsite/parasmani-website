@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import apolloLogo from "../assets/homePage/Ellipse 17.png";
+import apolloLogo from "../assets/homePage/Ellipse 17.webp";
 import { useState, useEffect } from "react";
 
 const testimonials = [

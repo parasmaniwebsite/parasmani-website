@@ -1,8 +1,8 @@
-import DrawIcon from "../../../assets/industries/PlumbingAndWaterSupply/potable.png";
-import DegreaseIcon from "../../../assets/industries/PlumbingAndWaterSupply/bacteria.png";
-import VisualIcon from "../../../assets/industries/PlumbingAndWaterSupply/thermometer-03.png";
-import CapIcon from "../../../assets/industries/PlumbingAndWaterSupply/hourglass.png";
-import CarbonIcon from "../../../assets/industries/PlumbingAndWaterSupply/recyclable.png";
+import DrawIcon from "../../../assets/industries/PlumbingAndWaterSupply/potable.webp";
+import DegreaseIcon from "../../../assets/industries/PlumbingAndWaterSupply/bacteria.webp";
+import VisualIcon from "../../../assets/industries/PlumbingAndWaterSupply/thermometer-03.webp";
+import CapIcon from "../../../assets/industries/PlumbingAndWaterSupply/hourglass.webp";
+import CarbonIcon from "../../../assets/industries/PlumbingAndWaterSupply/recyclable.webp";
 
 
 const ProtocolCard = ({ iconSrc, title, description, isTransparent }) => {

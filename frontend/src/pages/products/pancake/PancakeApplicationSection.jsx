@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 
-import img1 from "../../../assets/products/pancake/applicationsImg1.png";
-import img4 from "../../../assets/products/sct/applicationImg4.png";
-import img6 from "../../../assets/products/pancake/applicationsImg3.png";
-import img5 from "../../../assets/products/sct/applicationImg5.png";
+import img1 from "../../../assets/products/pancake/applicationsImg1.webp";
+import img4 from "../../../assets/products/sct/applicationImg4.webp";
+import img6 from "../../../assets/products/pancake/applicationsImg3.webp";
+import img5 from "../../../assets/products/sct/applicationImg5-png.webp";
 const industries = [
     {
         title: "HVAC & Refrigeration",
