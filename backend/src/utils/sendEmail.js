@@ -137,12 +137,14 @@ export const sendPasswordChangedNotice = async ({ to }) => {
   });
 };
 
-const LEAD_ALERT_TIMEOUT_MS = 5000;
+// Kept short: on serverless the wait adds to a cold database connect, and the
+// whole request must finish inside the function's time limit.
+export const LEAD_ALERT_TIMEOUT_MS = 3000;
 
 /**
  * Emails the sales team about a new (non-spam) enquiry. Recipients come from
  * LEAD_ALERT_EMAILS (comma-separated), so people can be added in the hosting
- * dashboard without a code change. Never throws, and gives up after 5 s so a
+ * dashboard without a code change. Never throws, and gives up after 3 s so a
  * slow mail API can't hold up the visitor's form submission.
  */
 export const sendLeadAlert = async (contact) => {

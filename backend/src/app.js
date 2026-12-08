@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import multer from "multer";
+import { resolveTrustProxy } from "./utils/trustProxy.js";
 import helmet from "helmet";
 
 import connectDB from "./utils/db.js";
@@ -19,12 +20,10 @@ const app = express();
 app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
 // Rate limiting keys on req.ip, which is the proxy's address unless Express is
-// told how many hops to trust. Set TRUST_PROXY to the number of proxies in
-// front of this app (1 behind a single nginx/Vercel layer); leaving it unset is
-// correct for direct exposure. Never use `true` — a client could then spoof
-// X-Forwarded-For and sidestep every limit.
-const trustProxy = Number.parseInt(process.env.TRUST_PROXY ?? "", 10);
-app.set("trust proxy", Number.isNaN(trustProxy) ? false : trustProxy);
+// told how many hops to trust. See utils/trustProxy.js: TRUST_PROXY if set,
+// otherwise 1 on Vercel, otherwise none. Never `true` — a client could then
+// spoof X-Forwarded-For and sidestep every limit.
+app.set("trust proxy", resolveTrustProxy());
 
 app.use(cors( {
     origin : ['http://localhost:5173', 'https://www.parasmanicopper.com', "https://parasmanicopper.com"]

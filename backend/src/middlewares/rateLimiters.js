@@ -56,11 +56,19 @@ export const loginLimiter = rateLimit({
   handler: tooMany("Too many login attempts. Please try again later."),
 });
 
-// Public enquiry form: a real customer sends one or two; bots send hundreds.
-export const contactLimiter = rateLimit({
+// Public enquiry form. Loose on purpose: Indian mobile networks and offices put
+// many people behind one IP, and spam is tagged anyway, so this only has to
+// stop floods. If the counter store hiccups, let the enquiry through (fail
+// open): losing a real lead is worse than one unthrottled request.
+export const contactLimiterOptions = {
   ...baseOptions,
-  store: new MongoStore({ prefix: "contact" }),
   windowMs: 60 * 60 * 1000,
-  limit: 5,
+  limit: 20,
+  passOnStoreError: true,
   handler: tooMany("Too many enquiries from your connection. Please try again later or contact us on WhatsApp."),
+};
+
+export const contactLimiter = rateLimit({
+  ...contactLimiterOptions,
+  store: new MongoStore({ prefix: "contact" }),
 });

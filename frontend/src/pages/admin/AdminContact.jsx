@@ -155,7 +155,13 @@ const AdminContact = () => {
 
     // Quote every field so the estimator's multi-line message and any comma in
     // a company name cannot shift the columns.
-    const cell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+    // Text typed by the public that starts with = + - @ would run as a formula
+    // when the file is opened in Excel; a leading ' makes it plain text.
+    const cell = (value) => {
+      let text = String(value ?? "");
+      if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    };
 
     const headers = [
       "ID,Source,Name,Company,Country Code,Phone,Email,Brand,Timeline,Estimated Metres,Estimated Weight,Message,Status,Spam,Spam Reason,Date\n",

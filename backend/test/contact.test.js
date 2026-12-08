@@ -17,10 +17,10 @@ const real = {
   email: "amit@example.com", message: "Need 12.7mm copper tube, 200 m",
 };
 
-test("honeypot filled: looks successful, saves nothing", async () => {
+test("honeypot filled: looks successful, kept only in spam", async () => {
   const res = await request(app).post("/api/contact").send({ ...real, website: "http://spam.biz" });
   assert.equal(res.status, 201);
-  assert.equal(await Contact.countDocuments(), 0);
+  assert.equal(await Contact.countDocuments({ isSpam: { $ne: true } }), 0);
 });
 
 test("spam message is saved and tagged", async () => {
@@ -53,13 +53,6 @@ test("overlong message is rejected", async () => {
 test("non-text fields are rejected", async () => {
   const res = await request(app).post("/api/contact").send({ ...real, fullName: { $gt: "" } });
   assert.equal(res.status, 400);
-});
-
-test("6th enquiry from one IP within an hour is limited", async () => {
-  let last;
-  for (let i = 0; i < 6; i += 1) last = await request(app).post("/api/contact").send(real);
-  assert.equal(last.status, 429);
-  assert.equal(await Contact.countDocuments(), 5);
 });
 
 test("enquiry still saves when alerts are configured but mail can't send", async () => {

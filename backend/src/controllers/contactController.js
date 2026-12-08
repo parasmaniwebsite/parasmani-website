@@ -12,7 +12,7 @@ const MAX_LENGTH = {
   company: 200,
   brand: 120,
   timeline: 120,
-  countryCode: 4,
+  countryCode: 6,
 };
 
 // Hidden field on the public forms. People never see it; bots fill it in.
@@ -22,14 +22,11 @@ export const createContact = async (req, res) => {
   try {
     const body = req.body ?? {};
 
-    // Bots get the normal success reply so they learn nothing, but nothing is
-    // saved.
-    if (typeof body[HONEYPOT_FIELD] === "string" && body[HONEYPOT_FIELD].trim()) {
-      return res.status(201).json({
-        success: true,
-        message: "Enquiry submitted successfully",
-      });
-    }
+    // Bots fill the hidden field. They get the normal reply and the lead is
+    // kept in Spam (never alerted), in case a browser autofill ever filled it
+    // for a real visitor.
+    const honeypotHit =
+      typeof body[HONEYPOT_FIELD] === "string" && body[HONEYPOT_FIELD].trim() !== "";
 
     for (const [field, max] of Object.entries(MAX_LENGTH)) {
       const value = body[field];
@@ -59,7 +56,9 @@ export const createContact = async (req, res) => {
         ? body.countryCode.replace(/[^0-9]/g, "") || undefined
         : undefined;
 
-    const spam = scoreSpam({ fullName, email, message, company });
+    const spam = honeypotHit
+      ? { isSpam: true, reason: "Filled the hidden field (likely a bot)" }
+      : scoreSpam({ fullName, email, message, company });
 
     /* Everything after `message` is optional and only the project estimator
        sends it. Left undefined, `source` falls back to its schema default and

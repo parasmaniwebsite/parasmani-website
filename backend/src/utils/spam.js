@@ -23,7 +23,8 @@ export const SPAM_WEAK = [
 export const RELEVANT_WORDS = [
   "copper", "tube", "tubes", "pipe", "pipes", "acr", "coil", "coils", "hvac",
   "refrigeration", "medical gas", "insulation", "fitting", "fittings",
-  "quotation", "quote", "price", "mm", "inch", "meter", "metre", "kg",
+  "quotation", "quote", "price", "rate", "rates", "size", "sizes", "od",
+  "mm", "inch", "meter", "metre", "kg", "kg/m",
 ];
 
 // Whole-word / whole-phrase match, case-insensitive.
