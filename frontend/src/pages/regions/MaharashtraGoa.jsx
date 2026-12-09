@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
 import { FAQ_DATA } from "./maharashtraGoa/faqData";
+import { REGIONS } from "./maharashtraGoa/regionData";
 // Unsplash photo by Previn Samuel (Unsplash License: free commercial use, no
 // attribution required). https://unsplash.com/photos/vr6nMSlyTJs
 import mumbaiHero from "../../assets/regions/mumbai-sea-link.webp";
@@ -51,43 +52,21 @@ const BUY_ROUTES = [
   },
 ];
 
+const AT_A_GLANCE = [
+  ["Manufacturer", "Parasmani Tubes Copper Pvt. Ltd., Umbergaon, Gujarat"],
+  ["Products", "Seamless straight copper tubes, pancake coils and copper fittings"],
+  ["Ready stock", "Madhukar Impex, Borivali East, Mumbai"],
+  ["Direct from factory", "Dispatch in 7 to 10 days, minimum order 300 kg"],
+  ["Medical gas", "Tubes to EN 13348 with batch test certificates"],
+  ["Coverage", "All of Maharashtra and Goa"],
+];
+
 const DEALER_RANGE = [
   { name: "K-Flex insulation", detail: "Tubes, sheets, clad and K-Fonik acoustic" },
   { name: "Insulation adhesive and tape", detail: "For sealing joints and seams" },
   { name: "Brazing rods", detail: "For copper-to-copper joints" },
   { name: "RR Kabel cables", detail: "Flexible and shielded" },
   { name: "Prince PVC drain pipe", detail: "Pipes, fittings and solvent" },
-];
-
-const REGIONS = [
-  {
-    name: "Mumbai Metropolitan Region",
-    cities: ["Mumbai", "Thane", "Navi Mumbai", "Bhiwandi", "Kalyan-Dombivli", "Vasai-Virar", "Palghar", "Panvel"],
-  },
-  {
-    name: "Pune region",
-    cities: ["Pune", "Pimpri-Chinchwad", "Chakan", "Talegaon", "Ranjangaon", "Baramati"],
-  },
-  {
-    name: "North Maharashtra",
-    cities: ["Nashik", "Jalgaon", "Dhule", "Ahilyanagar (Ahmednagar)"],
-  },
-  {
-    name: "Marathwada",
-    cities: ["Chhatrapati Sambhajinagar (Aurangabad)", "Jalna", "Nanded", "Latur"],
-  },
-  {
-    name: "Vidarbha",
-    cities: ["Nagpur", "Amravati", "Akola", "Chandrapur"],
-  },
-  {
-    name: "Western Maharashtra and Konkan",
-    cities: ["Kolhapur", "Sangli", "Satara", "Solapur", "Ratnagiri"],
-  },
-  {
-    name: "Goa",
-    cities: ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Verna"],
-  },
 ];
 
 // { name, city, product, year } — project names only. Empty hides the section.
@@ -143,6 +122,25 @@ const MaharashtraGoa = () => (
           fetchPriority="high"
           className="h-full w-full select-none object-cover object-center"
         />
+      </div>
+    </section>
+
+    {/* At a glance: the page's key facts as short, self-contained lines, so
+        AI answer engines (Google AI Overviews, ChatGPT, Perplexity) can quote
+        them directly. Keep every line true and in step with the sections below. */}
+    <section aria-labelledby="mh-glance" className="w-full px-6 pt-4 md:pt-8">
+      <div className="mx-auto max-w-[1100px] rounded-2xl border border-gray-100 bg-[#FAFAFA] p-6 md:p-8">
+        <h2 id="mh-glance" className="eyebrow-2 uppercase tracking-[0.2em] text-[#9E5A30]">
+          At a glance
+        </h2>
+        <dl className="mt-5 grid gap-x-10 gap-y-4 text-[15px] leading-[1.5] sm:grid-cols-2">
+          {AT_A_GLANCE.map(([term, detail]) => (
+            <div key={term}>
+              <dt className="font-medium text-[#18234D]">{term}</dt>
+              <dd className="text-[#474747]">{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 

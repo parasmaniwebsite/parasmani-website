@@ -57,6 +57,7 @@
  */
 
 import { SITE_URL } from "./pageMeta";
+import { REGIONS as MAHARASHTRA_GOA_CITIES } from "../pages/regions/maharashtraGoa/regionData.js";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -369,6 +370,10 @@ const BREADCRUMBS = {
   "/certifications": [
     ["About", "/about"],
     ["Certifications & Approvals", "/certifications"],
+  ],
+  "/copper-tubes-maharashtra-goa": [
+    ["About", "/about"],
+    ["Maharashtra & Goa", "/copper-tubes-maharashtra-goa"],
   ],
   "/tools": [["Tools", "/tools"]],
   "/weight-calculator": [
@@ -691,6 +696,78 @@ const groupedListNode = (groups) => ({
   })),
 });
 
+/**
+ * Regional supply pages, described as a Service the company provides in a
+ * defined area. This is what lets an AI answer engine or Google connect
+ * "copper tube supplier in Pune" to this page: the provider, the area served
+ * down to city level, and how to buy, all as plain machine-readable facts.
+ *
+ * Every value here is visible on the page itself. The dealer is described
+ * only as a place where stock is held, never as an authorised or official
+ * agent, because there is no agreement saying so.
+ */
+const REGION_SERVICES = {
+  "/copper-tubes-maharashtra-goa": {
+    name: "Copper tube, coil and fittings supply in Maharashtra and Goa",
+    description:
+      "Parasmani seamless copper tubes, pancake coils and copper fittings supplied across Maharashtra and Goa, from ready stock with dealer Madhukar Impex in Mumbai or direct from the Umbergaon factory with dispatch in 7 to 10 days (minimum order 300 kg).",
+    states: [
+      { name: "Maharashtra", groups: MAHARASHTRA_GOA_CITIES.filter((g) => g.name !== "Goa") },
+      { name: "Goa", groups: MAHARASHTRA_GOA_CITIES.filter((g) => g.name === "Goa") },
+    ],
+    channels: [
+      {
+        name: "Ready stock through dealer Madhukar Impex",
+        place: {
+          "@type": "Place",
+          name: "Madhukar Impex",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "26, Blue Rose Industrial Estate, Western Express Highway, Borivali East",
+            addressLocality: "Mumbai",
+            addressRegion: "Maharashtra",
+            postalCode: "400066",
+            addressCountry: "IN",
+          },
+        },
+      },
+      {
+        name: "Direct from the Umbergaon factory: dispatch in 7 to 10 days, minimum order 300 kg",
+        place: { "@id": FACTORY_ID },
+      },
+    ],
+  },
+};
+
+const serviceNode = (url, region) => ({
+  "@type": "Service",
+  "@id": `${url}#service`,
+  name: region.name,
+  description: region.description,
+  serviceType: "Copper tube supply",
+  provider: { "@id": ORG_ID },
+  brand: { "@id": BRAND_ID },
+  areaServed: region.states.flatMap((state) => [
+    {
+      "@type": "State",
+      name: state.name,
+      containedInPlace: { "@type": "Country", name: "India" },
+    },
+    ...state.groups.flatMap((g) =>
+      g.cities.map((city) => ({
+        "@type": "City",
+        name: city,
+        containedInPlace: { "@type": "State", name: state.name },
+      })),
+    ),
+  ]),
+  availableChannel: region.channels.map((c) => ({
+    "@type": "ServiceChannel",
+    name: c.name,
+    serviceLocation: c.place,
+  })),
+});
+
 const productNode = (url, product, path) => ({
   "@type": "ProductGroup",
   "@id": `${url}#product`,
@@ -755,6 +832,7 @@ export const buildGraph = (path, meta, faqs) => {
   const product = PRODUCTS[key];
   const collection = COLLECTIONS[key];
   const grouped = GROUPED_COLLECTIONS[key];
+  const region = REGION_SERVICES[key];
 
   const questions = Array.isArray(faqs) ? questionNodes(url, faqs) : [];
   const hasFaqs = questions.length > 0;
@@ -780,7 +858,9 @@ export const buildGraph = (path, meta, faqs) => {
       ? groupedListNode(grouped)
       : product
         ? { "@id": `${url}#product` }
-        : null;
+        : region
+          ? { "@id": `${url}#service` }
+          : null;
 
   /* `about` only where the page genuinely is about one entity: the product on
      a product page, the company on the home and about pages, the plant on the
@@ -788,7 +868,9 @@ export const buildGraph = (path, meta, faqs) => {
      rather than strengthening it. */
   const about = product
     ? { "@id": `${url}#product` }
-    : key === "/" || key === "/about"
+    : region
+      ? { "@id": `${url}#service` }
+      : key === "/" || key === "/about"
       ? { "@id": ORG_ID }
       : key === "/contact"
         ? { "@id": FACTORY_ID }
@@ -819,6 +901,7 @@ export const buildGraph = (path, meta, faqs) => {
     pageNode,
     ...(breadcrumb ? [breadcrumb] : []),
     ...(product ? [productNode(url, product, key)] : []),
+    ...(region ? [serviceNode(url, region)] : []),
     ...(faq ? [faq] : []),
     ...questions,
   ];
