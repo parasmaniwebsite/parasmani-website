@@ -153,9 +153,11 @@ export default function IndustryMainPage() {
     <>
       <style>{`
         .industry-section * { box-sizing: border-box; }
+        /* No min-height: the section ends where the arc ends, so the grey arc
+           meets the footer with no white band (100vh left a gap on tall
+           screens). */
         .industry-section {
           width: 100%;
-          min-height: 100vh;
           background: #ffffff;
           display: flex;
           flex-direction: column;
@@ -194,16 +196,9 @@ export default function IndustryMainPage() {
           font-weight: 300;
           margin-bottom: 28px;
         }
-        /* The arena is a fixed-ratio box (height = 51% of width), so at full
-           width it was ~560px tall. Below the ~260px header that ran past the
-           bottom of a laptop screen (1536x690 at Windows 125% scaling) and hid
-           "Know More". Capping the width by the viewport height keeps the whole
-           arc and its button on screen; 720px is the floor below which the
-           copy would crowd the side icons. */
         .ind-arena-wrap {
           width: 100%;
-          max-width: min(1100px, max(720px, calc((100vh - 290px) / 0.51)));
-          max-width: min(1100px, max(720px, calc((100svh - 290px) / 0.51)));
+          max-width: 1100px;
           position: relative;
         }
         .ind-arena-inner {
@@ -223,9 +218,18 @@ export default function IndustryMainPage() {
           background: #F7F7F7;
           pointer-events: none;
         }
+        /* The arc keeps its full size and runs down to the footer; only the
+           copy moves. At full width the arena is ~540px tall under a ~260px
+           header, so on a laptop at 100% zoom (1536x690 with Windows 125%
+           scaling) "Know More" sat below the fold at bottom: 12%. This lifts
+           the copy by however much the arena overflows the screen, between
+           12% (tall screens, unchanged) and 32% (still clear of the upper
+           icons). */
         .ind-center-content {
           position: absolute;
           bottom: 12%;
+          bottom: clamp(12%, calc(100% + 290px - 100vh), 32%);
+          bottom: clamp(12%, calc(100% + 290px - 100svh), 32%);
           left: 50%;
           width: 54%;
           text-align: center;
@@ -326,9 +330,6 @@ background: linear-gradient(to bottom, #B85535, #EB8047);
           }
           .ind-subhead {
             margin-bottom: 30px;
-          }
-          .ind-arena-wrap {
-            max-width: 100%;
           }
           /* padding-top reserves the arc band; height then comes from the copy.
              The lowest icons sit at ~33% of the width, so 44% clears them while
