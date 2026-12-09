@@ -109,6 +109,26 @@ export const pageMeta = {
     description:
       "Parasmani copper tubes, coils & fittings across Maharashtra & Goa: ready stock via our dealer Madhukar Impex, or direct from our factory in 7-10 days.",
   },
+  "/copper-tubes-gujarat-rajasthan-mp": {
+    title: "Copper Tube Supplier in Gujarat, Rajasthan & MP | Parasmani",
+    description:
+      "Parasmani copper tubes, coils & fittings, made in Umbergaon, Gujarat and supplied direct across Gujarat, Rajasthan & MP. Dispatch in 7-10 days.",
+  },
+  "/copper-tubes-north-india": {
+    title: "Copper Tube Supplier in Delhi NCR & North India | Parasmani",
+    description:
+      "Parasmani copper tubes, coils & fittings supplied direct from our factory across Delhi NCR, UP, Haryana, Punjab & North India. Dispatch in 7-10 days.",
+  },
+  "/copper-tubes-east-central-india": {
+    title: "Copper Tube Supplier in East & Central India | Parasmani",
+    description:
+      "Parasmani copper tubes, coils & fittings direct from our factory across West Bengal, Odisha, Jharkhand, Chhattisgarh & Bihar. Dispatch in 7-10 days.",
+  },
+  "/copper-tubes-south-india": {
+    title: "Copper Tube Supplier in South India | Parasmani",
+    description:
+      "Parasmani copper tubes, coils & fittings direct from our factory to Bengaluru, Chennai, Hyderabad, Kochi & all of South India. Dispatch in 7-10 days.",
+  },
 
   // ── Company ───────────────────────────────────────────────────────────
   "/about": {

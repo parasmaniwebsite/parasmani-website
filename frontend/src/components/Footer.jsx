@@ -18,7 +18,6 @@ const NAV_ITEMS = [
   { label: "Industries", path: "/industry" },
   { label: "Contact Us", path: "/contact" },
   { label: "Downloads", path: "/downloads" },
-  { label: "Maharashtra & Goa", path: "/copper-tubes-maharashtra-goa" },
 ];
 
 const Footer = () => {

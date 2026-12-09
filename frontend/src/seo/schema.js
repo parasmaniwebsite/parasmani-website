@@ -57,7 +57,7 @@
  */
 
 import { SITE_URL } from "./pageMeta";
-import { REGIONS as MAHARASHTRA_GOA_CITIES } from "../pages/regions/maharashtraGoa/regionData.js";
+import { REGION_PAGES } from "../pages/regions/regionPages.js";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -371,10 +371,9 @@ const BREADCRUMBS = {
     ["About", "/about"],
     ["Certifications & Approvals", "/certifications"],
   ],
-  "/copper-tubes-maharashtra-goa": [
-    ["About", "/about"],
-    ["Maharashtra & Goa", "/copper-tubes-maharashtra-goa"],
-  ],
+  ...Object.fromEntries(
+    REGION_PAGES.map((r) => [r.path, [["About", "/about"], [r.menuLabel, r.path]]]),
+  ),
   "/tools": [["Tools", "/tools"]],
   "/weight-calculator": [
     ["Tools", "/tools"],
@@ -706,66 +705,57 @@ const groupedListNode = (groups) => ({
  * only as a place where stock is held, never as an authorised or official
  * agent, because there is no agreement saying so.
  */
-const REGION_SERVICES = {
-  "/copper-tubes-maharashtra-goa": {
-    name: "Copper tube, coil and fittings supply in Maharashtra and Goa",
-    description:
-      "Parasmani seamless copper tubes, pancake coils and copper fittings supplied across Maharashtra and Goa, from ready stock with dealer Madhukar Impex in Mumbai or direct from the Umbergaon factory with dispatch in 7 to 10 days (minimum order 300 kg).",
-    states: [
-      { name: "Maharashtra", groups: MAHARASHTRA_GOA_CITIES.filter((g) => g.name !== "Goa") },
-      { name: "Goa", groups: MAHARASHTRA_GOA_CITIES.filter((g) => g.name === "Goa") },
-    ],
-    channels: [
-      {
-        name: "Ready stock through dealer Madhukar Impex",
-        place: {
-          "@type": "Place",
-          name: "Madhukar Impex",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "26, Blue Rose Industrial Estate, Western Express Highway, Borivali East",
-            addressLocality: "Mumbai",
-            addressRegion: "Maharashtra",
-            postalCode: "400066",
-            addressCountry: "IN",
-          },
-        },
-      },
-      {
-        name: "Direct from the Umbergaon factory: dispatch in 7 to 10 days, minimum order 300 kg",
-        place: { "@id": FACTORY_ID },
-      },
-    ],
-  },
-};
+const REGION_SERVICES = Object.fromEntries(REGION_PAGES.map((r) => [r.path, r]));
 
 const serviceNode = (url, region) => ({
   "@type": "Service",
   "@id": `${url}#service`,
-  name: region.name,
-  description: region.description,
+  name: region.schema.name,
+  description: region.schema.description,
   serviceType: "Copper tube supply",
   provider: { "@id": ORG_ID },
   brand: { "@id": BRAND_ID },
-  areaServed: region.states.flatMap((state) => [
-    {
+  areaServed: [
+    ...region.states.map((name) => ({
       "@type": "State",
-      name: state.name,
+      name,
       containedInPlace: { "@type": "Country", name: "India" },
-    },
-    ...state.groups.flatMap((g) =>
+    })),
+    ...region.cityGroups.flatMap((g) =>
       g.cities.map((city) => ({
         "@type": "City",
         name: city,
-        containedInPlace: { "@type": "State", name: state.name },
+        ...(g.state ? { containedInPlace: { "@type": "State", name: g.state } } : {}),
       })),
     ),
-  ]),
-  availableChannel: region.channels.map((c) => ({
-    "@type": "ServiceChannel",
-    name: c.name,
-    serviceLocation: c.place,
-  })),
+  ],
+  availableChannel: [
+    ...(region.schema.dealer
+      ? [
+          {
+            "@type": "ServiceChannel",
+            name: region.schema.dealer.channel,
+            serviceLocation: {
+              "@type": "Place",
+              name: region.schema.dealer.name,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: region.schema.dealer.streetAddress,
+                addressLocality: region.schema.dealer.addressLocality,
+                addressRegion: region.schema.dealer.addressRegion,
+                postalCode: region.schema.dealer.postalCode,
+                addressCountry: "IN",
+              },
+            },
+          },
+        ]
+      : []),
+    {
+      "@type": "ServiceChannel",
+      name: "Direct from the Umbergaon factory: dispatch in 7 to 10 days, minimum order 300 kg",
+      serviceLocation: { "@id": FACTORY_ID },
+    },
+  ],
 });
 
 const productNode = (url, product, path) => ({
