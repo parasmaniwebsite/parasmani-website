@@ -15,8 +15,8 @@
  *  - Everywhere else is direct from the Umbergaon factory: dispatch in 7 to 10
  *    days, minimum order 300 kg. Transit time is never promised; it is
  *    confirmed with the quote.
- *  - Projects: names only, never client or dealer names. An empty list hides
- *    the section.
+ *  - Projects: site names the owner has supplied. No dealer names other than
+ *    Madhukar. An empty list hides the section.
  *  - Do not add a claim that is not true for the whole zone. If a zone gets a
  *    dealer, change its `routes` and FAQs here and nothing else.
  *
@@ -138,7 +138,17 @@ export const REGION_PAGES = [
       { name: "Goa", state: "Goa", cities: ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Verna"] },
     ],
     projectsTitle: "Projects supplied in Maharashtra and Goa",
-    projects: [],
+    projects: [
+      { name: "Bloomberg", city: "Mumbai" },
+      { name: "ICICI", city: "Mumbai" },
+      { name: "Civil Hospital", city: "Thane" },
+      { name: "Oberoi Sky City", city: "Mumbai" },
+      { name: "Ginger Hotel", city: "Mumbai" },
+      { name: "Dakshinayan", city: "Mumbai" },
+      { name: "Fujitsu", city: "Talawade, Pune" },
+      { name: "Engineering College", city: "Pimpri, Pune" },
+      { name: "Vodafone", city: "Kolhapur" },
+    ],
     faqs: [
       {
         id: "mh-faq-1",
@@ -229,7 +239,11 @@ export const REGION_PAGES = [
       { name: "Madhya Pradesh", state: "Madhya Pradesh", cities: ["Indore", "Pithampur", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Dewas"] },
     ],
     projectsTitle: "Projects supplied in Gujarat, Rajasthan and MP",
-    projects: [],
+    projects: [
+      { name: "General Administration Department, New Sachivalaya", city: "Gandhinagar" },
+      { name: "Adani", city: "Kutch" },
+      { name: "Azim Premji University", city: "Bhopal" },
+    ],
     faqs: [
       {
         id: "gj-faq-1",
@@ -296,7 +310,9 @@ export const REGION_PAGES = [
       { name: "Jammu & Kashmir", state: "Jammu and Kashmir", cities: ["Jammu", "Srinagar"] },
     ],
     projectsTitle: "Projects supplied in North India",
-    projects: [],
+    projects: [
+      { name: "Web Werks", city: "Noida" },
+    ],
     faqs: [
       {
         id: "nr-faq-1",
@@ -417,7 +433,14 @@ export const REGION_PAGES = [
       { name: "Puducherry", state: "Puducherry", cities: ["Puducherry"] },
     ],
     projectsTitle: "Projects supplied in South India",
-    projects: [],
+    projects: [
+      { name: "Foxconn Elephant Project", city: "Bengaluru" },
+      { name: "Sify City", city: "Bengaluru" },
+      { name: "Flipkart", city: "Hyderabad" },
+      { name: "Sify", city: "Hyderabad" },
+      { name: "Nokia Solutions and Networks", city: "Chennai" },
+      { name: "Mahatma Gandhi University", city: "Kochi" },
+    ],
     faqs: [
       {
         id: "st-faq-1",

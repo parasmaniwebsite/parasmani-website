@@ -178,7 +178,10 @@ const RegionPage = ({ path }) => {
         <section className="w-full bg-[#FAFAFA] px-6 py-16 md:py-24">
           <div className="mx-auto max-w-[1100px]">
             <h2 className="h2 text-center text-[#18234D]">{region.projectsTitle}</h2>
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+            <p className="mx-auto mt-4 max-w-[640px] text-center text-[16px] text-[#474747]">
+              A few of the sites where Parasmani copper tubes are installed.
+            </p>
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {region.projects.map((p) => (
                 <li key={p.name} className="rounded-2xl border border-gray-100 bg-white p-6">
                   <span className="text-[17px] font-medium text-[#18234D]">{p.name}</span>
