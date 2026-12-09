@@ -153,9 +153,11 @@ export default function IndustryMainPage() {
     <>
       <style>{`
         .industry-section * { box-sizing: border-box; }
+        /* No min-height: the section ends where the arc ends, so the grey arc
+           meets the footer with no white band (100vh left a gap on tall
+           screens). */
         .industry-section {
           width: 100%;
-          min-height: 100vh;
           background: #ffffff;
           display: flex;
           flex-direction: column;
@@ -216,9 +218,18 @@ export default function IndustryMainPage() {
           background: #F7F7F7;
           pointer-events: none;
         }
+        /* The arc keeps its full size and runs down to the footer; only the
+           copy moves. At full width the arena is ~540px tall under a ~260px
+           header, so on a laptop at 100% zoom (1536x690 with Windows 125%
+           scaling) "Know More" sat below the fold at bottom: 12%. This lifts
+           the copy by however much the arena overflows the screen, between
+           12% (tall screens, unchanged) and 32% (still clear of the upper
+           icons). */
         .ind-center-content {
           position: absolute;
           bottom: 12%;
+          bottom: clamp(12%, calc(100% + 290px - 100vh), 32%);
+          bottom: clamp(12%, calc(100% + 290px - 100svh), 32%);
           left: 50%;
           width: 54%;
           text-align: center;
@@ -320,10 +331,13 @@ background: linear-gradient(to bottom, #B85535, #EB8047);
           .ind-subhead {
             margin-bottom: 30px;
           }
-          /* padding-top reserves the arc band; height then comes from the copy */
+          /* padding-top reserves the arc band; height then comes from the copy.
+             The lowest icons sit at ~33% of the width, so 44% clears them while
+             leaving less dead space above the copy (58% pushed "Know More"
+             below the fold on a phone). */
           .ind-arena-inner {
             padding-bottom: 0;
-            padding-top: 58%;
+            padding-top: 44%;
           }
           /* geometry comes from semicircleStyle so it tracks the icon arc */
           .ind-center-content {

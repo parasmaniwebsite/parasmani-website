@@ -124,6 +124,16 @@ export const pageMeta = {
     description:
       "Parasmani copper tubes, coils & fittings direct from our factory across West Bengal, Odisha, Jharkhand, Chhattisgarh & Bihar. Dispatch in 7-10 days.",
   },
+  "/copper-tubes-north-east-india": {
+    title: "Copper Tube Supplier in North East India | Parasmani",
+    description:
+      "Parasmani copper tubes, coils & fittings direct from our factory to Guwahati, Assam & all eight North Eastern states. Dispatch in 7-10 days.",
+  },
+  "/copper-tubes-export": {
+    title: "Copper Tube Manufacturer in India for Export | Parasmani",
+    description:
+      "Seamless copper tubes, coils & fittings from our factory in Gujarat, India, made to ASTM B280, EN 1057 & JIS H 3300. Export enquiries welcome.",
+  },
   "/copper-tubes-south-india": {
     title: "Copper Tube Supplier in South India | Parasmani",
     description:

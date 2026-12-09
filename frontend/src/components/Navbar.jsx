@@ -20,7 +20,9 @@ const NAV_LINKS = [
       { label: "Gujarat, Rajasthan & MP", href: "/copper-tubes-gujarat-rajasthan-mp" },
       { label: "North India", href: "/copper-tubes-north-india" },
       { label: "East & Central India", href: "/copper-tubes-east-central-india" },
+      { label: "North East India", href: "/copper-tubes-north-east-india" },
       { label: "South India", href: "/copper-tubes-south-india" },
+      { label: "Export", href: "/copper-tubes-export" },
     ],
   },
   {
