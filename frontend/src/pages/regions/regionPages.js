@@ -87,7 +87,7 @@ export const REGION_PAGES = [
     eyebrow: "Maharashtra & Goa",
     h1: "Copper Tubes, Coils and Fittings in Maharashtra and Goa",
     intro:
-      "Parasmani makes seamless copper tubes in Umbergaon, on the Gujarat–Maharashtra border. Buy from ready stock through our dealer Madhukar Impex, or order direct from the factory with dispatch in 7 to 10 days.",
+      "Parasmani makes seamless copper tubes in Umbergaon, on the Gujarat–Maharashtra border, about 160 km from Mumbai. Buy from ready stock through our dealer Madhukar Impex in Mumbai, or order direct from the factory with dispatch in 7 to 10 days.",
     glance: [
       MANUFACTURER,
       PRODUCTS,
@@ -154,6 +154,7 @@ export const REGION_PAGES = [
       { name: "Engineering College", city: "Pimpri, Pune", group: "Pune region" },
       { name: "Vodafone", city: "Kolhapur", group: "Western Maharashtra and Konkan" },
       { name: "Lloyds Metals", city: "Hedri, Gadchiroli", group: "Vidarbha" },
+      { name: "Medewar Hotel", city: "Nanded", group: "Marathwada" },
     ],
     faqs: [
       {
