@@ -21,6 +21,7 @@ import ahmedabad from "../../assets/regions/ahmedabad-atal-bridge.webp";
 import delhi from "../../assets/regions/delhi-india-gate.webp";
 import kolkata from "../../assets/regions/kolkata-howrah-bridge.webp";
 import bengaluru from "../../assets/regions/bengaluru-vidhana-soudha.webp";
+import getStartedImg from "../../assets/products/sct/getStartedImg.webp";
 
 const HERO = {
   maharashtra: { src: mumbai, alt: "Bandra–Worli Sea Link and the Mumbai skyline", width: 1920, height: 1129 },
@@ -44,7 +45,6 @@ const RegionPage = ({ path }) => {
   const region = REGION_BY_PATH[path];
   const [openFaq, setOpenFaq] = useState(0);
   const hero = HERO[region.image];
-  const whatsappUrl = `https://wa.me/919819134044?text=${encodeURIComponent(region.whatsapp)}`;
   const glanceId = `${region.image}-glance`;
   const citiesId = `${region.image}-cities`;
 
@@ -52,36 +52,17 @@ const RegionPage = ({ path }) => {
     <div className="w-full bg-white font-albert text-[#272727] antialiased overflow-x-clip">
       {/* 1. Hero: same pattern as the Downloads header. Text on white at
           left, photo on the right fading into white (from below on mobile). */}
-      <section className="relative flex w-full flex-col-reverse overflow-hidden bg-white md:min-h-[520px] md:flex-row md:items-center">
-        <div className="relative z-20 mx-auto w-full max-w-[1360px] px-6 py-10 sm:px-12 md:px-16 md:py-20 lg:px-20">
-          <div className="max-w-[560px]">
-            <span className="eyebrow-2 mb-4 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
-              {region.eyebrow}
-            </span>
-            <h1 className="h1 leading-[1.15] text-[#18234D]">{region.h1}</h1>
-            <p className="p1 mt-6 font-light leading-[1.6] text-[#19234D]/85">{region.intro}</p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link
-                to="/contact"
-                className="b2 inline-flex h-[52px] items-center justify-center rounded-full bg-[#18234D] px-8 font-medium text-white transition-colors hover:bg-[#253468]"
-              >
-                Enquire Now
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="b2 inline-flex h-[52px] items-center justify-center rounded-full border border-[#18234D] bg-white/70 px-8 font-medium text-[#18234D] transition-colors hover:bg-[#F8F1E8]"
-              >
-                WhatsApp Us
-              </a>
-            </div>
+      <header className="relative flex min-h-[300px] w-full select-none flex-col-reverse items-stretch overflow-hidden border-b border-gray-100 bg-white md:min-h-[260px] md:flex-row md:items-center md:border-b-0 lg:min-h-[280px]">
+        <div className="relative z-20 mx-auto flex w-full max-w-[1360px] items-center px-5 py-8 sm:px-12 md:px-16 md:py-10 lg:px-20">
+          <div className="w-full max-w-[550px] text-center md:text-left">
+            <h1 className="h1 mb-3 tracking-tight text-[#18234D]">{region.h1}</h1>
+            <p className="p1 mx-auto max-w-[480px] font-light leading-relaxed text-[#19234D]/85 md:mx-0">{region.intro}</p>
           </div>
         </div>
 
-        <div className="pointer-events-none relative h-[220px] w-full shrink-0 sm:h-[280px] md:absolute md:inset-y-0 md:right-0 md:h-full md:w-2/3 lg:w-3/5">
-          <div className="absolute inset-y-0 left-0 z-10 hidden w-1/2 bg-gradient-to-r from-white via-white/80 to-transparent md:block" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-white via-transparent to-transparent md:hidden" />
+        <div className="pointer-events-none relative z-0 h-[180px] w-full shrink-0 self-stretch md:absolute md:inset-y-0 md:right-0 md:h-full md:w-2/3 lg:w-3/5">
+          <div className="absolute inset-y-0 left-0 z-10 hidden w-full bg-gradient-to-r from-white via-white/80 to-transparent md:block md:w-1/3" />
+          <div className="absolute inset-0 z-10 block bg-gradient-to-t from-white via-transparent to-transparent md:hidden" />
           <img
             src={hero.src}
             alt={hero.alt}
@@ -91,7 +72,7 @@ const RegionPage = ({ path }) => {
             className="h-full w-full select-none object-cover object-center"
           />
         </div>
-      </section>
+      </header>
 
       {/* At a glance: the page's key facts as short, self-contained lines, so
           AI answer engines (Google AI Overviews, ChatGPT, Perplexity) can
@@ -332,27 +313,50 @@ const RegionPage = ({ path }) => {
         </div>
       </nav>
 
-      {/* 8. Closing CTA */}
-      <section className="w-full bg-[#17234F] px-6 py-16 md:py-20">
-        <div className="mx-auto flex max-w-[1100px] flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
-          <div>
-            <h2 className="h2 text-white">{region.ctaTitle}</h2>
-            <p className="p2 mt-3 text-white/90">{region.ctaText}</p>
+      {/* 8. GET STARTED: same layout and classes as the closing banner on
+          the product pages (StraightCopperTube.jsx), with its photo. */}
+      <section className="relative flex min-h-none items-center overflow-hidden bg-[#FBFBFB] pb-0 pt-10 lg:min-h-[480px] lg:pb-24 lg:pt-15">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-12 px-4 md:px-2 lg:grid-cols-12">
+          <div className="text-center lg:col-span-7 lg:pl-12 lg:text-left xl:pl-20">
+            <span className="eyebrow-2 mb-1 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
+              GET STARTED
+            </span>
+            <h2 className="h2 mb-4 leading-tight tracking-tight text-[#272727]">{region.ctaTitle}</h2>
+            <p className="p2 mx-auto mb-8 max-w-3xl font-albert font-extralight text-[#454545]/80 lg:mx-0 lg:mb-10">
+              {region.ctaText}
+            </p>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+              <Link
+                to="/contact"
+                className="b2 relative z-20 flex h-[54px] w-full items-center justify-center whitespace-nowrap rounded-full border border-[#162046] bg-white px-6 font-medium text-[#162046] transition-colors hover:bg-[#162046]/5 sm:w-[280px]"
+              >
+                Enquire Now
+              </Link>
+              <Link
+                to="/"
+                className="b2 flex h-[54px] w-full items-center justify-center whitespace-nowrap rounded-full bg-[#18234D] px-6 font-medium text-white shadow-sm transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] sm:w-[280px]"
+              >
+                Explore Parasmani
+              </Link>
+            </div>
           </div>
-          <div className="flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row">
-            <Link
-              to="/contact"
-              className="b2 inline-flex h-[52px] items-center justify-center rounded-full bg-white px-10 font-medium text-[#17234F] transition-colors hover:bg-[#F8F1E8]"
-            >
-              Enquire Now
-            </Link>
-            <Link
-              to="/"
-              className="b2 inline-flex h-[52px] items-center justify-center rounded-full border border-white/60 px-10 font-medium text-white transition-colors hover:bg-white/10"
-            >
-              Explore Parasmani
-            </Link>
+          <div className="pointer-events-none -mx-6 mt-8 block w-screen translate-x-2 select-none overflow-hidden lg:hidden">
+            <img
+              src={getStartedImg}
+              alt="Hands presenting a clean Parasmani straight copper tube"
+              loading="lazy"
+              className="h-auto min-h-[220px] w-full translate-y-2 object-cover object-center"
+            />
           </div>
+          <div className="pointer-events-none hidden h-full lg:col-span-5 lg:block" />
+        </div>
+        <div className="pointer-events-none absolute bottom-0 right-0 z-0 hidden h-full select-none items-end justify-end lg:flex lg:w-[45%]">
+          <img
+            src={getStartedImg}
+            alt="Hands presenting a clean Parasmani straight copper tube"
+            loading="lazy"
+            className="h-full w-auto max-w-[640px] translate-y-2 object-contain object-bottom object-right xl:max-w-[720px]"
+          />
         </div>
       </section>
     </div>
