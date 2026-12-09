@@ -194,9 +194,16 @@ export default function IndustryMainPage() {
           font-weight: 300;
           margin-bottom: 28px;
         }
+        /* The arena is a fixed-ratio box (height = 51% of width), so at full
+           width it was ~560px tall. Below the ~260px header that ran past the
+           bottom of a laptop screen (1536x690 at Windows 125% scaling) and hid
+           "Know More". Capping the width by the viewport height keeps the whole
+           arc and its button on screen; 720px is the floor below which the
+           copy would crowd the side icons. */
         .ind-arena-wrap {
           width: 100%;
-          max-width: 1100px;
+          max-width: min(1100px, max(720px, calc((100vh - 290px) / 0.51)));
+          max-width: min(1100px, max(720px, calc((100svh - 290px) / 0.51)));
           position: relative;
         }
         .ind-arena-inner {
@@ -320,10 +327,16 @@ background: linear-gradient(to bottom, #B85535, #EB8047);
           .ind-subhead {
             margin-bottom: 30px;
           }
-          /* padding-top reserves the arc band; height then comes from the copy */
+          .ind-arena-wrap {
+            max-width: 100%;
+          }
+          /* padding-top reserves the arc band; height then comes from the copy.
+             The lowest icons sit at ~33% of the width, so 44% clears them while
+             leaving less dead space above the copy (58% pushed "Know More"
+             below the fold on a phone). */
           .ind-arena-inner {
             padding-bottom: 0;
-            padding-top: 58%;
+            padding-top: 44%;
           }
           /* geometry comes from semicircleStyle so it tracks the icon arc */
           .ind-center-content {
