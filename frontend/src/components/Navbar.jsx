@@ -101,8 +101,8 @@ const Navbar = () => {
     <nav className="sticky top-0 z-50 w-full bg-[#ffffff] border-b border-[#E4D4C4]/30">
       <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center px-5 md:px-10 lg:px-[120px]">
         {/* Logo */}
-        <NavLink to="/" onClick={closeMenu} className="flex shrink-0 items-center">
-          <video autoPlay muted loop playsInline className="h-[48px] w-auto object-contain">
+        <NavLink to="/" onClick={closeMenu} aria-label="Parasmani home" className="flex shrink-0 items-center">
+          <video autoPlay muted loop playsInline aria-hidden="true" className="h-[48px] w-auto object-contain">
             <source src={logoMain} type="video/mp4" />
           </video>
         </NavLink>

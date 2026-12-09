@@ -52,7 +52,7 @@ export const pageMeta = {
   "/products": {
     title: "Copper Tubes, Coils & Fittings — Our Products | Parasmani",
     description:
-      "One range covering seamless straight copper tubes, soft annealed pancake coils and precision wrought fittings — engineered for HVAC/R, plumbing, medical gas and industrial use.",
+      "Seamless straight copper tubes, soft annealed pancake coils and precision wrought fittings, engineered for HVAC/R, plumbing, medical gas and industrial use.",
   },
   "/straight-copper-tubes": {
     title: "Seamless Copper Tubes Manufacturer | Parasmani",
