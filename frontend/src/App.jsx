@@ -25,6 +25,7 @@ import ProductMainPage from "./pages/products/ProductMainPage.jsx";
 import HvacRefrigiration from "./pages/industries/HvacRefrigiration.jsx";
 import MedicalGas from "./pages/industries/MedicalGas.jsx";
 import HouseHoldAndFuelGas from "./pages/industries/HouseHoldAndFuelGas.jsx";
+import MaharashtraGoa from "./pages/regions/MaharashtraGoa.jsx";
 import PlumbingAndWaterSupply from "./pages/industries/PlumbingAndWaterSupply.jsx";
 import IndustrialAndProcessApplications from "./pages/industries/IndustrialAndProcessApplications.jsx";
 
@@ -114,6 +115,8 @@ const App = () => {
         <Route path="/medical-gas" element={<MedicalGas />} />
 
         <Route path="/household-fuel-gas" element={<HouseHoldAndFuelGas />} />
+
+        <Route path="/copper-tubes-maharashtra-goa" element={<MaharashtraGoa />} />
 
         <Route
           path="/plumbing-water-supply"

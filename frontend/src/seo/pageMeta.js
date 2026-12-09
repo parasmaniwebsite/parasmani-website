@@ -102,6 +102,14 @@ export const pageMeta = {
       "Copper tubes for cold storage, food & beverage, dairy, pharma, heat exchangers, marine & defence. Rated from -40°C, built to global standards by Parasmani.",
   },
 
+  // ── Regions ───────────────────────────────────────────────────────────
+  // Not in the hand-off. Written locally from facts the owner gave (Dec 2026).
+  "/copper-tubes-maharashtra-goa": {
+    title: "Copper Tube Supplier in Maharashtra & Goa | Parasmani",
+    description:
+      "Parasmani copper tubes, coils & fittings across Maharashtra & Goa: ready stock via our dealer Madhukar Impex, or direct from our factory in 7-10 days.",
+  },
+
   // ── Company ───────────────────────────────────────────────────────────
   "/about": {
     title: "About Parasmani — Copper Tube Manufacturer, Gujarat",

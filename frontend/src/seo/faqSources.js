@@ -20,6 +20,8 @@ import { FAQ_DATA as houseHoldFaqs } from "../pages/industries/HouseHoldAndFuelG
 import { FAQ_DATA as plumbingFaqs } from "../pages/industries/PlumbingAndWaterSupply/faqData";
 import { FAQ_DATA as industrialFaqs } from "../pages/industries/IndustrialAndProcessApplications/faqData";
 
+import { FAQ_DATA as maharashtraGoaFaqs } from "../pages/regions/maharashtraGoa/faqData";
+
 import { faqs as straightTubeFaqs } from "../pages/products/straightCopperTube/faqData";
 import { faqs as pancakeCoilFaqs } from "../pages/products/pancake/faqData";
 import { faqs as copperFittingsFaqs } from "../pages/products/copperFittings/faqData";
@@ -33,4 +35,5 @@ export const faqsByRoute = {
   "/straight-copper-tubes": straightTubeFaqs,
   "/pancake-copper-coil": pancakeCoilFaqs,
   "/copper-fittings": copperFittingsFaqs,
+  "/copper-tubes-maharashtra-goa": maharashtraGoaFaqs,
 };
