@@ -290,12 +290,20 @@ const MaharashtraGoa = () => (
             Send your sizes and quantity. We will quote from stock or from the factory.
           </p>
         </div>
-        <Link
-          to="/contact"
-          className="b2 inline-flex h-[52px] shrink-0 items-center justify-center rounded-full bg-white px-10 font-medium text-[#17234F] transition-colors hover:bg-[#F8F1E8]"
-        >
-          Enquire Now
-        </Link>
+        <div className="flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row">
+          <Link
+            to="/contact"
+            className="b2 inline-flex h-[52px] items-center justify-center rounded-full bg-white px-10 font-medium text-[#17234F] transition-colors hover:bg-[#F8F1E8]"
+          >
+            Enquire Now
+          </Link>
+          <Link
+            to="/"
+            className="b2 inline-flex h-[52px] items-center justify-center rounded-full border border-white/60 px-10 font-medium text-white transition-colors hover:bg-white/10"
+          >
+            Explore Parasmani
+          </Link>
+        </div>
       </div>
     </section>
   </div>
