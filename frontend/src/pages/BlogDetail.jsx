@@ -6,6 +6,7 @@ import { BRAND_SUFFIX, SITE_URL } from "../seo/pageMeta";
 import { buildArticleGraph } from "../seo/schema";
 import JsonLd from "../components/JsonLd";
 import { getPrerenderData } from "../seo/prerenderData";
+import { blogMetaDescription } from "../seo/blogDescription";
 
 const checkerPattern = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3Crect x='40' y='40' width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3C/svg%3E`;
 
@@ -71,6 +72,10 @@ const BlogDetail = () => {
       ? blog.category.name
       : blog?.category;
 
+  // Search snippet: the admin "description" field often holds the
+  // "SECTION · N MIN READ" label, so this falls back to the article's opening.
+  const metaDescription = blog ? blogMetaDescription(blog) : null;
+
   // Render Skeleton Loader to match your layout metrics
   if (loading) {
     return (
@@ -113,25 +118,25 @@ const BlogDetail = () => {
       {/* Built here rather than in seo/pageMeta.js because the post is fetched
           at runtime. React 19 hoists these into <head>. */}
       <title>{`${blog.title} | ${BRAND_SUFFIX}`}</title>
-      {blog.description && (
-        <meta name="description" content={blog.description} />
+      {metaDescription && (
+        <meta name="description" content={metaDescription} />
       )}
       <link rel="canonical" href={`${SITE_URL}/blog/${blog.slug || slug}`} />
       <meta property="og:title" content={`${blog.title} | ${BRAND_SUFFIX}`} />
-      {blog.description && (
-        <meta property="og:description" content={blog.description} />
+      {metaDescription && (
+        <meta property="og:description" content={metaDescription} />
       )}
       <meta property="og:url" content={`${SITE_URL}/blog/${blog.slug || slug}`} />
       <meta property="og:type" content="article" />
       <meta name="twitter:title" content={`${blog.title} | ${BRAND_SUFFIX}`} />
-      {blog.description && (
-        <meta name="twitter:description" content={blog.description} />
+      {metaDescription && (
+        <meta name="twitter:description" content={metaDescription} />
       )}
 
       {/* Article graph. The image is resolved the same way the hero below
           resolves it, so the markup points at the picture actually shown. */}
       <JsonLd
-        graph={buildArticleGraph(blog, {
+        graph={buildArticleGraph({ ...blog, description: metaDescription }, {
           url: `${SITE_URL}/blog/${blog.slug || slug}`,
           image: blog.image
             ? blog.image.startsWith("http://") || blog.image.startsWith("https://")
