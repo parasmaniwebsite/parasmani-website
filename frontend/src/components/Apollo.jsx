@@ -131,6 +131,8 @@ const Apollo = () => {
           <button
             key={index}
             onClick={() => setActiveIndex(index)}
+            aria-label={`Show testimonial ${index + 1} of ${testimonials.length}`}
+            aria-current={activeIndex === index ? "true" : undefined}
             className={`h-[6px] w-[6px] rounded-full transition-all ${
               activeIndex === index ? "bg-[#14204A] w-[22px]" : "bg-[#D7DDE8]"
             }`}

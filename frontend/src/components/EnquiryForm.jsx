@@ -346,6 +346,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             type="text"
             name="fullName"
             placeholder="Full Name"
+            aria-label="Full name"
+            autoComplete="name"
             value={formData.fullName}
             onChange={handleChange}
             required
@@ -381,6 +383,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
                   <input
                     type="text"
                     placeholder="Search country code..."
+                    aria-label="Search country code"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full text-xs border border-gray-200 rounded-lg p-2 outline-none focus:border-slate-400 font-albert"
@@ -416,6 +419,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             type="number"
             name="contactNumber"
             placeholder="Contact"
+            aria-label="Contact number"
+            autoComplete="tel-national"
             value={formData.contactNumber}
             onChange={handleChange}
             required
@@ -436,6 +441,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             type="email"
             name="email"
             placeholder="Email"
+            aria-label="Email"
+            autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             required
@@ -456,6 +463,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             rows="2"
             name="message"
             placeholder="Message"
+            aria-label="Message"
             value={formData.message}
             onChange={handleChange}
             required

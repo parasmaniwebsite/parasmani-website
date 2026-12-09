@@ -434,11 +434,12 @@ export default function CopperTubeWeightCalculator() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                             <div>
                                 <div className="flex justify-between items-center mb-1.5">
-                                    <label style={{ fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase" }}>Outer Diameter (OD)</label>
+                                    <label htmlFor="wc-od" style={{ fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase" }}>Outer Diameter (OD)</label>
                                     <UnitToggle options={["mm", "in"]} value={odUnit} onChange={handleOdUnitChange} />
                                 </div>
                                 {/* Plain text keyboard, not a numeric pad: inch sizes need space, "/" and "-". */}
                                 <input
+                                    id="wc-od"
                                     type="text"
                                     inputMode="text"
                                     autoComplete="off"
@@ -459,12 +460,12 @@ export default function CopperTubeWeightCalculator() {
 
                             <div>
                                 <div className="flex justify-between items-center mb-1.5">
-                                    <label style={{ fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase" }}>Wall Thickness (T)</label>
+                                    <label htmlFor="wc-wall" style={{ fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase" }}>Wall Thickness (T)</label>
                                     <UnitToggle options={["mm", "in", "SWG"]} value={wallUnit} onChange={handleWallUnitChange} />
                                 </div>
                                 {wallUnit === "SWG" ? (
                                     <select
-                                        value={swgValue} onChange={(e) => setSwgValue(e.target.value)}
+                                        id="wc-wall" value={swgValue} onChange={(e) => setSwgValue(e.target.value)}
                                         className="w-full h-[38px] border border-slate-300 rounded-md px-2 text-sm outline-none text-slate-900 bg-white"
                                     >
                                         {Object.keys(SWG_MM).map((g) => (
@@ -473,7 +474,7 @@ export default function CopperTubeWeightCalculator() {
                                     </select>
                                 ) : (
                                     <input
-                                        type="number" min="0" value={wallDisplay} onChange={(e) => setWallDisplay(e.target.value)} placeholder="e.g. 1.00"
+                                        id="wc-wall" type="number" min="0" value={wallDisplay} onChange={(e) => setWallDisplay(e.target.value)} placeholder="e.g. 1.00"
                                         className="w-full h-[38px] border border-slate-300 rounded-md px-3 text-sm focus:border-[#1b255d] outline-none text-slate-900"
                                     />
                                 )}
@@ -489,11 +490,11 @@ export default function CopperTubeWeightCalculator() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                             <div>
                                 <div className="flex justify-between items-center mb-1.5">
-                                    <label style={{ fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase" }}>Length Per Piece</label>
+                                    <label htmlFor="wc-length" style={{ fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase" }}>Length Per Piece</label>
                                     <UnitToggle options={["m", "ft"]} value={lengthUnit} onChange={handleLengthUnitChange} />
                                 </div>
                                 <input
-                                    type="number" min="0" value={lengthDisplay} onChange={(e) => setLengthDisplay(e.target.value)}
+                                    id="wc-length" type="number" min="0" value={lengthDisplay} onChange={(e) => setLengthDisplay(e.target.value)}
                                     className="w-full h-[38px] border border-slate-300 rounded-md px-3 text-sm focus:border-[#1b255d] outline-none text-slate-900"
                                 />
                                 <div className="flex flex-wrap gap-1.5 mt-2">
@@ -510,20 +511,20 @@ export default function CopperTubeWeightCalculator() {
                             </div>
 
                             <div>
-                                <label style={{ display: "block", fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase", marginBottom: 6 }}>Number of Pieces</label>
+                                <label style={{ display: "block", fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase", marginBottom: 6 }} htmlFor="wc-pieces">Number of Pieces</label>
                                 <input
-                                    type="number" min="1" step="1" value={pieces} onChange={(e) => setPieces(e.target.value)}
+                                    id="wc-pieces" type="number" min="1" step="1" value={pieces} onChange={(e) => setPieces(e.target.value)}
                                     className="w-full h-[38px] border border-slate-300 rounded-md px-3 text-sm focus:border-[#1b255d] outline-none text-slate-900"
                                 />
                             </div>
                         </div>
 
                         <div className="mt-5 mb-6">
-                            <label style={{ display: "block", fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase", marginBottom: 6 }}>
+                            <label style={{ display: "block", fontSize: 13, fontWeight: 400, color: "#272727", textTransform: "uppercase", marginBottom: 6 }} htmlFor="wc-desc">
                                 Description <span style={{ fontWeight: 400, textTransform: "none", color: "#64748b" }}>(optional — used in job list)</span>
                             </label>
                             <input
-                                type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. Suction line — 3rd floor AHU"
+                                id="wc-desc" type="text" value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g. Suction line — 3rd floor AHU"
                                 className="w-full h-[38px] border border-slate-300 rounded-md px-3 text-sm focus:border-[#1b255d] outline-none text-slate-900"
                             />
                         </div>
@@ -565,9 +566,9 @@ export default function CopperTubeWeightCalculator() {
 
                     <div className="p-4 sm:p-6">
                         <div className="mb-5">
-                            <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#334155", textTransform: "uppercase", marginBottom: 6 }}>Project / Reference Name</label>
+                            <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#334155", textTransform: "uppercase", marginBottom: 6 }} htmlFor="wc-project">Project / Reference Name</label>
                             <input
-                                type="text" value={projectName} onChange={(e) => setProjectName(e.target.value)} placeholder="e.g. Hotel HVACR Installation — Block B"
+                                id="wc-project" type="text" value={projectName} onChange={(e) => setProjectName(e.target.value)} placeholder="e.g. Hotel HVACR Installation — Block B"
                                 className="w-full h-[38px] border border-slate-300 rounded-md px-3 text-sm focus:border-[#1b255d] outline-none text-slate-900"
                             />
                         </div>
