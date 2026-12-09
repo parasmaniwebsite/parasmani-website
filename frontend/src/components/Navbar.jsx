@@ -13,6 +13,7 @@ const NAV_LINKS = [
       { label: "About Us", href: "/about" },
       { label: "Quality and Assurance", href: "/quality" },
       { label: "Certifications and Approvals", href: "/certifications" },
+      { label: "Maharashtra & Goa", href: "/copper-tubes-maharashtra-goa" },
     ],
   },
   {
