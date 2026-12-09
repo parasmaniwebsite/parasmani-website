@@ -177,6 +177,7 @@ const CertificatesAndApprovals = () => {
         
         {/* VIEW 1: CERTIFICATES LAYOUT TAB */}
         {activeTab === "Certificates" && (
+          <div className="w-full flex flex-col gap-12 md:gap-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full max-w-6xl mx-auto items-start justify-center">
             {certificatesData.map((cert) => (
               <div key={cert.id} className="flex flex-col items-center w-full max-w-sm mx-auto">
@@ -247,6 +248,37 @@ const CertificatesAndApprovals = () => {
                 </h3>
               </div>
             ))}
+          </div>
+
+          {/* BIS licence. BIS does not issue a fresh certificate when a licence
+              is transferred, so there is no document to show: the licence
+              number and a pointer to BIS let visitors verify it themselves. */}
+          <div className="w-full max-w-6xl mx-auto bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-7 sm:px-10 sm:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="text-center md:text-left">
+              <span className="font-albert text-xs sm:text-sm font-medium uppercase tracking-wider text-gray-500 block mb-3">
+                BIS Licence · ISI Mark
+              </span>
+              <h3 className="font-albert text-lg sm:text-xl font-semibold text-[#18234D] tracking-tight">
+                Bureau of Indian Standards
+              </h3>
+              <p className="font-albert text-sm text-[#474747] mt-2 leading-relaxed">
+                Wrought copper tubes for refrigeration and air-conditioning, IS 10773
+              </p>
+              <p className="font-albert text-sm text-[#474747] mt-1">
+                Licence No. <span className="font-semibold text-[#18234D] whitespace-nowrap">CM/L-7100071995</span>
+              </p>
+            </div>
+            <a
+              href="https://www.bis.gov.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-center shrink-0 inline-flex items-center gap-2 rounded-full border border-[#18234D] px-6 py-3 font-albert text-sm font-medium text-[#18234D] hover:bg-[#18234D] hover:text-white transition-colors duration-300"
+            >
+              Verify on www.bis.gov.in
+              <span aria-hidden="true">↗</span>
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
           </div>
         )}
 

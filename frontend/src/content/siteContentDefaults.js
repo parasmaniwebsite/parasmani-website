@@ -26,7 +26,6 @@ import packagingFittings_packagingImg2 from "../assets/products/copperFitting/pa
 import packagingFittings_packagingImg3 from "../assets/products/copperFitting/packagingImg3.svg";
 import certificates_isoCertificate1 from "../assets/certifications/isoCertificate1.webp";
 import certificates_isoCertificate2 from "../assets/certifications/isoCertificate2.webp";
-import certificates_BIScertificate from "../assets/certifications/BIScertificate.webp";
 
 const SITE_CONTENT_DEFAULTS = {
   "packaging-sct": [
@@ -118,14 +117,12 @@ const SITE_CONTENT_DEFAULTS = {
       imgUrl: certificates_isoCertificate2,
       isAvailable: true,
     },
-    {
-      id: 3,
-      type: "BIS Certificate",
-      title: "BUREAU OF INDIAN STANDARDS",
-      issuer: "CM/L - 7100071995",
-      imgUrl: certificates_BIScertificate,
-      isAvailable: true,
-    },
+    // Was the BIS letter, which is in the old company's name. BIS issues no new
+    // certificate on transfer, so the licence is shown as its own card below
+    // the grid (CertificationsAndApprovals.jsx) instead.
+    // isAvailable stays true: the live ISO 45001 override in this slot does
+    // not set it, and with no image the page still shows "Coming Soon".
+    { id: 3, type: "Certification", title: "Coming Soon", isAvailable: true },
     // 6 "Coming Soon" Slots to make it a perfect 9-card matrix
     { id: 4, type: "Certification", title: "Coming Soon", isAvailable: false },
     { id: 5, type: "Certification", title: "Coming Soon", isAvailable: false },
