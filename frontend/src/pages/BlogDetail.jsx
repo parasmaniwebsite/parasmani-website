@@ -6,7 +6,7 @@ import { BRAND_SUFFIX, SITE_URL } from "../seo/pageMeta";
 import { buildArticleGraph } from "../seo/schema";
 import JsonLd from "../components/JsonLd";
 import { getPrerenderData } from "../seo/prerenderData";
-import { blogMetaDescription } from "../seo/blogDescription";
+import { blogMetaDescription, blogMetaTitle } from "../seo/blogDescription";
 
 const checkerPattern = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3Crect x='40' y='40' width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3C/svg%3E`;
 
@@ -75,6 +75,7 @@ const BlogDetail = () => {
   // Search snippet: the admin "description" field often holds the
   // "SECTION · N MIN READ" label, so this falls back to the article's opening.
   const metaDescription = blog ? blogMetaDescription(blog) : null;
+  const metaTitle = blog ? blogMetaTitle(blog.title, BRAND_SUFFIX) : "";
 
   // Render Skeleton Loader to match your layout metrics
   if (loading) {
@@ -117,18 +118,18 @@ const BlogDetail = () => {
     <div className="min-h-screen bg-white font-sans text-[#1a1a1a] antialiased">
       {/* Built here rather than in seo/pageMeta.js because the post is fetched
           at runtime. React 19 hoists these into <head>. */}
-      <title>{`${blog.title} | ${BRAND_SUFFIX}`}</title>
+      <title>{metaTitle}</title>
       {metaDescription && (
         <meta name="description" content={metaDescription} />
       )}
       <link rel="canonical" href={`${SITE_URL}/blog/${blog.slug || slug}`} />
-      <meta property="og:title" content={`${blog.title} | ${BRAND_SUFFIX}`} />
+      <meta property="og:title" content={metaTitle} />
       {metaDescription && (
         <meta property="og:description" content={metaDescription} />
       )}
       <meta property="og:url" content={`${SITE_URL}/blog/${blog.slug || slug}`} />
       <meta property="og:type" content="article" />
-      <meta name="twitter:title" content={`${blog.title} | ${BRAND_SUFFIX}`} />
+      <meta name="twitter:title" content={metaTitle} />
       {metaDescription && (
         <meta name="twitter:description" content={metaDescription} />
       )}

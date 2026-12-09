@@ -37,6 +37,18 @@ const shorten = (text) => {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "")}…`;
 };
 
+/* <title> for a post. Google shows roughly the first 60 characters and puts
+   the site name beside the result anyway, so " | Parasmani Copper" is added
+   only when it still fits; on longer titles it would just push the post's own
+   words out of view. */
+const MAX_TITLE = 60;
+
+export const blogMetaTitle = (title, brand) => {
+  const own = clean(title);
+  const withBrand = `${own} | ${brand}`;
+  return withBrand.length <= MAX_TITLE ? withBrand : own;
+};
+
 export const blogMetaDescription = (blog) => {
   const own = clean(blog?.description);
   if (!looksLikeLabel(own)) return own;
