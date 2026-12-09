@@ -18,6 +18,9 @@
  *  - Projects: site names the owner has supplied, shown inside the city card
  *    named by `group` (must match a cityGroups name). No dealer names other
  *    than Madhukar.
+ *  - Cities: keep each card to the main 4-8 towns plus any town with a named
+ *    site. Long town lists read as keyword stuffing to Google; the pan-India
+ *    banner covers everywhere else.
  *  - Do not add a claim that is not true for the whole zone. If a zone gets a
  *    dealer, change its `routes` and FAQs here and nothing else.
  *
@@ -130,13 +133,13 @@ export const REGION_PAGES = [
       "Copper tubes, coils and fittings for HVAC, refrigeration, medical gas and plumbing projects across Maharashtra and Goa.",
     states: ["Maharashtra", "Goa"],
     cityGroups: [
-      { name: "Mumbai Metropolitan Region", state: "Maharashtra", cities: ["Mumbai", "Thane", "Navi Mumbai", "Bhiwandi", "Kalyan-Dombivli", "Ulhasnagar", "Ambernath-Badlapur", "Mira-Bhayandar", "Vasai-Virar", "Palghar", "Boisar", "Panvel", "Taloja"] },
-      { name: "Pune region", state: "Maharashtra", cities: ["Pune", "Pimpri-Chinchwad", "Hinjewadi", "Chakan", "Talegaon", "Ranjangaon", "Shirwal", "Lonavala", "Baramati"] },
-      { name: "North Maharashtra", state: "Maharashtra", cities: ["Nashik", "Sinnar", "Igatpuri", "Malegaon", "Jalgaon", "Dhule", "Nandurbar", "Ahilyanagar (Ahmednagar)", "Shirdi"] },
-      { name: "Marathwada", state: "Maharashtra", cities: ["Chhatrapati Sambhajinagar (Aurangabad)", "Waluj", "Jalna", "Beed", "Parbhani", "Nanded", "Latur", "Dharashiv (Osmanabad)", "Hingoli"] },
-      { name: "Vidarbha", state: "Maharashtra", cities: ["Nagpur", "Butibori", "Wardha", "Amravati", "Akola", "Yavatmal", "Chandrapur", "Gadchiroli", "Gondia", "Bhandara", "Washim", "Buldhana"] },
-      { name: "Western Maharashtra and Konkan", state: "Maharashtra", cities: ["Kolhapur", "Ichalkaranji", "Sangli", "Satara", "Karad", "Solapur", "Ratnagiri", "Chiplun", "Roha", "Alibag", "Sindhudurg"] },
-      { name: "Goa", state: "Goa", cities: ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Ponda", "Verna", "Kundaim", "Bicholim"] },
+      { name: "Mumbai Metropolitan Region", state: "Maharashtra", cities: ["Mumbai", "Thane", "Navi Mumbai", "Bhiwandi", "Kalyan-Dombivli", "Vasai-Virar", "Palghar", "Panvel"] },
+      { name: "Pune region", state: "Maharashtra", cities: ["Pune", "Pimpri-Chinchwad", "Chakan", "Talegaon", "Ranjangaon", "Baramati"] },
+      { name: "North Maharashtra", state: "Maharashtra", cities: ["Nashik", "Sinnar", "Jalgaon", "Dhule", "Ahilyanagar (Ahmednagar)"] },
+      { name: "Marathwada", state: "Maharashtra", cities: ["Chhatrapati Sambhajinagar (Aurangabad)", "Jalna", "Nanded", "Latur"] },
+      { name: "Vidarbha", state: "Maharashtra", cities: ["Nagpur", "Butibori", "Amravati", "Akola", "Chandrapur", "Gadchiroli"] },
+      { name: "Western Maharashtra and Konkan", state: "Maharashtra", cities: ["Kolhapur", "Sangli", "Satara", "Solapur", "Ratnagiri"] },
+      { name: "Goa", state: "Goa", cities: ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Verna"] },
     ],
     projects: [
       { name: "Bloomberg", city: "Mumbai", group: "Mumbai Metropolitan Region" },
@@ -231,13 +234,13 @@ export const REGION_PAGES = [
       "Copper for HVAC and refrigeration, pharma and chemical plants, hospitals and plumbing across Gujarat, Rajasthan and Madhya Pradesh.",
     states: ["Gujarat", "Rajasthan", "Madhya Pradesh", "Dadra and Nagar Haveli and Daman and Diu"],
     cityGroups: [
-      { name: "South Gujarat", state: "Gujarat", cities: ["Umbergaon", "Vapi", "Sarigam", "Valsad", "Navsari", "Surat", "Hazira", "Bharuch", "Dahej", "Ankleshwar", "Jhagadia"] },
-      { name: "Central Gujarat", state: "Gujarat", cities: ["Vadodara", "Anand", "Nadiad", "Halol", "Savli", "Godhra", "Dahod"] },
-      { name: "Ahmedabad and North Gujarat", state: "Gujarat", cities: ["Ahmedabad", "Gandhinagar", "Sanand", "Changodar", "Mehsana", "Kalol", "Becharaji", "Himmatnagar", "Palanpur", "Patan"] },
-      { name: "Saurashtra and Kutch", state: "Gujarat", cities: ["Rajkot", "Jamnagar", "Bhavnagar", "Morbi", "Junagadh", "Porbandar", "Amreli", "Surendranagar", "Gandhidham", "Bhuj", "Mundra", "Kandla"] },
-      { name: "Daman and Dadra & Nagar Haveli", state: "Dadra and Nagar Haveli and Daman and Diu", cities: ["Daman", "Silvassa", "Diu"] },
-      { name: "Rajasthan", state: "Rajasthan", cities: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner", "Alwar", "Bhiwadi", "Neemrana", "Bhilwara", "Sikar", "Chittorgarh", "Pali"] },
-      { name: "Madhya Pradesh", state: "Madhya Pradesh", cities: ["Indore", "Pithampur", "Bhopal", "Mandideep", "Jabalpur", "Gwalior", "Ujjain", "Dewas", "Sagar", "Ratlam", "Satna", "Rewa"] },
+      { name: "South Gujarat", state: "Gujarat", cities: ["Umbergaon", "Vapi", "Valsad", "Surat", "Bharuch", "Dahej", "Ankleshwar"] },
+      { name: "Central Gujarat", state: "Gujarat", cities: ["Vadodara", "Anand", "Halol", "Godhra"] },
+      { name: "Ahmedabad and North Gujarat", state: "Gujarat", cities: ["Ahmedabad", "Gandhinagar", "Sanand", "Mehsana", "Kalol"] },
+      { name: "Saurashtra and Kutch", state: "Gujarat", cities: ["Rajkot", "Jamnagar", "Bhavnagar", "Morbi", "Gandhidham", "Bhuj", "Mundra"] },
+      { name: "Daman and Dadra & Nagar Haveli", state: "Dadra and Nagar Haveli and Daman and Diu", cities: ["Daman", "Silvassa"] },
+      { name: "Rajasthan", state: "Rajasthan", cities: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bhiwadi", "Neemrana"] },
+      { name: "Madhya Pradesh", state: "Madhya Pradesh", cities: ["Indore", "Pithampur", "Bhopal", "Jabalpur", "Gwalior", "Ujjain"] },
     ],
     projects: [
       { name: "General Administration Department, New Sachivalaya", city: "Gandhinagar", group: "Ahmedabad and North Gujarat" },
@@ -302,12 +305,12 @@ export const REGION_PAGES = [
       "Copper for commercial HVAC in Delhi NCR, cold storage and refrigeration across Punjab and Uttar Pradesh, hospitals and plumbing across the region.",
     states: ["Delhi", "Uttar Pradesh", "Haryana", "Punjab", "Chandigarh", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir"],
     cityGroups: [
-      { name: "Delhi NCR", cities: ["Delhi", "New Delhi", "Gurugram", "Manesar", "Noida", "Greater Noida", "Faridabad", "Ghaziabad", "Sonipat"] },
-      { name: "Uttar Pradesh", state: "Uttar Pradesh", cities: ["Lucknow", "Kanpur", "Agra", "Varanasi", "Prayagraj", "Meerut", "Bareilly", "Aligarh", "Moradabad", "Gorakhpur", "Jhansi", "Mathura", "Saharanpur"] },
-      { name: "Haryana", state: "Haryana", cities: ["Panipat", "Karnal", "Ambala", "Kurukshetra", "Yamunanagar", "Rohtak", "Hisar", "Rewari", "Bawal", "Bahadurgarh"] },
-      { name: "Punjab and Chandigarh", cities: ["Chandigarh", "Mohali", "Panchkula", "Zirakpur", "Rajpura", "Ludhiana", "Jalandhar", "Amritsar", "Patiala", "Bathinda"] },
-      { name: "Uttarakhand and Himachal", cities: ["Dehradun", "Haridwar", "Roorkee", "Rudrapur", "Kashipur", "Haldwani", "Baddi", "Nalagarh", "Parwanoo", "Solan", "Shimla"] },
-      { name: "Jammu & Kashmir", state: "Jammu and Kashmir", cities: ["Jammu", "Samba", "Kathua", "Udhampur", "Srinagar"] },
+      { name: "Delhi NCR", cities: ["Delhi", "Gurugram", "Manesar", "Noida", "Greater Noida", "Faridabad", "Ghaziabad"] },
+      { name: "Uttar Pradesh", state: "Uttar Pradesh", cities: ["Lucknow", "Kanpur", "Agra", "Varanasi", "Prayagraj", "Meerut"] },
+      { name: "Haryana", state: "Haryana", cities: ["Panipat", "Sonipat", "Karnal", "Ambala", "Bawal", "Bahadurgarh"] },
+      { name: "Punjab and Chandigarh", cities: ["Chandigarh", "Mohali", "Ludhiana", "Jalandhar", "Amritsar", "Patiala"] },
+      { name: "Uttarakhand and Himachal", cities: ["Dehradun", "Haridwar", "Rudrapur", "Baddi", "Shimla"] },
+      { name: "Jammu & Kashmir", state: "Jammu and Kashmir", cities: ["Jammu", "Srinagar"] },
     ],
     projects: [
       { name: "Web Werks", city: "Noida", group: "Delhi NCR" },
@@ -364,11 +367,11 @@ export const REGION_PAGES = [
       "Copper for steel, power and process plants across Jharkhand, Odisha and Chhattisgarh, and for HVAC, hospitals and plumbing in Kolkata, Patna and beyond.",
     states: ["West Bengal", "Odisha", "Jharkhand", "Chhattisgarh", "Bihar"],
     cityGroups: [
-      { name: "West Bengal", state: "West Bengal", cities: ["Kolkata", "Howrah", "Salt Lake", "New Town", "Kalyani", "Bardhaman", "Durgapur", "Asansol", "Kharagpur", "Haldia", "Siliguri"] },
-      { name: "Odisha", state: "Odisha", cities: ["Bhubaneswar", "Cuttack", "Paradip", "Balasore", "Berhampur", "Rourkela", "Sambalpur", "Jharsuguda", "Angul", "Kalinganagar"] },
-      { name: "Jharkhand", state: "Jharkhand", cities: ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Hazaribagh", "Deoghar", "Giridih"] },
-      { name: "Chhattisgarh", state: "Chhattisgarh", cities: ["Raipur", "Nava Raipur", "Bhilai", "Durg", "Bilaspur", "Korba", "Raigarh", "Rajnandgaon", "Jagdalpur"] },
-      { name: "Bihar", state: "Bihar", cities: ["Patna", "Hajipur", "Gaya", "Muzaffarpur", "Bhagalpur", "Darbhanga", "Begusarai", "Purnia"] },
+      { name: "West Bengal", state: "West Bengal", cities: ["Kolkata", "Howrah", "Durgapur", "Asansol", "Siliguri", "Haldia"] },
+      { name: "Odisha", state: "Odisha", cities: ["Bhubaneswar", "Cuttack", "Rourkela", "Sambalpur", "Angul"] },
+      { name: "Jharkhand", state: "Jharkhand", cities: ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"] },
+      { name: "Chhattisgarh", state: "Chhattisgarh", cities: ["Raipur", "Bhilai", "Durg", "Bilaspur", "Korba"] },
+      { name: "Bihar", state: "Bihar", cities: ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur"] },
     ],
     projects: [],
     faqs: [
@@ -423,12 +426,12 @@ export const REGION_PAGES = [
       "Copper for HVAC in offices, IT parks and data centres in Bengaluru, Hyderabad and Chennai, for hospitals, and for refrigeration and plumbing across the south.",
     states: ["Karnataka", "Tamil Nadu", "Telangana", "Andhra Pradesh", "Kerala", "Puducherry"],
     cityGroups: [
-      { name: "Karnataka", state: "Karnataka", cities: ["Bengaluru", "Hoskote", "Tumakuru", "Mysuru", "Mangaluru", "Udupi", "Hubballi-Dharwad", "Belagavi", "Kalaburagi", "Ballari", "Davangere", "Shivamogga"] },
-      { name: "Tamil Nadu", state: "Tamil Nadu", cities: ["Chennai", "Sriperumbudur", "Oragadam", "Hosur", "Vellore", "Coimbatore", "Tiruppur", "Erode", "Salem", "Madurai", "Tiruchirappalli", "Tirunelveli", "Thoothukudi"] },
-      { name: "Telangana", state: "Telangana", cities: ["Hyderabad", "Secunderabad", "Shamshabad", "Sangareddy", "Warangal", "Karimnagar", "Nizamabad", "Khammam"] },
-      { name: "Andhra Pradesh", state: "Andhra Pradesh", cities: ["Visakhapatnam", "Vijayawada", "Guntur", "Amaravati", "Kakinada", "Rajahmundry", "Nellore", "Tirupati", "Sri City", "Kurnool", "Anantapur"] },
-      { name: "Kerala", state: "Kerala", cities: ["Kochi", "Thiruvananthapuram", "Kollam", "Kottayam", "Thrissur", "Palakkad", "Kozhikode", "Kannur"] },
-      { name: "Puducherry", state: "Puducherry", cities: ["Puducherry", "Karaikal"] },
+      { name: "Karnataka", state: "Karnataka", cities: ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi-Dharwad", "Belagavi"] },
+      { name: "Tamil Nadu", state: "Tamil Nadu", cities: ["Chennai", "Sriperumbudur", "Hosur", "Coimbatore", "Madurai", "Tiruchirappalli"] },
+      { name: "Telangana", state: "Telangana", cities: ["Hyderabad", "Secunderabad", "Warangal"] },
+      { name: "Andhra Pradesh", state: "Andhra Pradesh", cities: ["Visakhapatnam", "Vijayawada", "Tirupati", "Sri City", "Nellore"] },
+      { name: "Kerala", state: "Kerala", cities: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"] },
+      { name: "Puducherry", state: "Puducherry", cities: ["Puducherry"] },
     ],
     projects: [
       { name: "Foxconn Elephant Project", city: "Bengaluru", group: "Karnataka" },
