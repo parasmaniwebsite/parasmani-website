@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
 import { REGION_BY_PATH, REGION_PAGES } from "./regionPages";
@@ -29,8 +30,19 @@ const HERO = {
   south: { src: bengaluru, alt: "Vidhana Soudha in Bengaluru", width: 1920, height: 1280 },
 };
 
+// Section header in the site's standard style (same classes as the product
+// and industry pages): red eyebrow, dark h2, left aligned.
+const SectionHead = ({ id, eyebrow, title, intro }) => (
+  <div className="mb-12 md:mb-14">
+    <span className="eyebrow-2 mb-1 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">{eyebrow}</span>
+    <h2 id={id} className="h2 mb-4 leading-tight tracking-tight text-[#272727]">{title}</h2>
+    {intro && <p className="max-w-[760px] font-albert text-[16px] font-light leading-[1.65] text-[#4A4A4A]">{intro}</p>}
+  </div>
+);
+
 const RegionPage = ({ path }) => {
   const region = REGION_BY_PATH[path];
+  const [openFaq, setOpenFaq] = useState(0);
   const hero = HERO[region.image];
   const whatsappUrl = `https://wa.me/919819134044?text=${encodeURIComponent(region.whatsapp)}`;
   const glanceId = `${region.image}-glance`;
@@ -43,7 +55,7 @@ const RegionPage = ({ path }) => {
       <section className="relative flex w-full flex-col-reverse overflow-hidden bg-white md:min-h-[520px] md:flex-row md:items-center">
         <div className="relative z-20 mx-auto w-full max-w-[1360px] px-6 py-10 sm:px-12 md:px-16 md:py-20 lg:px-20">
           <div className="max-w-[560px]">
-            <span className="eyebrow-2 mb-4 block uppercase tracking-[0.3em] text-[#9E5A30]">
+            <span className="eyebrow-2 mb-4 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
               {region.eyebrow}
             </span>
             <h1 className="h1 leading-[1.15] text-[#18234D]">{region.h1}</h1>
@@ -84,35 +96,36 @@ const RegionPage = ({ path }) => {
       {/* At a glance: the page's key facts as short, self-contained lines, so
           AI answer engines (Google AI Overviews, ChatGPT, Perplexity) can
           quote them directly. */}
-      <section aria-labelledby={glanceId} className="w-full px-6 pt-4 md:pt-8">
-        <div className="mx-auto max-w-[1100px] rounded-2xl border border-gray-100 bg-[#FAFAFA] p-6 md:p-8">
-          <h2 id={glanceId} className="eyebrow-2 uppercase tracking-[0.2em] text-[#9E5A30]">
-            At a glance
-          </h2>
-          <dl className="mt-5 grid gap-x-10 gap-y-4 text-[15px] leading-[1.5] sm:grid-cols-2">
-            {region.glance.map(([term, detail]) => (
-              <div key={term}>
-                <dt className="font-medium text-[#18234D]">{term}</dt>
-                <dd className="text-[#474747]">{detail}</dd>
-              </div>
-            ))}
-          </dl>
+      <section aria-labelledby={glanceId} className="w-full pt-4 md:pt-8">
+        <div className="mx-auto max-w-[1140px] px-6 md:px-12">
+          <div className="rounded-2xl border border-gray-100 bg-[#FAFAFA] p-6 md:p-8">
+            <h2 id={glanceId} className="eyebrow-2 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
+              At a glance
+            </h2>
+            <dl className="mt-5 grid gap-x-10 gap-y-4 font-albert text-[15px] leading-[1.5] sm:grid-cols-2">
+              {region.glance.map(([term, detail]) => (
+                <div key={term}>
+                  <dt className="font-medium text-[#272727]">{term}</dt>
+                  <dd className="font-light text-[#4A4A4A]">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
       {/* Cities: one card per state or area, right under the facts so the
           places a visitor searched for are the first thing they see. Sites
           the owner has supplied show inside the card for that area. */}
-      <section aria-labelledby={citiesId} className="w-full px-6 pt-16 md:pt-24">
-        <div className="mx-auto max-w-[1100px]">
-          <span className="eyebrow-2 block text-center uppercase tracking-[0.3em] text-[#9E5A30]">
-            Where we supply
-          </span>
-          <h2 id={citiesId} className="h2 mt-3 text-center text-[#18234D]">
-            Cities we supply in {region.menuLabel}
-          </h2>
-          <p className="p2 mx-auto mt-4 max-w-[640px] text-center text-[#474747]">{region.citiesIntro}</p>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby={citiesId} className="w-full pt-16 md:pt-24">
+        <div className="mx-auto max-w-[1140px] px-6 md:px-12">
+          <SectionHead
+            id={citiesId}
+            eyebrow="Where we supply"
+            title={`Cities we supply in ${region.menuLabel}`}
+            intro={region.citiesIntro}
+          />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {region.cityGroups.map((group) => {
               const sites = region.projects.filter((p) => p.group === group.name);
               return (
@@ -128,7 +141,7 @@ const RegionPage = ({ path }) => {
                       </svg>
                     </span>
                     <div>
-                      <h3 className="text-[18px] font-medium leading-[1.3] text-[#18234D]">{group.name}</h3>
+                      <h3 className="font-albert text-[18px] font-medium leading-[1.3] text-[#272727]">{group.name}</h3>
                       <span className="text-[13px] text-[#474747]">
                         {group.cities.length} {group.cities.length === 1 ? "city" : "cities"}
                       </span>
@@ -138,7 +151,7 @@ const RegionPage = ({ path }) => {
                     {group.cities.map((city) => (
                       <li
                         key={city}
-                        className="rounded-full border border-[#18234D]/10 bg-[#FAFAFA] px-3 py-[5px] text-[14px] leading-[1.3] text-[#18234D]"
+                        className="rounded-full border border-[#EAEAEA] bg-[#FAFAFA] px-3 py-[5px] font-albert text-[14px] leading-[1.3] text-[#272727]"
                       >
                         {city}
                       </li>
@@ -147,11 +160,11 @@ const RegionPage = ({ path }) => {
                   {sites.length > 0 && (
                     <div className="mt-auto pt-5">
                       <div className="border-t border-gray-100 pt-4">
-                        <span className="eyebrow-2 block uppercase tracking-[0.2em] text-[#9E5A30]">Sites supplied</span>
+                        <span className="eyebrow-2 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">Sites supplied</span>
                         <ul className="mt-2 space-y-1 text-[14px] leading-[1.5] text-[#474747]">
                           {sites.map((p) => (
                             <li key={p.name}>
-                              <span className="font-medium text-[#18234D]">{p.name}</span>, {p.city}
+                              <span className="font-medium text-[#272727]">{p.name}</span>, {p.city}
                             </li>
                           ))}
                         </ul>
@@ -190,20 +203,19 @@ const RegionPage = ({ path }) => {
       </section>
 
       {/* 2. How to buy */}
-      <section className="w-full px-6 py-16 md:py-24">
-        <div className="mx-auto max-w-[1100px]">
-          <h2 className="h2 text-center text-[#18234D]">{region.buyTitle}</h2>
-          <p className="p2 mx-auto mt-4 max-w-[640px] text-center text-[#474747]">{region.buyIntro}</p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+      <section className="w-full py-16 md:py-24">
+        <div className="mx-auto max-w-[1140px] px-6 md:px-12">
+          <SectionHead eyebrow="How to buy" title={region.buyTitle} intro={region.buyIntro} />
+          <div className="grid gap-6 md:grid-cols-2">
             {region.routes.map((route) => (
               <div key={route.eyebrow} className="rounded-2xl border border-gray-100 bg-[#FAFAFA] p-8">
-                <span className="eyebrow-2 block uppercase tracking-[0.2em] text-[#9E5A30]">
+                <span className="eyebrow-2 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
                   {route.eyebrow}
                 </span>
-                <h3 className="mt-3 text-[20px] font-medium text-[#18234D]">{route.title}</h3>
+                <h3 className="mt-3 font-albert text-[20px] font-medium text-[#272727]">{route.title}</h3>
                 <ul className="mt-5 space-y-3">
                   {route.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-[15px] leading-[1.5] text-[#474747]">
+                    <li key={point} className="flex gap-3 font-albert text-[15px] font-light leading-[1.5] text-[#4A4A4A]">
                       <span aria-hidden="true" className="mt-[9px] h-[6px] w-[6px] shrink-0 rounded-full bg-[#C68344]" />
                       {point}
                     </li>
@@ -211,7 +223,7 @@ const RegionPage = ({ path }) => {
                 </ul>
                 {route.address && (
                   <address className="mt-6 border-t border-gray-200 pt-5 text-[14px] not-italic leading-[1.6] text-[#474747]">
-                    <span className="block font-medium text-[#18234D]">{route.address[0]}</span>
+                    <span className="block font-medium text-[#272727]">{route.address[0]}</span>
                     {route.address.slice(1).map((line) => (
                       <span key={line} className="block">{line}</span>
                     ))}
@@ -228,51 +240,84 @@ const RegionPage = ({ path }) => {
 
       {/* 4. Dealer range (only where a dealer is named) */}
       {region.dealerRange && (
-        <section className="w-full bg-[#FAFAFA] px-6 py-16 md:py-24">
-          <div className="mx-auto max-w-[1100px]">
-            <h2 className="h2 text-center text-[#18234D]">{region.dealerRange.title}</h2>
-            <p className="p2 mx-auto mt-4 max-w-[680px] text-center text-[#474747]">
-              {region.dealerRange.intro}
-            </p>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="w-full bg-[#FAFAFA] py-16 md:py-24">
+          <div className="mx-auto max-w-[1140px] px-6 md:px-12">
+            <SectionHead eyebrow="From our dealer" title={region.dealerRange.title} intro={region.dealerRange.intro} />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {region.dealerRange.items.map((item) => (
                 <div key={item.name} className="rounded-2xl border border-gray-100 bg-white p-6">
-                  <h3 className="text-[17px] font-medium text-[#18234D]">{item.name}</h3>
-                  <p className="mt-2 text-[14px] text-[#474747]">{item.detail}</p>
+                  <h3 className="font-albert text-[17px] font-medium text-[#272727]">{item.name}</h3>
+                  <p className="mt-2 font-albert text-[14px] font-light text-[#4A4A4A]">{item.detail}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-8 text-center text-[13px] text-[#474747]">{region.dealerRange.note}</p>
+            <p className="mt-8 font-albert text-[13px] font-light text-[#4A4A4A]">{region.dealerRange.note}</p>
           </div>
         </section>
       )}
 
-      {/* 7. FAQ */}
-      <section className="w-full px-6 py-16 md:py-24">
-        <div className="mx-auto max-w-[860px]">
-          <h2 className="h2 text-center text-[#18234D]">Frequently asked questions</h2>
-          <div className="mt-10 divide-y divide-gray-200 border-y border-gray-200">
-            {region.faqs.map((faq) => (
-              <details key={faq.id} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[17px] font-medium text-[#18234D] [&::-webkit-details-marker]:hidden">
-                  {faq.question}
-                  <span aria-hidden="true" className="mt-1 text-[20px] leading-none text-[#C68344] transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 text-[15px] leading-[1.7] text-[#474747]">{faq.answer}</p>
-              </details>
-            ))}
+      {/* 7. FAQ: same markup and classes as the FAQ on the product pages
+          (StraightCopperTube.jsx). Answers stay in the HTML when closed, so
+          Google and the FAQPage markup still see them. */}
+      <section className="relative bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[1140px] px-6 text-left md:px-12">
+          <div className="mb-14">
+            <span className="eyebrow-2 mb-1 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
+              FREQUENTLY ASKED QUESTIONS (FAQ)
+            </span>
+            <h2 className="h2 mb-4 leading-tight tracking-tight text-[#272727]">Questions We Hear Often</h2>
+          </div>
+          <div className="flex w-full flex-col">
+            {region.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.id}
+                  className={`w-full transition-all duration-300 ${isOpen ? "border-b border-[#CD8B4E]" : "border-b border-gray-200"}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                    className="group flex w-full items-center justify-between gap-6 bg-transparent py-6 text-left"
+                  >
+                    <span className="font-albert text-[16px] font-normal leading-snug tracking-wide text-[#272727]">
+                      {faq.question}
+                    </span>
+                    <div
+                      className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                        isOpen ? "bg-[#EDD9C5]" : "bg-[#F4F4F4] group-hover:bg-[#EAEAEA]"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <svg className="h-6.5 w-6.5 text-[#231F20]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      ) : (
+                        <svg className="h-5 w-6 text-[#231F20]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                      )}
+                    </div>
+                  </button>
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[300px] pb-8 opacity-100" : "max-h-0 opacity-0"}`}
+                  >
+                    <p className="max-w-[860px] font-albert text-[13px] leading-relaxed text-[#454545]">{faq.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Links to the other zone pages: one click between regions for
           visitors, and internal links that tie the set together for Google. */}
-      <nav aria-label="Other regions we supply" className="w-full px-6 pb-16 md:pb-24">
-        <div className="mx-auto max-w-[1100px] text-center">
-          <h2 className="eyebrow-2 uppercase tracking-[0.2em] text-[#9E5A30]">We also supply</h2>
-          <ul className="mt-5 flex flex-wrap justify-center gap-3">
+      <nav aria-label="Other regions we supply" className="w-full pb-16 md:pb-24">
+        <div className="mx-auto max-w-[1140px] px-6 md:px-12">
+          <h2 className="eyebrow-2 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">We also supply</h2>
+          <ul className="mt-5 flex flex-wrap gap-3">
             {REGION_PAGES.filter((r) => r.path !== path).map((r) => (
               <li key={r.path}>
                 <Link
