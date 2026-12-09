@@ -7,6 +7,8 @@
  *
  * Zone split agreed with the owner (Dec 2026):
  *   Maharashtra & Goa | Gujarat, Rajasthan & MP | North | East & Central | South
+ * plus North East India (all eight states) and Export, which uses the same template with countries (placeType
+ * "Country") in place of cities.
  *
  * Facts rules (owner, Dec 2026):
  *  - Madhukar Impex (Borivali East, Mumbai) is the dealer for Maharashtra and
@@ -294,7 +296,7 @@ export const REGION_PAGES = [
       DIRECT_ONLY,
       DISPATCH,
       MEDICAL,
-      ["Coverage", "Delhi NCR, Uttar Pradesh, Haryana, Punjab, Chandigarh, Uttarakhand, Himachal Pradesh, Jammu & Kashmir. We deliver across India."],
+      ["Coverage", "Delhi NCR, Uttar Pradesh, Haryana, Punjab, Chandigarh, Uttarakhand, Himachal Pradesh, Jammu & Kashmir and Ladakh. We deliver across India."],
     ],
     buyTitle: "Buy direct from the manufacturer",
     buyIntro:
@@ -303,14 +305,14 @@ export const REGION_PAGES = [
     productsTitle: "Made in Umbergaon. Delivered across North India.",
     citiesIntro:
       "Copper for commercial HVAC in Delhi NCR, cold storage and refrigeration across Punjab and Uttar Pradesh, hospitals and plumbing across the region.",
-    states: ["Delhi", "Uttar Pradesh", "Haryana", "Punjab", "Chandigarh", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir"],
+    states: ["Delhi", "Uttar Pradesh", "Haryana", "Punjab", "Chandigarh", "Uttarakhand", "Himachal Pradesh", "Jammu and Kashmir", "Ladakh"],
     cityGroups: [
       { name: "Delhi NCR", cities: ["Delhi", "Gurugram", "Manesar", "Noida", "Greater Noida", "Faridabad", "Ghaziabad"] },
       { name: "Uttar Pradesh", state: "Uttar Pradesh", cities: ["Lucknow", "Kanpur", "Agra", "Varanasi", "Prayagraj", "Meerut"] },
       { name: "Haryana", state: "Haryana", cities: ["Panipat", "Sonipat", "Karnal", "Ambala", "Bawal", "Bahadurgarh"] },
       { name: "Punjab and Chandigarh", cities: ["Chandigarh", "Mohali", "Ludhiana", "Jalandhar", "Amritsar", "Patiala"] },
       { name: "Uttarakhand and Himachal", cities: ["Dehradun", "Haridwar", "Rudrapur", "Baddi", "Shimla"] },
-      { name: "Jammu & Kashmir", state: "Jammu and Kashmir", cities: ["Jammu", "Srinagar"] },
+      { name: "Jammu, Kashmir and Ladakh", cities: ["Jammu", "Srinagar", "Leh"] },
     ],
     projects: [
       { name: "Web Werks", city: "Noida", group: "Delhi NCR" },
@@ -329,7 +331,7 @@ export const REGION_PAGES = [
         id: "nr-faq-5",
         question: "Which states in North India do you cover?",
         answer:
-          "Delhi NCR, Uttar Pradesh, Haryana, Punjab, Chandigarh, Uttarakhand, Himachal Pradesh and Jammu & Kashmir, all direct from the factory.",
+          "Delhi NCR, Uttar Pradesh, Haryana, Punjab, Chandigarh, Uttarakhand, Himachal Pradesh, Jammu & Kashmir and Ladakh, all direct from the factory.",
       },
     ],
     ctaTitle: "Need copper tubes in North India?",
@@ -338,7 +340,7 @@ export const REGION_PAGES = [
     schema: {
       name: "Copper tube, coil and fittings supply in North India",
       description:
-        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across Delhi NCR, Uttar Pradesh, Haryana, Punjab, Chandigarh, Uttarakhand, Himachal Pradesh and Jammu & Kashmir, with dispatch in 7 to 10 days (minimum order 300 kg).",
+        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across Delhi NCR, Uttar Pradesh, Haryana, Punjab, Chandigarh, Uttarakhand, Himachal Pradesh, Jammu & Kashmir and Ladakh, with dispatch in 7 to 10 days (minimum order 300 kg).",
     },
   },
 
@@ -356,7 +358,7 @@ export const REGION_PAGES = [
       DIRECT_ONLY,
       DISPATCH,
       MEDICAL,
-      ["Coverage", "West Bengal, Odisha, Jharkhand, Chhattisgarh and Bihar. We deliver across India."],
+      ["Coverage", "West Bengal, Odisha, Jharkhand, Chhattisgarh, Bihar and the Andaman & Nicobar Islands. We deliver across India."],
     ],
     buyTitle: "Buy direct from the manufacturer",
     buyIntro:
@@ -365,13 +367,14 @@ export const REGION_PAGES = [
     productsTitle: "Made in Umbergaon. Delivered across East and Central India.",
     citiesIntro:
       "Copper for steel, power and process plants across Jharkhand, Odisha and Chhattisgarh, and for HVAC, hospitals and plumbing in Kolkata, Patna and beyond.",
-    states: ["West Bengal", "Odisha", "Jharkhand", "Chhattisgarh", "Bihar"],
+    states: ["West Bengal", "Odisha", "Jharkhand", "Chhattisgarh", "Bihar", "Andaman and Nicobar Islands"],
     cityGroups: [
       { name: "West Bengal", state: "West Bengal", cities: ["Kolkata", "Howrah", "Durgapur", "Asansol", "Siliguri", "Haldia"] },
       { name: "Odisha", state: "Odisha", cities: ["Bhubaneswar", "Cuttack", "Rourkela", "Sambalpur", "Angul"] },
       { name: "Jharkhand", state: "Jharkhand", cities: ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"] },
       { name: "Chhattisgarh", state: "Chhattisgarh", cities: ["Raipur", "Bhilai", "Durg", "Bilaspur", "Korba"] },
       { name: "Bihar", state: "Bihar", cities: ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur"] },
+      { name: "Andaman & Nicobar Islands", state: "Andaman and Nicobar Islands", cities: ["Sri Vijaya Puram (Port Blair)"] },
     ],
     projects: [],
     faqs: [
@@ -397,7 +400,67 @@ export const REGION_PAGES = [
     schema: {
       name: "Copper tube, coil and fittings supply in East and Central India",
       description:
-        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across West Bengal, Odisha, Jharkhand, Chhattisgarh and Bihar, with dispatch in 7 to 10 days (minimum order 300 kg).",
+        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across West Bengal, Odisha, Jharkhand, Chhattisgarh, Bihar and the Andaman & Nicobar Islands, with dispatch in 7 to 10 days (minimum order 300 kg).",
+    },
+  },
+
+  {
+    path: "/copper-tubes-north-east-india",
+    menuLabel: "North East India",
+    image: "northeast",
+    eyebrow: "North East India",
+    h1: "Copper Tubes, Coils and Fittings in North East India",
+    intro:
+      "Parasmani seamless copper tubes, pancake coils and fittings go direct from our Umbergaon factory to projects, hospitals and contractors across Assam, Meghalaya, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura and Sikkim. Dispatch in 7 to 10 days.",
+    glance: [
+      MANUFACTURER,
+      PRODUCTS,
+      DIRECT_ONLY,
+      DISPATCH,
+      MEDICAL,
+      ["Coverage", "Assam, Meghalaya, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura and Sikkim. We deliver across India."],
+    ],
+    buyTitle: "Buy direct from the manufacturer",
+    buyIntro:
+      "North East India is supplied direct from our plant, so you deal with the people who make the tube.",
+    routes: [DIRECT_ROUTE, HOW_TO_ORDER_ROUTE],
+    productsTitle: "Made in Umbergaon. Delivered across the North East.",
+    citiesIntro:
+      "Copper for HVAC in Guwahati and the state capitals, for hospitals and medical gas lines, and for refrigeration and plumbing across all eight North Eastern states.",
+    states: ["Assam", "Meghalaya", "Arunachal Pradesh", "Nagaland", "Manipur", "Mizoram", "Tripura", "Sikkim"],
+    cityGroups: [
+      { name: "Assam", state: "Assam", cities: ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tezpur", "Nagaon"] },
+      { name: "Meghalaya", state: "Meghalaya", cities: ["Shillong", "Byrnihat", "Tura"] },
+      { name: "Arunachal Pradesh", state: "Arunachal Pradesh", cities: ["Itanagar", "Naharlagun", "Pasighat"] },
+      { name: "Nagaland", state: "Nagaland", cities: ["Dimapur", "Kohima"] },
+      { name: "Manipur, Mizoram and Tripura", cities: ["Imphal", "Aizawl", "Agartala"] },
+      { name: "Sikkim", state: "Sikkim", cities: ["Gangtok", "Namchi"] },
+    ],
+    projects: [],
+    faqs: [
+      {
+        id: "ne-faq-1",
+        question: "Do you supply copper tubes in Guwahati and Assam?",
+        answer:
+          "Yes. Guwahati and the rest of Assam are supplied direct from our Umbergaon factory, for HVAC, refrigeration, medical gas and plumbing projects.",
+      },
+      faqLeadTime("ne-faq-2", "North East India"),
+      faqMinimum("ne-faq-3"),
+      faqMedical("ne-faq-4", "North East India"),
+      {
+        id: "ne-faq-5",
+        question: "Do you deliver to all eight North Eastern states?",
+        answer:
+          "Yes. Assam, Meghalaya, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura and Sikkim are all supplied direct from the factory. Transit time to your site is confirmed with the quote.",
+      },
+    ],
+    ctaTitle: "Need copper tubes in North East India?",
+    ctaText: "Send your sizes and quantity. We will quote direct from the factory.",
+    whatsapp: "Hi Parasmani, I need copper tubes in North East India.",
+    schema: {
+      name: "Copper tube, coil and fittings supply in North East India",
+      description:
+        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across Assam, Meghalaya, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura and Sikkim, with dispatch in 7 to 10 days (minimum order 300 kg).",
     },
   },
 
@@ -415,7 +478,7 @@ export const REGION_PAGES = [
       DIRECT_ONLY,
       DISPATCH,
       MEDICAL,
-      ["Coverage", "Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala and Puducherry. We deliver across India."],
+      ["Coverage", "Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala, Puducherry and Lakshadweep. We deliver across India."],
     ],
     buyTitle: "Buy direct from the manufacturer",
     buyIntro:
@@ -424,14 +487,14 @@ export const REGION_PAGES = [
     productsTitle: "Made in Umbergaon. Delivered across South India.",
     citiesIntro:
       "Copper for HVAC in offices, IT parks and data centres in Bengaluru, Hyderabad and Chennai, for hospitals, and for refrigeration and plumbing across the south.",
-    states: ["Karnataka", "Tamil Nadu", "Telangana", "Andhra Pradesh", "Kerala", "Puducherry"],
+    states: ["Karnataka", "Tamil Nadu", "Telangana", "Andhra Pradesh", "Kerala", "Puducherry", "Lakshadweep"],
     cityGroups: [
       { name: "Karnataka", state: "Karnataka", cities: ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi-Dharwad", "Belagavi"] },
       { name: "Tamil Nadu", state: "Tamil Nadu", cities: ["Chennai", "Sriperumbudur", "Hosur", "Coimbatore", "Madurai", "Tiruchirappalli"] },
       { name: "Telangana", state: "Telangana", cities: ["Hyderabad", "Secunderabad", "Warangal"] },
       { name: "Andhra Pradesh", state: "Andhra Pradesh", cities: ["Visakhapatnam", "Vijayawada", "Tirupati", "Sri City", "Nellore"] },
       { name: "Kerala", state: "Kerala", cities: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"] },
-      { name: "Puducherry", state: "Puducherry", cities: ["Puducherry"] },
+      { name: "Puducherry and Lakshadweep", cities: ["Puducherry", "Kavaratti"] },
     ],
     projects: [
       { name: "Foxconn Elephant Project", city: "Bengaluru", group: "Karnataka" },
@@ -455,7 +518,7 @@ export const REGION_PAGES = [
         id: "st-faq-5",
         question: "Which states in South India do you cover?",
         answer:
-          "Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala and Puducherry, all direct from the factory.",
+          "Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala, Puducherry and Lakshadweep, all direct from the factory.",
       },
     ],
     ctaTitle: "Need copper tubes in South India?",
@@ -464,7 +527,123 @@ export const REGION_PAGES = [
     schema: {
       name: "Copper tube, coil and fittings supply in South India",
       description:
-        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala and Puducherry, with dispatch in 7 to 10 days (minimum order 300 kg).",
+        "Parasmani seamless copper tubes, pancake coils and copper fittings supplied direct from the Umbergaon factory across Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, Kerala, Puducherry and Lakshadweep, with dispatch in 7 to 10 days (minimum order 300 kg).",
+    },
+  },
+  {
+    /* Export. The owner has not shipped an export order yet but gets regular
+       enquiries from abroad, so this page says "we quote" and "enquiries
+       welcome", never "we export to". No port, Incoterm, payment term or
+       transit time is promised: all are confirmed with the quote. Standards
+       are only those on the product pages' compliance strips. */
+    path: "/copper-tubes-export",
+    menuLabel: "Export",
+    image: "export",
+    placeType: "Country",
+    eyebrow: "Export",
+    h1: "Copper Tubes, Coils and Fittings for Export from India",
+    intro:
+      "Parasmani makes seamless copper tubes, pancake coils and fittings at our factory in Umbergaon, Gujarat. We receive regular enquiries from abroad and quote export orders direct from the plant, made to ASTM, EN or JIS standards.",
+    glance: [
+      MANUFACTURER,
+      PRODUCTS,
+      ["Standards", "ASTM B280, ASTM B68, ASTM B819, EN 1057, EN 12735, EN 13348, JIS H 3300"],
+      ["Quality", "ISO 9001:2015 certified plant, mill test certificate with every batch"],
+      ["Factory", "GIDC Umbergaon, Gujarat, India, close to Nhava Sheva (JNPT) and Hazira ports"],
+      ["Export enquiries", "Middle East, Africa, UK and Europe, North America and Asia"],
+    ],
+    buyTitle: "How export orders work",
+    buyIntro:
+      "Every export enquiry is handled by our own sales team in India. Tell us what you need and where it is going, and we come back with a quote.",
+    routes: [
+      {
+        eyebrow: "Made to your standard",
+        title: "Specification and documents",
+        points: [
+          "Tubes to ASTM B280, EN 1057, EN 12735 and JIS H 3300",
+          "Medical gas tubes to EN 13348",
+          "Mill test certificate with every batch",
+          "ISO 9001:2015 certified plant",
+        ],
+      },
+      {
+        eyebrow: "How to order",
+        title: "Send us your enquiry",
+        points: [
+          "Share sizes, quantity, standard and destination port",
+          "We quote direct from the Umbergaon factory",
+          "Port, shipping terms and transit time are confirmed with the quote",
+          "Mention any third-party inspection or extra documents you need",
+        ],
+      },
+    ],
+    productsTitle: "Made in India. Made to your standard.",
+    placesEyebrow: "Export markets",
+    placesTitle: "Where our export enquiries come from",
+    citiesIntro:
+      "We receive regular enquiries from buyers in these markets. Tubes are made to the standard your market or project specifies.",
+    noteLabel: "Standards we make to",
+    states: [],
+    cityGroups: [
+      { name: "GCC and Middle East", cities: ["United Arab Emirates", "Saudi Arabia", "Qatar", "Oman", "Kuwait", "Bahrain", "Jordan", "Iraq"], note: "ASTM B280, EN 1057, EN 13348" },
+      { name: "Africa", cities: ["Kenya", "Tanzania", "Uganda", "Nigeria", "Ghana", "South Africa", "Egypt", "Ethiopia"], note: "EN 1057, ASTM B280" },
+      { name: "UK and Europe", cities: ["United Kingdom", "Ireland", "Germany", "Netherlands", "Italy"], note: "EN 1057, EN 12735, EN 13348" },
+      { name: "North America", cities: ["United States", "Canada", "Mexico"], note: "ASTM B280, ASTM B68, ASTM B819" },
+      { name: "South Asia", cities: ["Sri Lanka", "Bangladesh", "Nepal", "Bhutan", "Maldives"], note: "ASTM B280, JIS H 3300" },
+      { name: "Southeast Asia", cities: ["Singapore", "Malaysia", "Vietnam", "Thailand", "Indonesia"], note: "JIS H 3300, ASTM B280" },
+    ],
+    banner: {
+      title: "Worldwide enquiries",
+      text: "These are the markets we hear from most. If your country is not listed, send your enquiry anyway and we will quote.",
+      button: "Send your export enquiry",
+    },
+    projects: [],
+    faqs: [
+      {
+        id: "ex-faq-1",
+        question: "Do you supply copper tubes for export from India?",
+        answer:
+          "Yes. We quote export orders direct from our factory in Umbergaon, Gujarat. Send your sizes, quantity, standard and destination port, and our sales team will come back with a quote.",
+      },
+      {
+        id: "ex-faq-2",
+        question: "Which standards can your copper tubes be made to?",
+        answer:
+          "Straight tubes are made to ASTM B280, ASTM B68, ASTM B819, EN 1057, EN 12735, EN 13348, JIS H 3300 and IS 10773. Tell us the standard your project specifies when you enquire.",
+      },
+      {
+        id: "ex-faq-3",
+        question: "Which port do you ship from?",
+        answer:
+          "Our factory is at GIDC Umbergaon in Gujarat, close to Nhava Sheva (JNPT) and Hazira. The port of loading and shipping terms are confirmed with your quote.",
+      },
+      {
+        id: "ex-faq-4",
+        question: "What documents come with an export order?",
+        answer:
+          "Every batch comes with a mill test certificate, and the plant is ISO 9001:2015 certified. If your buyer or project needs other documents or third-party inspection, mention it in your enquiry.",
+      },
+      {
+        id: "ex-faq-5",
+        question: "How long does an export order take?",
+        answer:
+          "It depends on sizes, quantity and packing. We confirm the production time and the sea transit time to your port with the quote.",
+      },
+      {
+        id: "ex-faq-6",
+        question: "Do you supply medical gas copper tubes for export?",
+        answer:
+          "Yes. Medical gas copper tubes are made to EN 13348 with batch mill test certificates. Mention your documentation needs when you enquire.",
+      },
+    ],
+    ctaTitle: "Have an export enquiry?",
+    ctaText: "Send your sizes, quantity, standard and destination port. Our team in India will quote.",
+    whatsapp: "Hi Parasmani, I have an export enquiry for copper tubes.",
+    schema: {
+      name: "Copper tube, coil and fittings supply for export from India",
+      description:
+        "Parasmani seamless copper tubes, pancake coils and copper fittings made at the Umbergaon factory in Gujarat, India, quoted for export to the Middle East, Africa, Europe, North America and Asia, to ASTM, EN and JIS standards.",
+      channel: "Direct from the Umbergaon factory, India: export quotes on enquiry",
     },
   },
 ];

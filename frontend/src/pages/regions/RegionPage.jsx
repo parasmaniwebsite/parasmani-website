@@ -22,6 +22,9 @@ import delhi from "../../assets/regions/delhi-india-gate.webp";
 import kolkata from "../../assets/regions/kolkata-howrah-bridge.webp";
 import bengaluru from "../../assets/regions/bengaluru-vidhana-soudha.webp";
 import getStartedImg from "../../assets/products/sct/getStartedImg.webp";
+// Temporary hero for Export and North East until their own photos are added:
+// our own capped, laser-marked tube.
+import cappedTube from "../../assets/products/sct/packagingBigImg.webp";
 
 const HERO = {
   maharashtra: { src: mumbai, alt: "Bandra–Worli Sea Link and the Mumbai skyline", width: 1920, height: 1129 },
@@ -29,6 +32,16 @@ const HERO = {
   north: { src: delhi, alt: "India Gate in New Delhi at dusk", width: 1920, height: 1280 },
   east: { src: kolkata, alt: "Howrah Bridge over the Hooghly river in Kolkata", width: 1920, height: 1280 },
   south: { src: bengaluru, alt: "Vidhana Soudha in Bengaluru", width: 1920, height: 1280 },
+  northeast: { src: cappedTube, alt: "Parasmani seamless copper tube with sealed end caps", width: 1920, height: 771 },
+  export: { src: cappedTube, alt: "Parasmani seamless copper tube with sealed end caps and laser marking", width: 1920, height: 771 },
+};
+
+/* The pan-India note under the city cards. A page can pass its own (Export
+   does, since it lists countries rather than Indian cities). */
+const DEFAULT_BANNER = {
+  title: "Pan-India supply",
+  text: "These are only the main cities. We deliver to every district, town and project site across India. If your location is not listed, we still supply there.",
+  button: "Send your site location",
 };
 
 // Section header in the site's standard style (same classes as the product
@@ -43,6 +56,7 @@ const SectionHead = ({ id, eyebrow, title, intro }) => (
 
 const RegionPage = ({ path }) => {
   const region = REGION_BY_PATH[path];
+  const banner = region.banner ?? DEFAULT_BANNER;
   const [openFaq, setOpenFaq] = useState(0);
   const hero = HERO[region.image];
   const glanceId = `${region.image}-glance`;
@@ -102,8 +116,8 @@ const RegionPage = ({ path }) => {
         <div className="mx-auto max-w-[1140px] px-6 md:px-12">
           <SectionHead
             id={citiesId}
-            eyebrow="Where we supply"
-            title={`Cities we supply in ${region.menuLabel}`}
+            eyebrow={region.placesEyebrow ?? "Where we supply"}
+            title={region.placesTitle ?? `Cities we supply in ${region.menuLabel}`}
             intro={region.citiesIntro}
           />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -124,7 +138,10 @@ const RegionPage = ({ path }) => {
                     <div>
                       <h3 className="font-albert text-[18px] font-medium leading-[1.3] text-[#272727]">{group.name}</h3>
                       <span className="text-[13px] text-[#474747]">
-                        {group.cities.length} {group.cities.length === 1 ? "city" : "cities"}
+                        {group.cities.length}{" "}
+                        {region.placeType === "Country"
+                          ? group.cities.length === 1 ? "country" : "countries"
+                          : group.cities.length === 1 ? "city" : "cities"}
                       </span>
                     </div>
                   </div>
@@ -138,6 +155,14 @@ const RegionPage = ({ path }) => {
                       </li>
                     ))}
                   </ul>
+                  {group.note && (
+                    <div className="mt-auto pt-5">
+                      <div className="border-t border-gray-100 pt-4">
+                        <span className="eyebrow-2 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">{region.noteLabel}</span>
+                        <p className="mt-2 text-[14px] leading-[1.5] text-[#474747]">{group.note}</p>
+                      </div>
+                    </div>
+                  )}
                   {sites.length > 0 && (
                     <div className="mt-auto pt-5">
                       <div className="border-t border-gray-100 pt-4">
@@ -167,9 +192,9 @@ const RegionPage = ({ path }) => {
                 </svg>
               </span>
               <div>
-                <h3 className="text-[19px] font-medium">Pan-India supply</h3>
+                <h3 className="text-[19px] font-medium">{banner.title}</h3>
                 <p className="mt-1 text-[15px] leading-[1.6] text-white/85">
-                  These are only the main cities. We deliver to every district, town and project site across India. If your location is not listed, we still supply there.
+                  {banner.text}
                 </p>
               </div>
             </div>
@@ -177,7 +202,7 @@ const RegionPage = ({ path }) => {
               to="/contact"
               className="b2 inline-flex h-[48px] shrink-0 items-center justify-center rounded-full bg-white px-7 font-medium text-[#18234D] transition-colors hover:bg-[#F8F1E8]"
             >
-              Send your site location
+              {banner.button}
             </Link>
           </div>
         </div>

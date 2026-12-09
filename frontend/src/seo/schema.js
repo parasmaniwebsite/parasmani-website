@@ -721,12 +721,17 @@ const serviceNode = (url, region) => ({
       name,
       containedInPlace: { "@type": "Country", name: "India" },
     })),
+    /* The Export page lists countries, not Indian cities. */
     ...region.cityGroups.flatMap((g) =>
-      g.cities.map((city) => ({
-        "@type": "City",
-        name: city,
-        ...(g.state ? { containedInPlace: { "@type": "State", name: g.state } } : {}),
-      })),
+      g.cities.map((place) =>
+        region.placeType === "Country"
+          ? { "@type": "Country", name: place }
+          : {
+              "@type": "City",
+              name: place,
+              ...(g.state ? { containedInPlace: { "@type": "State", name: g.state } } : {}),
+            },
+      ),
     ),
   ],
   availableChannel: [
@@ -752,7 +757,9 @@ const serviceNode = (url, region) => ({
       : []),
     {
       "@type": "ServiceChannel",
-      name: "Direct from the Umbergaon factory: dispatch in 7 to 10 days, minimum order 300 kg",
+      name:
+        region.schema.channel ??
+        "Direct from the Umbergaon factory: dispatch in 7 to 10 days, minimum order 300 kg",
       serviceLocation: { "@id": FACTORY_ID },
     },
   ],
