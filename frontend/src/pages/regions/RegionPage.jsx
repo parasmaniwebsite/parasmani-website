@@ -162,6 +162,30 @@ const RegionPage = ({ path }) => {
               );
             })}
           </ul>
+
+          {/* The lists above are the main towns only; this says so plainly. */}
+          <div className="mt-8 flex flex-col items-start gap-5 rounded-2xl bg-[#18234D] p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="flex items-start gap-4">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#E0A46B]">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+                </svg>
+              </span>
+              <div>
+                <h3 className="text-[19px] font-medium">Pan-India supply</h3>
+                <p className="mt-1 text-[15px] leading-[1.6] text-white/85">
+                  These are only the main cities. We deliver to every district, town and project site across India. If your location is not listed, we still supply there.
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/contact"
+              className="b2 inline-flex h-[48px] shrink-0 items-center justify-center rounded-full bg-white px-7 font-medium text-[#18234D] transition-colors hover:bg-[#F8F1E8]"
+            >
+              Send your site location
+            </Link>
+          </div>
         </div>
       </section>
 
