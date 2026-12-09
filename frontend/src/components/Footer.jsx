@@ -168,10 +168,6 @@ const Footer = () => {
                   <a href="mailto:sales@parasmanicopper.com" className="hover:text-white transition-colors">
                     sales@parasmanicopper.com
                   </a>
-                  <br />
-                  <a href="mailto:preetadani@parasmanicopper.com" className="hover:text-white transition-colors">
-                    preetadani@parasmanicopper.com
-                  </a>
                 </div>
               </div>
             </div>

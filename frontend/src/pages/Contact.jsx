@@ -107,7 +107,7 @@ const Contact = () => {
                       Email Support
                     </h4>
                     <p className="text-[#555555] text-[13.5px] md:text-[14px] mt-1 font-normal font-albert break-all sm:break-normal">
-                      sales@parasmanicopper.com | preetadani@parasmanicopper.com
+                      sales@parasmanicopper.com
                     </p>
                   </div>
                 </div>
