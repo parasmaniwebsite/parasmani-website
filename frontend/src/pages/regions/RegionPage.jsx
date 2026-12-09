@@ -34,6 +34,7 @@ const RegionPage = ({ path }) => {
   const hero = HERO[region.image];
   const whatsappUrl = `https://wa.me/919819134044?text=${encodeURIComponent(region.whatsapp)}`;
   const glanceId = `${region.image}-glance`;
+  const citiesId = `${region.image}-cities`;
 
   return (
     <div className="w-full bg-white font-albert text-[#272727] antialiased overflow-x-clip">
@@ -99,6 +100,71 @@ const RegionPage = ({ path }) => {
         </div>
       </section>
 
+      {/* Cities: one card per state or area, right under the facts so the
+          places a visitor searched for are the first thing they see. Sites
+          the owner has supplied show inside the card for that area. */}
+      <section aria-labelledby={citiesId} className="w-full px-6 pt-16 md:pt-24">
+        <div className="mx-auto max-w-[1100px]">
+          <span className="eyebrow-2 block text-center uppercase tracking-[0.3em] text-[#9E5A30]">
+            Where we supply
+          </span>
+          <h2 id={citiesId} className="h2 mt-3 text-center text-[#18234D]">
+            Cities we supply in {region.menuLabel}
+          </h2>
+          <p className="p2 mx-auto mt-4 max-w-[640px] text-center text-[#474747]">{region.citiesIntro}</p>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {region.cityGroups.map((group) => {
+              const sites = region.projects.filter((p) => p.group === group.name);
+              return (
+                <li
+                  key={group.name}
+                  className="flex flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_2px_12px_rgba(24,35,77,0.06)] transition-shadow hover:shadow-[0_6px_24px_rgba(24,35,77,0.10)]"
+                >
+                  <div className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-[2px] flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F8F1E8] text-[#C68344]">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                        <circle cx="12" cy="9.5" r="2.5" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 className="text-[18px] font-medium leading-[1.3] text-[#18234D]">{group.name}</h3>
+                      <span className="text-[13px] text-[#474747]">
+                        {group.cities.length} {group.cities.length === 1 ? "city" : "cities"}
+                      </span>
+                    </div>
+                  </div>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {group.cities.map((city) => (
+                      <li
+                        key={city}
+                        className="rounded-full border border-[#18234D]/10 bg-[#FAFAFA] px-3 py-[5px] text-[14px] leading-[1.3] text-[#18234D]"
+                      >
+                        {city}
+                      </li>
+                    ))}
+                  </ul>
+                  {sites.length > 0 && (
+                    <div className="mt-auto pt-5">
+                      <div className="border-t border-gray-100 pt-4">
+                        <span className="eyebrow-2 block uppercase tracking-[0.2em] text-[#9E5A30]">Sites supplied</span>
+                        <ul className="mt-2 space-y-1 text-[14px] leading-[1.5] text-[#474747]">
+                          {sites.map((p) => (
+                            <li key={p.name}>
+                              <span className="font-medium text-[#18234D]">{p.name}</span>, {p.city}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       {/* 2. How to buy */}
       <section className="w-full px-6 py-16 md:py-24">
         <div className="mx-auto max-w-[1100px]">
@@ -153,44 +219,6 @@ const RegionPage = ({ path }) => {
               ))}
             </div>
             <p className="mt-8 text-center text-[13px] text-[#474747]">{region.dealerRange.note}</p>
-          </div>
-        </section>
-      )}
-
-      {/* 5. Cities */}
-      <section className="w-full px-6 py-16 md:py-24">
-        <div className="mx-auto max-w-[1100px]">
-          <h2 className="h2 text-center text-[#18234D]">Where we supply</h2>
-          <p className="p2 mx-auto mt-4 max-w-[640px] text-center text-[#474747]">{region.citiesIntro}</p>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {region.cityGroups.map((group) => (
-              <div key={group.name}>
-                <h3 className="text-[16px] font-medium text-[#18234D]">{group.name}</h3>
-                <p className="mt-2 text-[15px] leading-[1.7] text-[#474747]">{group.cities.join(" · ")}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Projects (renders once the owner's list is added) */}
-      {region.projects.length > 0 && (
-        <section className="w-full bg-[#FAFAFA] px-6 py-16 md:py-24">
-          <div className="mx-auto max-w-[1100px]">
-            <h2 className="h2 text-center text-[#18234D]">{region.projectsTitle}</h2>
-            <p className="mx-auto mt-4 max-w-[640px] text-center text-[16px] text-[#474747]">
-              A few of the sites where Parasmani copper tubes are installed.
-            </p>
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {region.projects.map((p) => (
-                <li key={p.name} className="rounded-2xl border border-gray-100 bg-white p-6">
-                  <span className="text-[17px] font-medium text-[#18234D]">{p.name}</span>
-                  <span className="mt-1 block text-[14px] text-[#474747]">
-                    {[p.city, p.product, p.year].filter(Boolean).join(" · ")}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       )}

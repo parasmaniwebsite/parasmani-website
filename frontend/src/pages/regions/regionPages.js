@@ -15,8 +15,9 @@
  *  - Everywhere else is direct from the Umbergaon factory: dispatch in 7 to 10
  *    days, minimum order 300 kg. Transit time is never promised; it is
  *    confirmed with the quote.
- *  - Projects: site names the owner has supplied. No dealer names other than
- *    Madhukar. An empty list hides the section.
+ *  - Projects: site names the owner has supplied, shown inside the city card
+ *    named by `group` (must match a cityGroups name). No dealer names other
+ *    than Madhukar.
  *  - Do not add a claim that is not true for the whole zone. If a zone gets a
  *    dealer, change its `routes` and FAQs here and nothing else.
  *
@@ -137,17 +138,16 @@ export const REGION_PAGES = [
       { name: "Western Maharashtra and Konkan", state: "Maharashtra", cities: ["Kolhapur", "Sangli", "Satara", "Solapur", "Ratnagiri"] },
       { name: "Goa", state: "Goa", cities: ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Verna"] },
     ],
-    projectsTitle: "Projects supplied in Maharashtra and Goa",
     projects: [
-      { name: "Bloomberg", city: "Mumbai" },
-      { name: "ICICI", city: "Mumbai" },
-      { name: "Civil Hospital", city: "Thane" },
-      { name: "Oberoi Sky City", city: "Mumbai" },
-      { name: "Ginger Hotel", city: "Mumbai" },
-      { name: "Dakshinayan", city: "Mumbai" },
-      { name: "Fujitsu", city: "Talawade, Pune" },
-      { name: "Engineering College", city: "Pimpri, Pune" },
-      { name: "Vodafone", city: "Kolhapur" },
+      { name: "Bloomberg", city: "Mumbai", group: "Mumbai Metropolitan Region" },
+      { name: "ICICI", city: "Mumbai", group: "Mumbai Metropolitan Region" },
+      { name: "Civil Hospital", city: "Thane", group: "Mumbai Metropolitan Region" },
+      { name: "Oberoi Sky City", city: "Mumbai", group: "Mumbai Metropolitan Region" },
+      { name: "Ginger Hotel", city: "Mumbai", group: "Mumbai Metropolitan Region" },
+      { name: "Dakshinayan", city: "Mumbai", group: "Mumbai Metropolitan Region" },
+      { name: "Fujitsu", city: "Talawade, Pune", group: "Pune region" },
+      { name: "Engineering College", city: "Pimpri, Pune", group: "Pune region" },
+      { name: "Vodafone", city: "Kolhapur", group: "Western Maharashtra and Konkan" },
     ],
     faqs: [
       {
@@ -238,11 +238,10 @@ export const REGION_PAGES = [
       { name: "Rajasthan", state: "Rajasthan", cities: ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bhiwadi", "Neemrana", "Bhilwara"] },
       { name: "Madhya Pradesh", state: "Madhya Pradesh", cities: ["Indore", "Pithampur", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Dewas"] },
     ],
-    projectsTitle: "Projects supplied in Gujarat, Rajasthan and MP",
     projects: [
-      { name: "General Administration Department, New Sachivalaya", city: "Gandhinagar" },
-      { name: "Adani", city: "Kutch" },
-      { name: "Azim Premji University", city: "Bhopal" },
+      { name: "General Administration Department, New Sachivalaya", city: "Gandhinagar", group: "Ahmedabad and North Gujarat" },
+      { name: "Adani", city: "Kutch", group: "Saurashtra and Kutch" },
+      { name: "Azim Premji University", city: "Bhopal", group: "Madhya Pradesh" },
     ],
     faqs: [
       {
@@ -309,9 +308,8 @@ export const REGION_PAGES = [
       { name: "Uttarakhand and Himachal", cities: ["Dehradun", "Haridwar", "Rudrapur", "Baddi", "Shimla"] },
       { name: "Jammu & Kashmir", state: "Jammu and Kashmir", cities: ["Jammu", "Srinagar"] },
     ],
-    projectsTitle: "Projects supplied in North India",
     projects: [
-      { name: "Web Werks", city: "Noida" },
+      { name: "Web Werks", city: "Noida", group: "Delhi NCR" },
     ],
     faqs: [
       {
@@ -371,7 +369,6 @@ export const REGION_PAGES = [
       { name: "Chhattisgarh", state: "Chhattisgarh", cities: ["Raipur", "Bhilai", "Durg", "Bilaspur", "Korba"] },
       { name: "Bihar", state: "Bihar", cities: ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur"] },
     ],
-    projectsTitle: "Projects supplied in East and Central India",
     projects: [],
     faqs: [
       {
@@ -432,14 +429,13 @@ export const REGION_PAGES = [
       { name: "Kerala", state: "Kerala", cities: ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"] },
       { name: "Puducherry", state: "Puducherry", cities: ["Puducherry"] },
     ],
-    projectsTitle: "Projects supplied in South India",
     projects: [
-      { name: "Foxconn Elephant Project", city: "Bengaluru" },
-      { name: "Sify City", city: "Bengaluru" },
-      { name: "Flipkart", city: "Hyderabad" },
-      { name: "Sify", city: "Hyderabad" },
-      { name: "Nokia Solutions and Networks", city: "Chennai" },
-      { name: "Mahatma Gandhi University", city: "Kochi" },
+      { name: "Foxconn Elephant Project", city: "Bengaluru", group: "Karnataka" },
+      { name: "Sify City", city: "Bengaluru", group: "Karnataka" },
+      { name: "Flipkart", city: "Hyderabad", group: "Telangana" },
+      { name: "Sify", city: "Hyderabad", group: "Telangana" },
+      { name: "Nokia Solutions and Networks", city: "Chennai", group: "Tamil Nadu" },
+      { name: "Mahatma Gandhi University", city: "Kochi", group: "Kerala" },
     ],
     faqs: [
       {
