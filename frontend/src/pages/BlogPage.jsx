@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import api from "../utils/serviceAPI";
+import { getPrerenderData } from "../seo/prerenderData";
 
 import heroImg from "../assets/blogs/heroImg.webp";
 
@@ -9,8 +10,13 @@ const backendURL = import.meta.env.VITE_BACKEND_URI;
 
 const BlogPage = () => {
   const [activeFilter, setActiveFilter] = useState("All");
-  const [blogPosts, setBlogPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // The prerendered /blogs page carries the post list (seo/prerenderData.js),
+  // so it shows at once. It is still re-fetched below so posts published since
+  // the last deploy appear.
+  const [blogPosts, setBlogPosts] = useState(
+    () => getPrerenderData()?.blogs ?? [],
+  );
+  const [loading, setLoading] = useState(() => !getPrerenderData()?.blogs);
 
   useEffect(() => {
     fetchBlogs();
@@ -18,7 +24,6 @@ const BlogPage = () => {
 
   const fetchBlogs = async () => {
     try {
-      setLoading(true);
       const response = await api.get("/api/blog");
       if (response.data.success) {
         setBlogPosts(response.data.blogs || []);
@@ -93,9 +98,11 @@ const BlogPage = () => {
         {/* Left Side: Typography Content */}
         <div className="relative z-20 w-full max-w-[1360px] mx-auto px-6 sm:px-12 md:px-16 lg:px-20 py-8 md:py-0">
           <div className="max-w-[480px]">
-            <h1 className="h1 text-[#18234D] tracking-tight mb-4">
+            {/* h2, not h1: the mobile header above holds the page's one h1.
+                The .h1 class keeps the look identical. */}
+            <h2 className="h1 text-[#18234D] tracking-tight mb-4">
               Insights & News
-            </h1>
+            </h2>
             <p className="p1 text-[#19234D] font-light leading-5 max-w-[340px] md:max-w-[480px] opacity-95 font-albert">
               Latest engineering insights, industry updates, and technical <br />
               articles from Parasmani experts.

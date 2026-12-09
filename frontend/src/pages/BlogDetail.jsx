@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, Calendar, Folder } from "lucide-react";
 import api from "../utils/serviceAPI"; // adjust path to match your configuration
 import { BRAND_SUFFIX, SITE_URL } from "../seo/pageMeta";
 import { buildArticleGraph } from "../seo/schema";
 import JsonLd from "../components/JsonLd";
+import { getPrerenderData } from "../seo/prerenderData";
+import { blogMetaDescription } from "../seo/blogDescription";
 
 const checkerPattern = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3Crect x='40' y='40' width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3C/svg%3E`;
 
@@ -13,14 +15,26 @@ const backendURL = import.meta.env.VITE_BACKEND_URI;
 const BlogDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // A prerendered post page carries the post itself (seo/prerenderData.js), so
+  // it shows at once instead of a skeleton. It is still re-fetched below in
+  // case the post was edited after the last deploy.
+  const [seed] = useState(() => {
+    const embedded = getPrerenderData()?.blog;
+    return embedded && embedded.slug === slug ? embedded : null;
+  });
+  const [blog, setBlog] = useState(seed);
+  const [loading, setLoading] = useState(!seed);
   const [error, setError] = useState("");
+  // Slug of the post on screen, so a refresh of that same post never drops
+  // back to the skeleton or an error.
+  const shownSlug = useRef(seed ? slug : null);
 
   useEffect(() => {
+    const keepSeedOnError = shownSlug.current === slug;
+
     const fetchBlogDetail = async () => {
       try {
-        setLoading(true);
+        if (!keepSeedOnError) setLoading(true);
         setError("");
 
         // Dynamic endpoint parameter parsing
@@ -28,11 +42,14 @@ const BlogDetail = () => {
 
         if (response.data.success) {
           setBlog(response.data.blog);
-        } else {
+          shownSlug.current = slug;
+        } else if (!keepSeedOnError) {
           setError("Failed to load the article details.");
         }
       } catch (err) {
         console.error("Error fetching blog details:", err);
+        // The embedded copy is still a good page; don't swap it for an error.
+        if (keepSeedOnError) return;
         setError(
           err.response?.data?.message ||
             "The article you are looking for could not be retrieved.",
@@ -54,6 +71,10 @@ const BlogDetail = () => {
     typeof blog?.category === "object" && blog?.category !== null
       ? blog.category.name
       : blog?.category;
+
+  // Search snippet: the admin "description" field often holds the
+  // "SECTION · N MIN READ" label, so this falls back to the article's opening.
+  const metaDescription = blog ? blogMetaDescription(blog) : null;
 
   // Render Skeleton Loader to match your layout metrics
   if (loading) {
@@ -97,25 +118,25 @@ const BlogDetail = () => {
       {/* Built here rather than in seo/pageMeta.js because the post is fetched
           at runtime. React 19 hoists these into <head>. */}
       <title>{`${blog.title} | ${BRAND_SUFFIX}`}</title>
-      {blog.description && (
-        <meta name="description" content={blog.description} />
+      {metaDescription && (
+        <meta name="description" content={metaDescription} />
       )}
       <link rel="canonical" href={`${SITE_URL}/blog/${blog.slug || slug}`} />
       <meta property="og:title" content={`${blog.title} | ${BRAND_SUFFIX}`} />
-      {blog.description && (
-        <meta property="og:description" content={blog.description} />
+      {metaDescription && (
+        <meta property="og:description" content={metaDescription} />
       )}
       <meta property="og:url" content={`${SITE_URL}/blog/${blog.slug || slug}`} />
       <meta property="og:type" content="article" />
       <meta name="twitter:title" content={`${blog.title} | ${BRAND_SUFFIX}`} />
-      {blog.description && (
-        <meta name="twitter:description" content={blog.description} />
+      {metaDescription && (
+        <meta name="twitter:description" content={metaDescription} />
       )}
 
       {/* Article graph. The image is resolved the same way the hero below
           resolves it, so the markup points at the picture actually shown. */}
       <JsonLd
-        graph={buildArticleGraph(blog, {
+        graph={buildArticleGraph({ ...blog, description: metaDescription }, {
           url: `${SITE_URL}/blog/${blog.slug || slug}`,
           image: blog.image
             ? blog.image.startsWith("http://") || blog.image.startsWith("https://")

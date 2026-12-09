@@ -390,10 +390,12 @@ export default function CopperTubeWeightCalculator() {
                         <span className="eyebrow-1 block font-albert uppercase tracking-[0.15em] text-[#C43A26]  mb-2">
                             Parasmani Utility Tools
                         </span>
-                        <h1 className="h1 text-[#18234D] tracking-tight mb-4">
+                        {/* h2, not h1: the mobile header above holds the page's one h1.
+                            The .h1 class keeps the look identical. */}
+                        <h2 className="h1 text-[#18234D] tracking-tight mb-4">
 
                             Copper Tube <br /> Weight Calculator.
-                        </h1>
+                        </h2>
                         <p className="p1 text-[#19234D] font-light leading-5 max-w-[340px] md:max-w-[480px] opacity-95 font-albert">
                             Calculate weight per metre, per piece, and total job weight — with OD, wall thickness, length, and quantity inputs.
                         </p>

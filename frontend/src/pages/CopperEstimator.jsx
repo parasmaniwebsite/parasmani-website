@@ -861,9 +861,11 @@ const CopperEstimator = () => {
                         <span className="eyebrow-1 block font-albert uppercase tracking-[0.15em] text-[#C43A26]  mb-2">
                             Parasmani Utility Tools
                         </span>
-                        <h1 className="h1 mb-4 tracking-tight text-[#18234D]">
+                        {/* h2, not h1: the mobile header above holds the page's one h1.
+                            The .h1 class keeps the look identical. */}
+                        <h2 className="h1 mb-4 tracking-tight text-[#18234D]">
                             HVAC Copper <br /> Estimator.
-                        </h1>
+                        </h2>
                         <p className="p1 max-w-[480px] font-albert font-light leading-5 text-[#19234D] opacity-95">
                             Get an instant copper tube quantity estimate for your VRF or split AC project — by system size, unit
                             count, and pipe run.

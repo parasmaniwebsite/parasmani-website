@@ -124,11 +124,13 @@ const ToolsPage = () => {
           <span className="eyebrow-1 tracking-[0.15em] block text-[#C43A26] mb-2.5">
             Parasmani Engineering Tools
           </span>
-          <h1 className="h1 text-[#1A1A1A] mb-4">
+          {/* h2, not h1: the mobile header above holds the page's one h1.
+              The .h1 class keeps the look identical. */}
+          <h2 className="h1 text-[#1A1A1A] mb-4">
             Tools Built for
             <br />
             Copper Professionals
-          </h1>
+          </h2>
           <p className="p1 text-[#454545] font-light font-albert max-w-[390px]">
             Precision calculators and estimators for HVAC engineers, procurement
             teams, and contractors working with copper tube.
