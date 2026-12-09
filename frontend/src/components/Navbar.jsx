@@ -13,6 +13,14 @@ const NAV_LINKS = [
       { label: "About Us", href: "/about" },
       { label: "Quality and Assurance", href: "/quality" },
       { label: "Certifications and Approvals", href: "/certifications" },
+      // A { heading } entry is a non-clickable label. Region links sit
+      // straight under it so every zone page is one click from the menu.
+      { heading: "Where we supply" },
+      { label: "Maharashtra & Goa", href: "/copper-tubes-maharashtra-goa" },
+      { label: "Gujarat, Rajasthan & MP", href: "/copper-tubes-gujarat-rajasthan-mp" },
+      { label: "North India", href: "/copper-tubes-north-india" },
+      { label: "East & Central India", href: "/copper-tubes-east-central-india" },
+      { label: "South India", href: "/copper-tubes-south-india" },
     ],
   },
   {
@@ -82,6 +90,7 @@ const Navbar = () => {
   const isDropdownActive = (dropdownItems) => {
     if (!dropdownItems) return false;
     return dropdownItems.some((item) => {
+      if (!item.href) return false;
       const fullPath = location.pathname + location.search;
       
       // If the link has search parameters, check for a full path match
@@ -138,6 +147,16 @@ const Navbar = () => {
                 {link.dropdownItems && (
                   <div className="invisible absolute left-1/2 top-[38px] min-w-[240px] -translate-x-1/2 translate-y-2 rounded-b-[8px] border border-[#E4D4C4] bg-[#ffffff] py-2 opacity-0 shadow-[0_12px_30px_rgba(20,28,58,0.08)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 z-50">
                     {link.dropdownItems.map((item) => {
+                      if (item.heading) {
+                        return (
+                          <span
+                            key={item.heading}
+                            className="mt-2 block border-t border-[#E4D4C4] px-4 pb-1 pt-3 font-albert text-[10px] font-medium uppercase tracking-[0.18em] text-[#9E5A30]"
+                          >
+                            {item.heading}
+                          </span>
+                        );
+                      }
                       const isItemActive = 
                         (location.pathname + location.search === item.href) ||
                         (item.href.endsWith("category=All") && location.pathname === "/downloads" && !location.search);
@@ -184,7 +203,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       <div
         className={`overflow-hidden bg-white/95 shadow-[0_14px_32px_rgba(20,28,58,0.08)] backdrop-blur-md transition-all duration-300 lg:hidden ${
-          isOpen ? "max-h-[700px] border-t border-[#E4D4C4]" : "max-h-0"
+          isOpen ? "max-h-[1000px] border-t border-[#E4D4C4]" : "max-h-0"
         }`}
       >
         <div className="px-5 py-4 max-h-[calc(100vh-64px)] overflow-y-auto">
@@ -210,7 +229,14 @@ const Navbar = () => {
                     <div className={`grid transition-all duration-300 ${openDropdown === link.name ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                       <div className="overflow-hidden">
                         <div className="pb-3 pl-4">
-                          {link.dropdownItems.map((item) => (
+                          {link.dropdownItems.map((item) => item.heading ? (
+                            <span
+                              key={item.heading}
+                              className="mt-2 block border-t border-[#E4D4C4] pb-1 pt-3 font-albert text-[10px] font-medium uppercase tracking-[0.18em] text-[#9E5A30]"
+                            >
+                              {item.heading}
+                            </span>
+                          ) : (
                             <NavLink
                               key={item.label}
                               to={item.href}

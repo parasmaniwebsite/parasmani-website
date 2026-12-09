@@ -57,6 +57,7 @@
  */
 
 import { SITE_URL } from "./pageMeta";
+import { REGION_PAGES } from "../pages/regions/regionPages.js";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -370,6 +371,9 @@ const BREADCRUMBS = {
     ["About", "/about"],
     ["Certifications & Approvals", "/certifications"],
   ],
+  ...Object.fromEntries(
+    REGION_PAGES.map((r) => [r.path, [["About", "/about"], [r.menuLabel, r.path]]]),
+  ),
   "/tools": [["Tools", "/tools"]],
   "/weight-calculator": [
     ["Tools", "/tools"],
@@ -691,6 +695,69 @@ const groupedListNode = (groups) => ({
   })),
 });
 
+/**
+ * Regional supply pages, described as a Service the company provides in a
+ * defined area. This is what lets an AI answer engine or Google connect
+ * "copper tube supplier in Pune" to this page: the provider, the area served
+ * down to city level, and how to buy, all as plain machine-readable facts.
+ *
+ * Every value here is visible on the page itself. The dealer is described
+ * only as a place where stock is held, never as an authorised or official
+ * agent, because there is no agreement saying so.
+ */
+const REGION_SERVICES = Object.fromEntries(REGION_PAGES.map((r) => [r.path, r]));
+
+const serviceNode = (url, region) => ({
+  "@type": "Service",
+  "@id": `${url}#service`,
+  name: region.schema.name,
+  description: region.schema.description,
+  serviceType: "Copper tube supply",
+  provider: { "@id": ORG_ID },
+  brand: { "@id": BRAND_ID },
+  areaServed: [
+    ...region.states.map((name) => ({
+      "@type": "State",
+      name,
+      containedInPlace: { "@type": "Country", name: "India" },
+    })),
+    ...region.cityGroups.flatMap((g) =>
+      g.cities.map((city) => ({
+        "@type": "City",
+        name: city,
+        ...(g.state ? { containedInPlace: { "@type": "State", name: g.state } } : {}),
+      })),
+    ),
+  ],
+  availableChannel: [
+    ...(region.schema.dealer
+      ? [
+          {
+            "@type": "ServiceChannel",
+            name: region.schema.dealer.channel,
+            serviceLocation: {
+              "@type": "Place",
+              name: region.schema.dealer.name,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: region.schema.dealer.streetAddress,
+                addressLocality: region.schema.dealer.addressLocality,
+                addressRegion: region.schema.dealer.addressRegion,
+                postalCode: region.schema.dealer.postalCode,
+                addressCountry: "IN",
+              },
+            },
+          },
+        ]
+      : []),
+    {
+      "@type": "ServiceChannel",
+      name: "Direct from the Umbergaon factory: dispatch in 7 to 10 days, minimum order 300 kg",
+      serviceLocation: { "@id": FACTORY_ID },
+    },
+  ],
+});
+
 const productNode = (url, product, path) => ({
   "@type": "ProductGroup",
   "@id": `${url}#product`,
@@ -755,6 +822,7 @@ export const buildGraph = (path, meta, faqs) => {
   const product = PRODUCTS[key];
   const collection = COLLECTIONS[key];
   const grouped = GROUPED_COLLECTIONS[key];
+  const region = REGION_SERVICES[key];
 
   const questions = Array.isArray(faqs) ? questionNodes(url, faqs) : [];
   const hasFaqs = questions.length > 0;
@@ -780,7 +848,9 @@ export const buildGraph = (path, meta, faqs) => {
       ? groupedListNode(grouped)
       : product
         ? { "@id": `${url}#product` }
-        : null;
+        : region
+          ? { "@id": `${url}#service` }
+          : null;
 
   /* `about` only where the page genuinely is about one entity: the product on
      a product page, the company on the home and about pages, the plant on the
@@ -788,7 +858,9 @@ export const buildGraph = (path, meta, faqs) => {
      rather than strengthening it. */
   const about = product
     ? { "@id": `${url}#product` }
-    : key === "/" || key === "/about"
+    : region
+      ? { "@id": `${url}#service` }
+      : key === "/" || key === "/about"
       ? { "@id": ORG_ID }
       : key === "/contact"
         ? { "@id": FACTORY_ID }
@@ -819,6 +891,7 @@ export const buildGraph = (path, meta, faqs) => {
     pageNode,
     ...(breadcrumb ? [breadcrumb] : []),
     ...(product ? [productNode(url, product, key)] : []),
+    ...(region ? [serviceNode(url, region)] : []),
     ...(faq ? [faq] : []),
     ...questions,
   ];

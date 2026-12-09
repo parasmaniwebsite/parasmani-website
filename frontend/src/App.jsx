@@ -25,6 +25,8 @@ import ProductMainPage from "./pages/products/ProductMainPage.jsx";
 import HvacRefrigiration from "./pages/industries/HvacRefrigiration.jsx";
 import MedicalGas from "./pages/industries/MedicalGas.jsx";
 import HouseHoldAndFuelGas from "./pages/industries/HouseHoldAndFuelGas.jsx";
+import RegionPage from "./pages/regions/RegionPage.jsx";
+import { REGION_PAGES } from "./pages/regions/regionPages.js";
 import PlumbingAndWaterSupply from "./pages/industries/PlumbingAndWaterSupply.jsx";
 import IndustrialAndProcessApplications from "./pages/industries/IndustrialAndProcessApplications.jsx";
 
@@ -114,6 +116,10 @@ const App = () => {
         <Route path="/medical-gas" element={<MedicalGas />} />
 
         <Route path="/household-fuel-gas" element={<HouseHoldAndFuelGas />} />
+
+        {REGION_PAGES.map((r) => (
+          <Route key={r.path} path={r.path} element={<RegionPage path={r.path} />} />
+        ))}
 
         <Route
           path="/plumbing-water-supply"
