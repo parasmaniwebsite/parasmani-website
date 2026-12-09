@@ -6,8 +6,8 @@ import { FAQ_DATA } from "./maharashtraGoa/faqData";
  * Regional landing page: copper tubes in Maharashtra & Goa.
  *
  * Every fact on this page came from the owner (Dec 2026). Madhukar Impex is
- * the dealer for Maharashtra & Goa: named only, with no contact details,
- * because enquiries come to Parasmani first and are passed on. Do not call
+ * the dealer for Maharashtra & Goa: name and address shown, but no phone or
+ * email, because enquiries come to Parasmani first and are passed on. Do not call
  * them "authorised", "exclusive" or "official": there is no agreement saying
  * so. Their range lists only what they stock besides copper; other copper
  * tube brands they carry are deliberately left out.
@@ -29,6 +29,11 @@ const BUY_ROUTES = [
       "Ready stock of Parasmani tubes, coils and fittings",
       "Best for contractors, smaller and urgent orders",
       "Enquire with us and we connect you",
+    ],
+    address: [
+      "Madhukar Impex",
+      "26, Blue Rose Industrial Estate, Western Express Highway",
+      "Borivali East, Mumbai, Maharashtra 400066",
     ],
   },
   {
@@ -118,9 +123,6 @@ const MaharashtraGoa = () => (
             WhatsApp Us
           </a>
         </div>
-        <p className="mt-8 text-[14px] text-white/80">
-          BIS licence CM/L-7100071995 (IS 10773) · ISO 9001:2015
-        </p>
       </div>
     </section>
 
@@ -152,6 +154,14 @@ const MaharashtraGoa = () => (
                   </li>
                 ))}
               </ul>
+              {route.address && (
+                <address className="mt-6 border-t border-gray-200 pt-5 text-[14px] not-italic leading-[1.6] text-[#474747]">
+                  <span className="block font-medium text-[#18234D]">{route.address[0]}</span>
+                  {route.address.slice(1).map((line) => (
+                    <span key={line} className="block">{line}</span>
+                  ))}
+                </address>
+              )}
             </div>
           ))}
         </div>

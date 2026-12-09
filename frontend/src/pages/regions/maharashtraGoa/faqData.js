@@ -15,7 +15,7 @@ export const FAQ_DATA = [
     id: "mh-faq-1",
     question: "Is Parasmani copper tube available from stock in Maharashtra?",
     answer:
-      "Yes. Madhukar Impex, our dealer for Maharashtra and Goa, holds ready stock of Parasmani copper tubes, pancake coils and copper fittings. Send your enquiry to us and we will connect you with them for stock orders.",
+      "Yes. Madhukar Impex in Borivali East, Mumbai, our dealer for Maharashtra and Goa, holds ready stock of Parasmani copper tubes, pancake coils and copper fittings. Send your enquiry to us and we will connect you with them for stock orders.",
   },
   {
     id: "mh-faq-2",
@@ -46,11 +46,5 @@ export const FAQ_DATA = [
     question: "Do you deliver to Goa?",
     answer:
       "Yes. Goa is supplied from dealer stock through Madhukar Impex, or direct from the factory for project quantities of 300 kg and above.",
-  },
-  {
-    id: "mh-faq-7",
-    question: "How can I verify your BIS licence?",
-    answer:
-      "Parasmani holds BIS licence CM/L-7100071995 for wrought copper tubes to IS 10773. You can verify it on the Bureau of Indian Standards website, www.bis.gov.in.",
   },
 ];
