@@ -190,7 +190,7 @@ const IndustrialAndProcessApplications = () => {
       <div className="mx-[calc(50%-50vw)]  bg-[#17234F] px-6 py-[70px] md:py-[100px]">
           <div className="mx-auto flex w-full  flex-col items-center justify-between overflow-hidden rounded-[40px] bg-[#4D5A7E] px-6 py-[42px]  sm:px-10 md:rounded-[100px] md:px-[70px] lg:flex-row  lg:px-[90px] lg:py-[48px]">
             <div className="max-w-[590px] text-center lg:text-left">
-              <span className="eyebrow-2 mb-3 block font-albert uppercase leading-none tracking-[0.3em] text-[#D58D43]">
+              <span className="eyebrow-2 mb-3 block font-albert uppercase leading-none tracking-[0.3em] text-[#F8CB9A]">
                 FREE
               </span>
               <h2 className="h2 mb-4 leading-[1.1] tracking-normal text-white">

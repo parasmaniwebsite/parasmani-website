@@ -115,7 +115,7 @@ const Navbar = () => {
             return (
               <div key={link.name} className="group relative py-4">
                 {link.href === "#" ? (
-                  <span className={`${desktopLinkClass} ${hasSubmenuActive ? "text-[#C67D55]" : ""}`}>
+                  <span className={`${desktopLinkClass} ${hasSubmenuActive ? "text-[#9E5A30]!" : ""}`}>
                     {link.name}
                     <ChevronDown size={12} strokeWidth={1.8} className="transition-transform duration-200 group-hover:rotate-180" />
                   </span>
@@ -124,7 +124,7 @@ const Navbar = () => {
                     to={link.href}
                     end={link.href === "/downloads"} // Prevents /downloads from matching nested query params
                     className={({ isActive }) =>
-                      `${desktopLinkClass} ${isActive || hasSubmenuActive ? "text-[#C67D55]" : ""}`
+                      `${desktopLinkClass} ${isActive || hasSubmenuActive ? "text-[#9E5A30]!" : ""}`
                     }
                   >
                     {link.name}
@@ -147,7 +147,7 @@ const Navbar = () => {
                           key={item.label}
                           to={item.href}
                           className={`block px-4 py-3 font-albert text-[12px] font-normal leading-none tracking-normal transition-colors hover:bg-[#F8F1E8] hover:text-[#C67D55] ${
-                            isItemActive ? "bg-[#F8F1E8] text-[#C67D55]" : "text-[#141C3A]"
+                            isItemActive ? "bg-[#F8F1E8] text-[#9E5A30]" : "text-[#141C3A]"
                           }`}
                         >
                           {item.label}
@@ -199,7 +199,7 @@ const Navbar = () => {
                       type="button"
                       onClick={() => setOpenDropdown((current) => current === link.name ? null : link.name)}
                       className={`flex w-full items-center justify-between py-3 font-albert text-[14px] font-normal leading-none tracking-normal transition-colors ${
-                        hasSubmenuActive ? "text-[#C67D55]" : "text-[#141C3A]"
+                        hasSubmenuActive ? "text-[#9E5A30]" : "text-[#141C3A]"
                       }`}
                     >
                       <span>{link.name}</span>
@@ -217,7 +217,7 @@ const Navbar = () => {
                               onClick={closeMenu}
                               className={({ isActive }) =>
                                 `block py-2 font-albert text-[12px] font-normal leading-none tracking-normal transition-colors ${
-                                  isActive ? "text-[#C67D55]" : "text-[#4A4A4A]"
+                                  isActive ? "text-[#9E5A30]" : "text-[#4A4A4A]"
                                 }`
                               }
                             >
@@ -234,7 +234,7 @@ const Navbar = () => {
                     onClick={closeMenu}
                     className={({ isActive }) =>
                       `block py-3 font-albert text-[14px] font-normal leading-none tracking-normal ${
-                        isActive ? "text-[#C67D55]" : "text-[#141C3A]"
+                        isActive ? "text-[#9E5A30]" : "text-[#141C3A]"
                       }`
                     }
                   >
