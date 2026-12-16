@@ -110,16 +110,16 @@ const Navbar = () => {
   return (
     <>
     <nav className="sticky top-0 z-50 w-full bg-[#ffffff] border-b border-[#E4D4C4]/30">
-      <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center px-5 md:px-10 lg:px-[120px]">
+      <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center px-5 md:px-10 min-[1440px]:px-[120px]">
         {/* Logo */}
         <NavLink to="/" onClick={closeMenu} aria-label="Parasmani home" className="flex shrink-0 items-center">
-          <video autoPlay muted loop playsInline aria-hidden="true" className="h-[48px] w-auto object-contain">
+          <video autoPlay muted loop playsInline aria-hidden="true" className="h-[48px] w-auto object-contain brightness-[1.03]">
             <source src={logoMain} type="video/mp4" />
           </video>
         </NavLink>
 
         {/* Desktop Menu */}
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-[24px] xl:gap-[30px] lg:flex">
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-[24px] xl:gap-[30px] xl:flex">
           {NAV_LINKS.map((link) => {
             const hasSubmenuActive = isDropdownActive(link.dropdownItems);
             
@@ -185,7 +185,7 @@ const Navbar = () => {
         {/* Desktop Enquire Button */}
         <button
           onClick={() => { closeMenu(); setEnquiryOpen(true); }}
-          className="b2 ml-auto hidden h-[38px] min-w-[132px] items-center justify-center rounded-full bg-[#14204A] px-6 font-normal leading-none text-white transition-colors hover:bg-[#1E2B5C] lg:flex"
+          className="b2 ml-auto hidden h-[38px] min-w-[132px] items-center justify-center rounded-full bg-[#14204A] px-6 font-normal leading-none text-white transition-colors hover:bg-[#1E2B5C] xl:flex"
         >
           Enquire Now
         </button>
@@ -196,7 +196,7 @@ const Navbar = () => {
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((current) => !current)}
-          className="ml-auto flex h-9 w-9 items-center justify-center rounded-full text-[#141C3A] transition-colors hover:bg-white/50 lg:hidden"
+          className="ml-auto flex h-9 w-9 items-center justify-center rounded-full text-[#141C3A] transition-colors hover:bg-white/50 xl:hidden"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -204,7 +204,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`overflow-hidden bg-white/95 shadow-[0_14px_32px_rgba(20,28,58,0.08)] backdrop-blur-md transition-all duration-300 lg:hidden ${
+        className={`overflow-hidden bg-white/95 shadow-[0_14px_32px_rgba(20,28,58,0.08)] backdrop-blur-md transition-all duration-300 xl:hidden ${
           isOpen ? "max-h-[1000px] border-t border-[#E4D4C4]" : "max-h-0"
         }`}
       >
