@@ -7,6 +7,9 @@ import { FaWhatsapp } from "react-icons/fa";
 import { FiMessageSquare } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { SWG_TO_MM, parseDimension } from "./utils/unitConversion";
+import { roundUp3, calcWeightPerMeter } from "./utils/copperWeight";
+import WeightChartSection from "./weightCalculator/WeightChartSection";
+import WeightFAQSection from "./weightCalculator/WeightFAQSection";
 
 // ─── Global button styles injected once ──────────────────────────────────────
 const BTN_STYLES = `
@@ -107,21 +110,7 @@ const ftToM = (v) => v * FT_TO_M;
 
 const SWG_MM = SWG_TO_MM;
 
-// Weight per metre, per the Parasmani reference sheet:
-//   kg/m = π × 1000 × t × (OD − t) × 0.00000894
-// The 0.00000894 term carries copper's 8.94 g/cm³ density. The result is rounded
-// *up* to 3 decimals before any further use, so quoted weights are never short.
-const PI = 3.1416;
-const COPPER_DENSITY_FACTOR = 0.00000894;
-
-function roundUp3(n) {
-    return Math.ceil(n * 1000) / 1000;
-}
-
-function calcWeightPerMeter(od_mm, wall_mm) {
-    if (od_mm <= 0 || wall_mm <= 0 || wall_mm * 2 >= od_mm) return 0;
-    return roundUp3(PI * 1000 * wall_mm * (od_mm - wall_mm) * COPPER_DENSITY_FACTOR);
-}
+// Weight formula lives in utils/copperWeight.js, shared with the weight chart.
 
 function fmt(n, decimals = 3) {
     return Number(n).toFixed(decimals);
@@ -664,6 +653,10 @@ export default function CopperTubeWeightCalculator() {
                     Disclaimer: The Copper Tube Weight Calculator is provided by Parasmani Tubes Copper Pvt. Ltd. for reference only. Results are indicative, and actual weight may vary due to manufacturing tolerances. Calculations should be independently verified before use.
                 </p>
             </div>
+
+            {/* Reference chart and FAQs: readable text for search and AI tools */}
+            <WeightChartSection />
+            <WeightFAQSection />
         </div>
     );
 }

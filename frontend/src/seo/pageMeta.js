@@ -170,9 +170,9 @@ export const pageMeta = {
       "Free calculators for HVAC engineers, procurement teams and contractors: copper tube weight, pressure rating, unit conversion and project material estimation.",
   },
   "/weight-calculator": {
-    title: "Copper Tube Weight Calculator | kg/m & Job Weight | Parasmani",
+    title: "Copper Pipe Weight Chart & Calculator (kg/m) | Parasmani",
     description:
-      "Free copper tube weight calculator: get weight per metre, per piece & total job weight from OD, wall thickness, length & quantity. Instant, accurate results.",
+      "Copper pipe weight chart in kg per metre for 15, 22, 28 mm and 1/4\" to 1-1/8\" tubes, plus a free calculator for any OD, wall thickness and length.",
   },
   "/pressure-calculator": {
     title: "Copper Tube Pressure Calculator | Working & Burst | Parasmani",
