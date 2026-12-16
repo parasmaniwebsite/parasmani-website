@@ -80,13 +80,13 @@ const Apollo = () => {
         </button>
 
         {/* Card Stack */}
-        <div className="relative w-full max-w-[980px] px-10 md:px-0">
+        <div className="relative w-full max-w-[980px] px-10 md:px-16 xl:px-0">
           {/* Back Cards */}
-          <div className="absolute left-[-54px] top-[34px] hidden h-[350px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] md:block" />
-          <div className="absolute left-[-28px] top-[18px] hidden h-[382px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] md:block" />
+          <div className="absolute left-[-54px] top-[34px] hidden h-[350px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] xl:block" />
+          <div className="absolute left-[-28px] top-[18px] hidden h-[382px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] xl:block" />
 
-          <div className="absolute right-[-54px] top-[34px] hidden h-[350px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] md:block" />
-          <div className="absolute right-[-28px] top-[18px] hidden h-[382px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] md:block" />
+          <div className="absolute right-[-54px] top-[34px] hidden h-[350px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] xl:block" />
+          <div className="absolute right-[-28px] top-[18px] hidden h-[382px] w-full rounded-[24px] bg-white shadow-[0_14px_35px_rgba(20,28,58,0.08)] xl:block" />
 
           {/* Main Card */}
           <div className="relative z-10 flex min-h-[360px] flex-col items-center justify-center rounded-[22px] border border-[#E6A15A] bg-white px-5 pt-[78px] pb-[54px] shadow-[0_18px_45px_rgba(20,28,58,0.1)] sm:min-h-[390px] sm:px-8 md:min-h-[430px] md:rounded-[24px] md:pt-[92px] md:pb-[80px]">
