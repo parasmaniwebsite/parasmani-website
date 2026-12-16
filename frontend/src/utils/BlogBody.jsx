@@ -5,6 +5,8 @@
  *   ### Sub-heading     smaller heading (h3)
  *   - item  or  * item  bullet point
  *   1. item             numbered point (keeps its own number)
+ *   | A | B |         table row; the first row is the header and must be
+ *   |---|---|           followed by a divider line like this one
  *   **bold text**       bold, anywhere in a line
  *   [text](https://…)   link; also /path for a page on this site
  *
@@ -114,6 +116,40 @@ const BlogBody = ({ text, autoLink = false }) => {
               <li key={i}>{renderInline(item, `${key}-${i}`, auto)}</li>
             ))}
           </ol>
+        );
+      case "table":
+        // Same look as the weight chart table on /weight-calculator.
+        return (
+          <div key={key} className="overflow-x-auto rounded-2xl border border-gray-100">
+            <table className="w-full min-w-[560px] border-collapse table-auto text-left">
+              <thead>
+                <tr className="bg-[#EFE5DA] text-[#272727] font-albert text-[12px] uppercase tracking-[0.12em]">
+                  {block.head.map((cell, i) => (
+                    <th key={i} scope="col" className="py-[18px] px-4 font-normal">
+                      {renderInline(cell, `${key}-h${i}`)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 font-albert text-[14px] text-[#4B5563]">
+                {block.rows.map((row, r) => (
+                  <tr key={r} className="hover:bg-gray-50/60 transition-colors duration-150">
+                    {block.head.map((_, c) =>
+                      c === 0 ? (
+                        <th key={c} scope="row" className="py-3 px-4 font-medium text-[#272727]">
+                          {renderInline(row[c] || "", `${key}-${r}-${c}`)}
+                        </th>
+                      ) : (
+                        <td key={c} className="py-3 px-4">
+                          {renderInline(row[c] || "", `${key}-${r}-${c}`)}
+                        </td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         );
       default:
         return (
