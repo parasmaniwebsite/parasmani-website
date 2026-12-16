@@ -41,6 +41,7 @@ const SECTIONS = [
   ],
   ["Company and quality", ["/about", "/quality", "/certifications", "/contact"]],
   ["Tools", ["/weight-calculator", "/pressure-calculator", "/project-estimator", "/unit-converter"]],
+  ["Reference", ["/copper-tube-size-chart", "/copper-tube-standards"]],
   ["Resources", ["/downloads", "/blogs"]],
 ];
 

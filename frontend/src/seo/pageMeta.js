@@ -192,6 +192,16 @@ export const pageMeta = {
       "Free copper tube project estimator: calculate tube, coil & fitting quantities and total copper weight for your HVAC, plumbing or gas project in seconds.",
     canonical: `${SITE_URL}/project-estimator`,
   },
+  "/copper-tube-size-chart": {
+    title: "Copper Tube Size Chart: OD, Wall, Weight & Pressure | Parasmani",
+    description:
+      "Copper tube size chart in inch and mm: outside diameter, wall thickness, SWG gauge, inside diameter, weight per metre and working pressure for common sizes.",
+  },
+  "/copper-tube-standards": {
+    title: "Copper Tube Standards Compared: IS 10773, ASTM B280, EN | Parasmani",
+    description:
+      "IS 10773, ASTM B280, EN 12735, EN 1057, EN 13348 and JIS H3300 compared: what each copper tube standard covers, where it is used and what it guarantees.",
+  },
   "/unit-converter": {
     title: "Copper Tube Unit Converter | mm, inch, kg, psi | Parasmani",
     description:

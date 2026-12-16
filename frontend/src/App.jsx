@@ -13,6 +13,8 @@ import BlogDetail from "./pages/BlogDetail.jsx";
 import QualityAndAssurance from "./pages/QualityAndAssurance.jsx";
 import CertificatesAndApprovals from "./pages/CertificationsAndApprovals.jsx";
 import WeightCalculator from "./pages/WeightCalculator.jsx";
+import CopperTubeSizeChart from "./pages/CopperTubeSizeChart.jsx";
+import CopperTubeStandards from "./pages/CopperTubeStandards.jsx";
 
 
 // products
@@ -93,6 +95,9 @@ const App = () => {
         <Route path="/certifications" element={<CertificatesAndApprovals />} />
 
         <Route path="/weight-calculator" element={<WeightCalculator />} />
+
+        <Route path="/copper-tube-size-chart" element={<CopperTubeSizeChart />} />
+        <Route path="/copper-tube-standards" element={<CopperTubeStandards />} />
         
         <Route path="/pressure-calculator" element={<PressureCalculatorPage />} />
 

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { CHART_SIZES, CHART_WALLS, chartWeight } from "./weightChartData";
 
 /**
@@ -61,7 +62,12 @@ export default function WeightChartSection() {
 
         <p className="text-xs sm:text-[13px] text-[#646C88] mt-4 font-albert">
           Weights in kg per metre, based on copper density 8.94 g/cm³. Actual weight varies within
-          the tolerance of the standard the tube is made to.
+          the tolerance of the standard the tube is made to. For inside diameter and working
+          pressure by size, see the{" "}
+          <Link to="/copper-tube-size-chart" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+            copper tube size chart
+          </Link>
+          .
         </p>
       </div>
     </section>
