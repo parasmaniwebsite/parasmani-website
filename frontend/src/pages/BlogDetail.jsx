@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { ArrowLeft, Calendar, Folder } from "lucide-react";
+import { ArrowLeft, Calendar, Folder, UserRound } from "lucide-react";
 import api from "../utils/serviceAPI"; // adjust path to match your configuration
 import { BRAND_SUFFIX, SITE_URL } from "../seo/pageMeta";
 import { buildArticleGraph } from "../seo/schema";
+import { blogAuthorFor } from "../content/blogAuthors";
 import { extractBlogFaqs } from "../utils/blogMarks";
 import JsonLd from "../components/JsonLd";
 import { getPrerenderData } from "../seo/prerenderData";
@@ -69,6 +70,7 @@ const BlogDetail = () => {
   }, [slug]);
 
   // Handle populated or fallback category name cleanly to avoid object runtime issues
+  const author = blogAuthorFor(blog);
   const categoryName =
     typeof blog?.category === "object" && blog?.category !== null
       ? blog.category.name
@@ -148,6 +150,7 @@ const BlogDetail = () => {
             : null,
           category: categoryName,
           faqs: extractBlogFaqs(blog.content),
+          author,
         })}
       />
 
@@ -188,16 +191,24 @@ const BlogDetail = () => {
             {blog.title}
           </h1>
 
-          {/* Date Metadata */}
-          <div className="flex items-center gap-2 opacity-80 text-sm font-medium">
-            <Calendar size={14} />
-            <p style={{ fontFamily: "var(--font-albert)" }}>
-              {new Date(blog.createdAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
-            </p>
+          {/* Author and date */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 opacity-80 text-sm font-medium" style={{ fontFamily: "var(--font-albert)" }}>
+            <div className="flex items-center gap-2">
+              <UserRound size={14} />
+              <p>
+                By {author.name}, {author.jobTitle}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Calendar size={14} />
+              <p>
+                {new Date(blog.createdAt).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
+            </div>
           </div>
         </div>
       </section>
