@@ -809,7 +809,7 @@ const CopperEstimator = () => {
         doc.setFontSize(7);
         doc.setFont("helvetica", "normal");
         doc.setTextColor(180, 180, 200);
-        doc.text("Parasmani Tubes Copper Pvt. Ltd.  ·  GIDC Umbergaon, Gujarat  ·  ISO 9001:2015  ·  BIS Certified", 14, 281);
+        doc.text("Parasmani Tubes Copper Pvt. Ltd.  ·  GIDC Umbergaon, Gujarat  ·  ISO 9001 · 14001 · 45001  ·  BIS Certified", 14, 281);
         doc.setTextColor(198, 131, 69);
         doc.text("Ref: " + refID, 196, 281, { align: "right" });
         doc.setTextColor(120, 120, 140);

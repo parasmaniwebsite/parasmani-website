@@ -60,7 +60,7 @@ const Hero = () => {
         <div className="mx-auto flex w-full max-w-[864px] flex-col items-center">
           <p className="eyebrow-1 mb-2  font-albert uppercase tracking-[0.15em] text-[#C43A26]">
             {/* Copper Tubes Built on a Legacy of Precision */}
-            BIS Certified • ISO 9001:2015
+            BIS • ISO 9001 • 14001 • 45001
           </p>
 
           <h1 className="h1 mb-3 leading-[1.1] tracking-normal text-[#202020]">
