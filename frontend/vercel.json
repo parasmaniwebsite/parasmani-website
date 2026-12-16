@@ -6,6 +6,141 @@
       "source": "/hvac-refrigiration",
       "destination": "/hvac-refrigeration",
       "statusCode": 301
+    },
+    {
+      "source": "/copper-fitings",
+      "destination": "/copper-fittings",
+      "statusCode": 301
+    },
+    {
+      "source": "/industries",
+      "destination": "/industry",
+      "statusCode": 301
+    },
+    {
+      "source": "/pancake-coil",
+      "destination": "/pancake-copper-coil",
+      "statusCode": 301
+    },
+    {
+      "source": "/blogs/medical-gas-pipeline-standards",
+      "destination": "/blog/en-13348-medical-gas-copper-tube-what-the-standard-demands-and-why-there-s-no-margin-for-error",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6adc58e9bee57ec001bcb620",
+      "destination": "/blog/medical-gas-copper-tube-manufacturer-in-india-for-kenya-and-africa",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab3bca4b7c9d6ff2913a8ec",
+      "destination": "/blog/hard-drawn-copper-tubes-delivered-in-8-days-for-a-delhi-data-centre",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6adc5648bee57ec001bcb60c",
+      "destination": "/blog/copper-tube-manufacturer-in-india-for-uae-and-gcc-buyers",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6adc5c47251eea68e464cb35",
+      "destination": "/blog/how-to-install-copper-tubes-for-ac-and-refrigeration-a-10-step-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab1303b98703d064c27d18e",
+      "destination": "/blog/bis-certification-for-hvac-copper-tubes-what-is-10773-and-the-isi-mark-really-mean",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab3b7bff818db220cb83571",
+      "destination": "/blog/can-you-reuse-old-copper-pipe-when-changing-your-ac-an-honest-answer",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab12971c32f02168d649605",
+      "destination": "/blog/copper-crosses-14-500-a-tonne-what-it-means-for-copper-tube-buyers-in-india",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab12affc32f02168d64961f",
+      "destination": "/blog/is-copper-plumbing-really-too-expensive-the-true-cost-of-water-pipes-in-indian-homes",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a131485ee972f038c90adfb",
+      "destination": "/blog/ptp-k-series-a-dedicated-copper-tube-line-for-vrf-and-vrv-systems",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab1426ece9d88cba5b252f3",
+      "destination": "/blog/from-order-to-site-how-we-deliver-copper-tube-project-orders-on-time",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a75be58cef2f1c2afd1be3e",
+      "destination": "/blog/copper-aluminium-or-cpvc-what-actually-belongs-in-indian-hvac-and-plumbing-lines",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a460f62171f48438c717544",
+      "destination": "/blog/why-copper-tubes-fail-the-problems-that-start-long-before-installation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6ab126850e6fc27a7a4c89d4",
+      "destination": "/blog/how-to-choose-copper-tubes-for-vrv-vrf-systems-7-things-to-check",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a1ff9cb96cfb50d66aae0e3",
+      "destination": "/blog/why-cheap-copper-tubes-cost-more-than-premium-ones",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a1ff95a96cfb50d66aae0dc",
+      "destination": "/blog/the-global-copper-market-explained-lme-supply-chains-and-price-volatility",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a75b9675ada250b4c1ecb66",
+      "destination": "/blog/copper-tube-on-india-s-coasts-salt-humidity-and-what-the-monsoon-does-to-a-refrigerant-line",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a46cee76521b1182e51b241",
+      "destination": "/blog/astm-b280-vs-en-12735-vs-en-1057-vs-en-13348-and-jis-h3300-which-copper-tube-standard-actually-matters",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a23a5598850cb099a9beea4",
+      "destination": "/blog/en-13348-medical-gas-copper-tube-what-the-standard-demands-and-why-there-s-no-margin-for-error",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a1ffa4196cfb50d66aae0ee",
+      "destination": "/blog/inside-our-quality-lab-every-test-a-premium-copper-tube-must-pass-before-dispatch",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a2fc93eaf6bcb02bece5530",
+      "destination": "/blog/copper-tube-pressure-ratings-choosing-wall-thickness-for-r32-r410a-r454b-and-r290",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a46d0256521b1182e51b258",
+      "destination": "/blog/what-makes-a-premium-copper-tube-the-manufacturing-details-most-buyers-never-see",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a46cfc86521b1182e51b254",
+      "destination": "/blog/designing-reliable-vrf-and-vrv-refrigerant-piping-systems",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/6a46ce0d6521b1182e51b239",
+      "destination": "/blog/copper-tube-quality-tests-every-test-that-matters-and-why-some-manufacturers-skip-them",
+      "statusCode": 301
     }
   ],
   "rewrites": [
