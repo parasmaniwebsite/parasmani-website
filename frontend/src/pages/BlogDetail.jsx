@@ -238,7 +238,7 @@ const BlogDetail = () => {
           }}
         >
           {/* Headings, lists, bold and links from Admin → Blogs: utils/BlogBody.jsx */}
-          <BlogBody text={blog.content} />
+          <BlogBody text={blog.content} autoLink />
         </article>
       </main>
 
