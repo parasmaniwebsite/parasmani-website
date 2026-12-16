@@ -8,7 +8,7 @@ import Pan from "../assets/homePage/pan.webp";
 import { useNavigate } from "react-router-dom";
 
 const trustFeatures = [
-  { icon: CalendarDays, text: "Since 1989" },
+  { icon: CalendarDays, text: "Expertise since 1989" },
   { icon: Factory, text: "3600 MT+ Capacity" },
   { icon: ShieldCheck, text: "ISO Certified" },
   { icon: Award, text: "BIS Certified" },
@@ -58,21 +58,23 @@ const Hero = () => {
       <div className="mx-auto max-w-[1440px]">
         {/* Text Section */}
         <div className="mx-auto flex w-full max-w-[864px] flex-col items-center">
-          <p className="eyebrow-1 mb-2  font-albert uppercase tracking-[0.15em] text-[#C43A26]">
-            {/* Copper Tubes Built on a Legacy of Precision */}
-            BIS • ISO 9001 • 14001 • 45001
-          </p>
-
-          <h1 className="h1 mb-3 leading-[1.1] tracking-normal text-[#202020]">
-            Tubes You Can Rely On
+          {/* The page's one h1 is this small line: it carries what buyers search
+              for ("copper tube manufacturer in India"). The big tagline below
+              looks exactly as before but is a <p>, since nobody searches for it. */}
+          <h1 className="eyebrow-1 mb-2  font-albert uppercase tracking-[0.15em] text-[#C43A26]">
+            Copper Tube Manufacturer in India · Expertise since 1989
           </h1>
+
+          <p className="h1 mb-3 leading-[1.1] tracking-normal text-[#202020]">
+            Tubes You Can Rely On
+          </p>
 
           {/* tightened on short viewports so the buttons stay above the fold */}
           <p className="p1 max-w-[720px] font-albert font-extralight leading-[1.5] text-[#272727] mt-5 [@media(max-height:720px)]:mt-3 [@media(max-height:720px)]:text-[15px] [@media(max-height:720px)]:leading-[1.4]">
             {/* Copper tubes manufactured to global standards, trusted by OEMs,
             contractors, and infrastructure developers across India and global
             markets. */}
-            Parasmani manufactures seamless straight copper tubes, pancake copper coils, and copper fittings trusted by OEMs and contractors.
+            Parasmani manufactures seamless copper tubes, pancake coils and copper fittings at its plant in Umbergaon, Gujarat, under BIS licence (IS 10773) and ISO 9001, 14001 and 45001.
           </p>
 
           {/* Buttons */}

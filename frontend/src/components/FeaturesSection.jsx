@@ -41,8 +41,8 @@ const FeaturesSection = () => {
             What Sets Us Apart
           </h2>
           <p className="p2 font-albert tracking-wide text-[#666666] max-w-[750px] mx-auto leading-relaxed">
-            Four pillars that have defined Parasmani's manufacturing standards
-            for over 3 decades.
+            Four pillars behind Parasmani's manufacturing standards, built on
+            over 3 decades of expertise in copper tube making.
           </p>
         </div>
 

@@ -75,7 +75,7 @@ async function generate() {
     "> Parasmani Tubes Copper Pvt. Ltd. is a BIS, ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 certified manufacturer of seamless copper tubes, pancake copper coils and copper fittings in Umbergaon, Gujarat, India, supplying HVAC/R, medical gas, plumbing and industrial applications across India and for export.",
     "",
     "- Legal name: Parasmani Tubes Copper Pvt. Ltd. (brand: Parasmani)",
-    "- Founded: 1989",
+    "- Experience: copper tube manufacturing expertise since 1989, at the same plant in Umbergaon",
     "- Plant: 5/2, GIDC, Umbergaon, Gujarat, India",
     "- Products: seamless straight copper tubes, pancake copper coils, copper fittings (elbows, couplings and more)",
     "- Certifications: BIS licence under IS 10773, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018",

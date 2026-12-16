@@ -1,6 +1,7 @@
 import AboutStats from "../components/AboutStats";
 import BrandsServed from "../components/BrandsServed";
 import FeaturesSection from "../components/FeaturesSection";
+import ManufacturerSection from "../components/ManufacturerSection";
 import Hero from "../components/Hero";
 import HVACSolutions from "../components/HVACsolutions";
 import InsightsSection from "../components/InsightsSection";
@@ -64,6 +65,7 @@ const Home = () => {
       {/* Page Section Block Components */}
       <ProductsSection />
       <FeaturesSection />
+      <ManufacturerSection />
       <BrandsServed />
       <AboutStats />
       <InsightsSection />

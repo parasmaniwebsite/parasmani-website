@@ -111,7 +111,7 @@ const AboutUs = () => {
         
         {/* Supporting Description */}
         <p className="p1 text-[#272727]/90 font-albert font-light max-w-md sm:max-w-xl lg:max-w-[720px] leading-relaxed tracking-wide">
-          A legacy of precision engineering, uncompromising quality, and global trust since 1989.
+          Precision engineering, uncompromising quality and global trust, built on copper tube manufacturing expertise since 1989.
         </p>
         
       </div>
