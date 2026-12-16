@@ -10,6 +10,8 @@
  * Only the <head> tags and structured data use this. The label still shows on
  * the page unchanged.
  */
+import { stripBlogMarks } from "../utils/blogMarks";
+
 const MAX_LENGTH = 155;
 const MIN_REAL_DESCRIPTION = 70;
 const MIN_PARAGRAPH = 80;
@@ -59,7 +61,9 @@ export const blogMetaDescription = (blog) => {
   const title = clean(blog?.title).toLowerCase();
   const paragraph = (blog?.content || "")
     .split("\n")
-    .map(clean)
+    // Headings and list points are not a snippet; marks are dropped from the rest.
+    .filter((line) => !/^\s*(#{2,3}|[-*•]|\d+[.)])\s/.test(line))
+    .map((line) => clean(stripBlogMarks(line)))
     .find(
       (line) =>
         line.length >= MIN_PARAGRAPH &&
