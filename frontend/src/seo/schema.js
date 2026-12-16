@@ -926,15 +926,14 @@ const clampHeadline = (title = "") => {
  * `BlogPosting` rather than `Article`: it is the more specific type for a post
  * under /blog, and costs nothing.
  *
- * `author` is the Organization. Articles carry no visible byline, and schema
- * has to describe what is on the page, so a named Person is not asserted here.
- * If a byline is added to BlogDetail.jsx later, swap this for a Person node —
- * an author page is not required for that, only the byline itself.
+ * `author` is the Person named in the post's visible byline (content/
+ * blogAuthors.js), working for the Organization. Without one it falls back
+ * to the Organization, so schema never names someone the page does not.
  *
  * `image` is normalised to an absolute URL: BlogDetail resolves both an
  * absolute URL and a bare upload filename, and schema requires the former.
  */
-export const buildArticleGraph = (blog, { url, image, category, faqs }) => {
+export const buildArticleGraph = (blog, { url, image, category, faqs, author }) => {
   const articleId = `${url}#article`;
   const imageUrl = absAsset(image);
   const headline = clampHeadline(blog.title);
@@ -999,7 +998,14 @@ export const buildArticleGraph = (blog, { url, image, category, faqs }) => {
       ...(blog.createdAt ? { datePublished: blog.createdAt } : {}),
       ...(blog.updatedAt ? { dateModified: blog.updatedAt } : {}),
       ...(category ? { articleSection: category } : {}),
-      author: { "@id": ORG_ID },
+      author: author
+        ? {
+            "@type": "Person",
+            name: author.name,
+            jobTitle: author.jobTitle,
+            worksFor: { "@id": ORG_ID },
+          }
+        : { "@id": ORG_ID },
       publisher: { "@id": ORG_ID },
       inLanguage: "en-IN",
     },
