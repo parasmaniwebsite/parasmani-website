@@ -7,6 +7,7 @@ import { buildArticleGraph } from "../seo/schema";
 import JsonLd from "../components/JsonLd";
 import { getPrerenderData } from "../seo/prerenderData";
 import { blogMetaDescription, blogMetaTitle } from "../seo/blogDescription";
+import BlogBody from "../utils/BlogBody";
 
 const checkerPattern = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3Crect x='40' y='40' width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3C/svg%3E`;
 
@@ -234,15 +235,8 @@ const BlogDetail = () => {
             fontWeight: 400,
           }}
         >
-          {/* split contents properly by newlines to cleanly preserve paragraphs structurally */}
-          {blog.content?.split("\n").map((paragraph, index) => {
-            if (!paragraph.trim()) return null;
-            return (
-              <p key={index} className="opacity-90">
-                {paragraph}
-              </p>
-            );
-          })}
+          {/* Headings, lists, bold and links from Admin → Blogs: utils/BlogBody.jsx */}
+          <BlogBody text={blog.content} />
         </article>
       </main>
 

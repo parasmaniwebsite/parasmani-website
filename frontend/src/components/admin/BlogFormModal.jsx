@@ -1,5 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../../utils/serviceAPI";
+import BlogBody from "../../utils/BlogBody";
+
+// Formatting buttons for the blog body. Each adds the simple marks that
+// utils/BlogBody.jsx turns into headings, lists, bold text and links.
+const FORMAT_BUTTONS = [
+  { label: "Heading", title: "Section heading (## )", kind: "line", mark: "## " },
+  { label: "Sub-heading", title: "Smaller heading (### )", kind: "line", mark: "### " },
+  { label: "Bold", title: "Bold text (**text**)", kind: "wrap", mark: "**" },
+  { label: "• Bullets", title: "Bullet points (- )", kind: "line", mark: "- " },
+  { label: "1. Numbered", title: "Numbered points (1. )", kind: "numbered" },
+  { label: "Link", title: "Link ([text](https://...))", kind: "link" },
+];
 
 const BlogFormModal = ({
   isOpen,
@@ -19,6 +31,53 @@ const BlogFormModal = ({
   });
 
   const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState(false);
+  const contentRef = useRef(null);
+
+  // Apply a formatting button to the selected text in the content box.
+  const applyFormat = (button) => {
+    const box = contentRef.current;
+    if (!box) return;
+    const value = formData.content || "";
+    const start = box.selectionStart;
+    const end = box.selectionEnd;
+    let next;
+    let selStart;
+    let selEnd;
+
+    if (button.kind === "wrap" || button.kind === "link") {
+      const picked = value.slice(start, end);
+      const text = picked || (button.kind === "link" ? "link text" : "bold text");
+      const before = button.kind === "link" ? "[" : button.mark;
+      const after = button.kind === "link" ? "](https://)" : button.mark;
+      next = value.slice(0, start) + before + text + after + value.slice(end);
+      selStart = start + before.length;
+      selEnd = selStart + text.length;
+    } else {
+      // Line marks go at the start of every selected line.
+      const lineStart = value.lastIndexOf("\n", start - 1) + 1;
+      const lineEnd = value.indexOf("\n", end) === -1 ? value.length : value.indexOf("\n", end);
+      const lines = value.slice(lineStart, lineEnd).split("\n");
+      let n = 0;
+      const marked = lines
+        .map((line) => {
+          const bare = line.replace(/^(#{2,3}\s+|[-*•]\s+|\d+[.)]\s+)/, "");
+          if (!bare.trim()) return line;
+          n += 1;
+          return (button.kind === "numbered" ? `${n}. ` : button.mark) + bare;
+        })
+        .join("\n");
+      next = value.slice(0, lineStart) + marked + value.slice(lineEnd);
+      selStart = lineStart;
+      selEnd = lineStart + marked.length;
+    }
+
+    setFormData({ ...formData, content: next });
+    requestAnimationFrame(() => {
+      box.focus();
+      box.setSelectionRange(selStart, selEnd);
+    });
+  };
 
   useEffect(() => {
     if (editingBlog) {
@@ -39,6 +98,7 @@ const BlogFormModal = ({
     }
     setError("");
     setSuccess("");
+    setPreview(false);
   }, [editingBlog, isOpen]); // Added isOpen dependency to safely clear form data on close operations
 
   const handleChange = (e) => {
@@ -205,14 +265,53 @@ const BlogFormModal = ({
             </select>
           </div>
 
-          <textarea
-            name="content"
-            placeholder="Blog Content"
-            value={formData.content}
-            onChange={handleChange}
-            required
-            className="min-h-[200px] rounded-2xl border border-[#ECECEC] p-5 outline-none focus:border-[#141C3A] font-medium text-[15px] text-[#141C3A]"
-          />
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {FORMAT_BUTTONS.map((button) => (
+                <button
+                  key={button.label}
+                  type="button"
+                  title={button.title}
+                  disabled={preview}
+                  onClick={() => applyFormat(button)}
+                  className={`h-[36px] rounded-full border border-[#ECECEC] px-4 text-[13px] text-[#141C3A] transition-colors hover:border-[#141C3A] disabled:opacity-40 ${button.label === "Bold" ? "font-bold" : "font-medium"}`}
+                >
+                  {button.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setPreview((p) => !p)}
+                className="ml-auto h-[36px] rounded-full bg-[#F4F5F8] px-4 text-[13px] font-semibold text-[#141C3A] transition-colors hover:bg-[#E9EBF1]"
+              >
+                {preview ? "Back to editing" : "Preview"}
+              </button>
+            </div>
+
+            {preview ? (
+              <article
+                className="min-h-[320px] space-y-6 rounded-2xl border border-[#ECECEC] p-5 text-[15px] leading-[28px] text-[#4a4a4a]"
+                style={{ fontFamily: "var(--font-albert)", fontWeight: 400 }}
+              >
+                <BlogBody text={formData.content} />
+              </article>
+            ) : (
+              <textarea
+                ref={contentRef}
+                name="content"
+                placeholder="Blog Content"
+                value={formData.content}
+                onChange={handleChange}
+                required
+                className="min-h-[320px] rounded-2xl border border-[#ECECEC] p-5 outline-none focus:border-[#141C3A] font-medium text-[15px] text-[#141C3A]"
+              />
+            )}
+
+            <p className="text-[12px] leading-[1.6] text-[#6D7487]">
+              Select text, then press a button. Or type: <b>## </b>heading, <b>### </b>sub-heading, <b>- </b>bullet,{" "}
+              <b>1. </b>numbered, <b>**bold**</b>, <b>[text](https://link)</b>. Leave an empty line between paragraphs.
+            </p>
+          </div>
 
           <div className="rounded-2xl border border-dashed border-[#CBD5E1] p-5 hover:bg-[#FAFAFA] transition-colors">
             <label className="cursor-pointer block">
