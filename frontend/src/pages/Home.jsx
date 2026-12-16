@@ -35,15 +35,15 @@ const Home = () => {
               is ever clipped, and on a 1920px-wide desktop the product is the
               same size as before.
               Portrait phones keep cover, which shows the product larger there.
-              brightness-[1.03] lifts the frame's 253 grey padding to the page's
-              pure white so the video does not read as a box; the copper shifts
-              by an amount you cannot see. The source also carries a darker
-              last pixel column (235) that showed as a hairline wherever the
-              frame ends inside the page; object-view-box trims 2px off each
-              side (Chromium only; other browsers ignore it). */}
+              The video and its poster are encoded with a pure white (255)
+              background so they blend into the page on every browser. The
+              original's background was 252 grey and showed as a box; a CSS
+              brightness filter could not fix that reliably, since Safari
+              renders filtered video differently. If the video is replaced,
+              keep its background exactly white. */}
           {/* `poster` is the video's own first frame, so nothing jumps when
               autoplay starts. It doubles as the VideoObject thumbnail, which
-              Google requires and this 3.5 MB file otherwise made the visitor
+              Google requires and this 2.6 MB file otherwise made the visitor
               wait on: until now the hero was an empty box while it buffered. */}
           <video
             src={mainVideo}
@@ -52,7 +52,7 @@ const Home = () => {
             muted
             loop
             playsInline
-            className="absolute inset-0 h-full w-full py-20 object-cover brightness-[1.03] [object-view-box:inset(0_2px)] landscape:top-[-14%] landscape:h-[130%] landscape:py-0 landscape:object-contain lg:top-[-14%] lg:h-[130%] lg:py-0 lg:object-contain"
+            className="absolute inset-0 h-full w-full py-20 object-cover landscape:top-[-14%] landscape:h-[130%] landscape:py-0 landscape:object-contain lg:top-[-14%] lg:h-[130%] lg:py-0 lg:object-contain"
           />
         </section>
 
