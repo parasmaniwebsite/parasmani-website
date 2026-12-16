@@ -10,6 +10,7 @@ import JsonLd from "../components/JsonLd";
 import { getPrerenderData } from "../seo/prerenderData";
 import { blogMetaDescription, blogMetaTitle } from "../seo/blogDescription";
 import BlogBody from "../utils/BlogBody";
+import InsightsSection from "../components/InsightsSection";
 
 const checkerPattern = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3Crect x='40' y='40' width='40' height='40' fill='%23F8F9FA' fill-opacity='0.5'/%3E%3C/svg%3E`;
 
@@ -257,6 +258,15 @@ const BlogDetail = () => {
       <div className="max-w-4xl mx-auto px-6 md:px-12 pb-16">
         <hr className="border-t border-gray-100" />
       </div>
+
+      {/* 4. More posts, same category first: links Google can follow */}
+      <InsightsSection
+        key={blog.slug || slug}
+        heading="More Insights"
+        intro="More technical guides and industry updates from Parasmani."
+        excludeSlug={blog.slug || slug}
+        category={blog.category?.name || null}
+      />
     </div>
   );
 };
