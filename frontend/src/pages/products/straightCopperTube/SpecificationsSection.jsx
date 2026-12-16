@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 // Alpha-trimmed copy: the padded original is ~92% transparent, which would make
 // the OD view stretch empty space instead of the pipe itself.
 import copperTube1 from "../../../assets/products/sct/copperPipeTrim.webp";
@@ -231,6 +232,14 @@ export default function SpecificationsSection() {
                 </div>
               )}
             </div>
+
+            <p className="text-[14px] font-albert text-[#676767] font-normal leading-relaxed pt-2">
+              See every size with wall, weight and working pressure in the{" "}
+              <Link to="/copper-tube-size-chart" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+                copper tube size chart
+              </Link>
+              .
+            </p>
 
           </div>
         </div>

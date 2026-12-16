@@ -26,6 +26,8 @@ import { faqs as straightTubeFaqs } from "../pages/products/straightCopperTube/f
 import { faqs as pancakeCoilFaqs } from "../pages/products/pancake/faqData";
 import { faqs as copperFittingsFaqs } from "../pages/products/copperFittings/faqData";
 import { FAQ_DATA as weightFaqs } from "../pages/weightCalculator/faqData";
+import { FAQ_DATA as sizeChartFaqs } from "../pages/sizeChart/faqData";
+import { FAQ_DATA as standardsFaqs } from "../pages/standards/faqData";
 
 export const faqsByRoute = {
   "/hvac-refrigeration": hvacFaqs,
@@ -37,5 +39,7 @@ export const faqsByRoute = {
   "/pancake-copper-coil": pancakeCoilFaqs,
   "/copper-fittings": copperFittingsFaqs,
   "/weight-calculator": weightFaqs,
+  "/copper-tube-size-chart": sizeChartFaqs,
+  "/copper-tube-standards": standardsFaqs,
   ...Object.fromEntries(REGION_PAGES.map((r) => [r.path, r.faqs])),
 };

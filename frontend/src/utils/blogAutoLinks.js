@@ -17,6 +17,8 @@ const RULES = [
   { path: "/copper-fittings", pattern: /\bcopper fittings?\b/i },
   { path: "/straight-copper-tubes", pattern: /\b(?:IS 10773|straight copper tubes?)\b/i },
   { path: "/certifications", pattern: /\bBIS\b/ },
+  { path: "/copper-tube-standards", pattern: /\b(?:ASTM B280|EN 12735|EN 1057|EN 13348)\b/ },
+  { path: "/copper-tube-size-chart", pattern: /\bcopper (?:tube|pipe) (?:sizes|size chart)\b|\bsize chart\b/i },
   { path: "/hvac-refrigeration", pattern: /\bHVAC(?:\/R)?\b/ },
   { path: "/household-fuel-gas", pattern: /\b(?:LPG|PNG|fuel gas)\b/ },
   { path: "/plumbing-water-supply", pattern: /\bcopper plumbing\b/i },

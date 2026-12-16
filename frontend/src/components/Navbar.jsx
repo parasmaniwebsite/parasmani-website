@@ -53,6 +53,8 @@ const NAV_LINKS = [
       { label: "Pressure Calculator", href: "/pressure-calculator" },
       { label: "Copper Estimator", href: "/project-estimator" },
       { label: "Unit Converter", href: "/unit-converter" },
+      { label: "Size Chart", href: "/copper-tube-size-chart" },
+      { label: "Standards Compared", href: "/copper-tube-standards" },
     ],
   },
   { 

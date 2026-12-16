@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 import od from "../../../assets/products/pancake/specificationImg1.webp";
 import standardlength from "../../../assets/products/pancake/specificationImg3.webp";
@@ -175,6 +176,14 @@ export default function SpecificationsSection() {
                                 </div>
                             )}
                         </div>
+
+                        <p className="text-[12.5px] sm:text-[14px] text-[#676767] font-normal leading-relaxed pt-2">
+                            Compare sizes, wall thickness and weight in the{" "}
+                            <Link to="/copper-tube-size-chart" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+                                copper tube size chart
+                            </Link>
+                            .
+                        </p>
 
                     </div>
                 </div>

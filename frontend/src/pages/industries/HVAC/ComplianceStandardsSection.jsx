@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const COMPLIANCE_STANDARDS_DATA = [
   {
@@ -72,7 +73,10 @@ export default function ComplianceStandardsSection() {
         {/* Detailed Copy Text Paragraph Description Block */}
         <div className="max-w-[960px] mx-auto  mb-16 font-albert">
           <p className="p2 font-light text-[#454545] leading-[1.2] text-center">
-            Parasmani copper tubes for air conditioning and refrigeration are manufactured to the American, European, Japanese, and Indian standards for ACR copper tube, supplied with mill test certificates for consultant and contractor sign-off on HVAC/R projects.
+            Parasmani copper tubes for air conditioning and refrigeration are manufactured to the American, European, Japanese, and Indian standards for ACR copper tube, supplied with mill test certificates for consultant and contractor sign-off on HVAC/R projects.{" "}
+            <Link to="/copper-tube-standards" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+              Compare the standards side by side.
+            </Link>
           </p>
         </div>
 
