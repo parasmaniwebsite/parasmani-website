@@ -1,5 +1,5 @@
 /**
- * Blog marks (## heading, - bullet, 1. numbered, **bold**, [text](url)):
+ * Blog marks (## heading, - bullet, 1. numbered, | table |, **bold**, [text](url)):
  * parsing and stripping. Rendering is in BlogBody.jsx, which documents
  * the marks in full.
  */
@@ -7,13 +7,37 @@
 const BULLET = /^[-*•]\s+(.*)$/;
 const NUMBERED = /^(\d+)[.)]\s+(.*)$/;
 const HEADING = /^(#{2,3})\s+(.*)$/;
+const TABLE_ROW = /^\|.*\|$/;
+const TABLE_DIVIDER = /^\|(\s*:?-{3,}:?\s*\|)+$/;
 
-/** Split the text into blocks: headings, paragraphs and lists. */
+const tableCells = (line) =>
+  line
+    .slice(1, -1)
+    .split("|")
+    .map((cell) => cell.trim());
+
+/** Split the text into blocks: headings, paragraphs, lists and tables. */
 export const parseBlogContent = (text) => {
   const blocks = [];
   for (const raw of (text || "").split("\n")) {
     const line = raw.trim();
     if (!line) continue;
+
+    // Table: rows of | cell | cell |, with a |---|---| line under the header.
+    // Without that line the rows stay plain paragraphs, as they were before.
+    if (TABLE_ROW.test(line)) {
+      const last = blocks[blocks.length - 1];
+      if (TABLE_DIVIDER.test(line)) {
+        if (last?.type === "p" && TABLE_ROW.test(last.text) && !TABLE_DIVIDER.test(last.text)) {
+          blocks[blocks.length - 1] = { type: "table", head: tableCells(last.text), rows: [] };
+        }
+        continue;
+      }
+      if (last?.type === "table") {
+        last.rows.push(tableCells(line));
+        continue;
+      }
+    }
 
     const heading = line.match(HEADING);
     if (heading) {
@@ -81,6 +105,7 @@ export const extractBlogFaqs = (text) => {
     }
     if (!current) continue;
 
+    if (block.type === "table") continue;
     const lines = block.type === "p" ? [block.text] : block.items;
     current.parts.push(...lines.map((line) => stripBlogMarks(line).trim()));
   }

@@ -11,7 +11,10 @@ const FORMAT_BUTTONS = [
   { label: "• Bullets", title: "Bullet points (- )", kind: "line", mark: "- " },
   { label: "1. Numbered", title: "Numbered points (1. )", kind: "numbered" },
   { label: "Link", title: "Link ([text](https://...))", kind: "link" },
+  { label: "Table", title: "Table (| Column | Column |)", kind: "table" },
 ];
+
+const TABLE_TEMPLATE = "| Column 1 | Column 2 |\n|---|---|\n| Value | Value |";
 
 const BlogFormModal = ({
   isOpen,
@@ -45,7 +48,14 @@ const BlogFormModal = ({
     let selStart;
     let selEnd;
 
-    if (button.kind === "wrap" || button.kind === "link") {
+    if (button.kind === "table") {
+      // A starter table on its own lines, ready to overwrite.
+      const before = start > 0 && value[start - 1] !== "\n" ? "\n\n" : "";
+      const block = `${before}${TABLE_TEMPLATE}\n`;
+      next = value.slice(0, start) + block + value.slice(end);
+      selStart = start + before.length;
+      selEnd = selStart + TABLE_TEMPLATE.length;
+    } else if (button.kind === "wrap" || button.kind === "link") {
       const picked = value.slice(start, end);
       const text = picked || (button.kind === "link" ? "link text" : "bold text");
       const before = button.kind === "link" ? "[" : button.mark;
