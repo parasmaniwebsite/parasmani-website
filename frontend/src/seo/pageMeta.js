@@ -144,7 +144,7 @@ export const pageMeta = {
   "/about": {
     title: "About Parasmani — Copper Tube Manufacturer, Gujarat",
     description:
-      "Three decades making seamless copper tubes in Umbergaon, Gujarat. BIS, ISO 9001, 14001 & 45001 certified, OEM-approved, export-ready for HVAC & medical gas.",
+      "Three decades of expertise making seamless copper tubes in Umbergaon, Gujarat. BIS & ISO 9001, 14001, 45001 certified, OEM-approved and export-ready.",
   },
   "/quality": {
     title: "Copper Tube Testing & Quality Assurance | Parasmani",
