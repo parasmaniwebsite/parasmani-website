@@ -934,10 +934,16 @@ const clampHeadline = (title = "") => {
  * `image` is normalised to an absolute URL: BlogDetail resolves both an
  * absolute URL and a bare upload filename, and schema requires the former.
  */
-export const buildArticleGraph = (blog, { url, image, category }) => {
+export const buildArticleGraph = (blog, { url, image, category, faqs }) => {
   const articleId = `${url}#article`;
   const imageUrl = absAsset(image);
   const headline = clampHeadline(blog.title);
+  /* `faqs` are the pairs the post shows under its own "Frequently asked
+     questions" heading (extractBlogFaqs in utils/blogMarks). They become an
+     FAQPage linked by `hasPart`, as on the product pages, so the BlogPosting
+     stays the page's main subject. */
+  const questions = Array.isArray(faqs) ? questionNodes(url, faqs) : [];
+  const faq = questions.length ? faqNode(url, questions) : null;
 
   return [
     LOGO,
@@ -954,6 +960,7 @@ export const buildArticleGraph = (blog, { url, image, category }) => {
       isPartOf: { "@id": WEBSITE_ID },
       breadcrumb: { "@id": `${url}#breadcrumb` },
       ...(imageUrl ? { primaryImageOfPage: { "@id": `${url}#primaryimage` } } : {}),
+      ...(faq ? { hasPart: { "@id": faq["@id"] } } : {}),
       inLanguage: "en-IN",
     },
     {
@@ -996,5 +1003,7 @@ export const buildArticleGraph = (blog, { url, image, category }) => {
       publisher: { "@id": ORG_ID },
       inLanguage: "en-IN",
     },
+    ...(faq ? [faq] : []),
+    ...questions,
   ];
 };
