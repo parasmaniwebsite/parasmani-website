@@ -10,7 +10,7 @@
  * Only the <head> tags and structured data use this. The label still shows on
  * the page unchanged.
  */
-import { stripBlogMarks } from "../utils/blogMarks";
+import { stripBlogMarks } from "../utils/blogMarks.js";
 
 const MAX_LENGTH = 155;
 const MIN_REAL_DESCRIPTION = 70;

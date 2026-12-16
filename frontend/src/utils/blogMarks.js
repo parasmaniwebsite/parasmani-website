@@ -49,3 +49,43 @@ export const stripBlogMarks = (line) =>
     .replace(/^[-*•]\s+/, "")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+
+const FAQ_HEADING = /^(frequently asked questions|faqs?)$/i;
+
+/**
+ * Question and answer pairs from a post's FAQ section, for FAQPage schema.
+ *
+ * Reads only what the page visibly shows as an FAQ: a `## Frequently asked
+ * questions` heading followed by `### Question?` sub-headings, each answered
+ * by the paragraphs and list items under it. The section ends at the next
+ * `##` heading. A post that writes its FAQ another way (question and answer
+ * in one paragraph) yields nothing, rather than a guess.
+ */
+export const extractBlogFaqs = (text) => {
+  const faqs = [];
+  let inFaq = false;
+  let current = null;
+
+  for (const block of parseBlogContent(text)) {
+    if (block.type === "h2") {
+      inFaq = FAQ_HEADING.test(stripBlogMarks(block.text).trim());
+      current = null;
+      continue;
+    }
+    if (!inFaq) continue;
+
+    if (block.type === "h3") {
+      current = { question: stripBlogMarks(block.text).trim(), parts: [] };
+      faqs.push(current);
+      continue;
+    }
+    if (!current) continue;
+
+    const lines = block.type === "p" ? [block.text] : block.items;
+    current.parts.push(...lines.map((line) => stripBlogMarks(line).trim()));
+  }
+
+  return faqs
+    .map(({ question, parts }) => ({ question, answer: parts.filter(Boolean).join(" ") }))
+    .filter(({ question, answer }) => question && answer);
+};

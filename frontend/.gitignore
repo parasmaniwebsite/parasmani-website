@@ -30,3 +30,5 @@ build
 
 # Generated at build by scripts/generate-sitemap.js
 public/sitemap.xml
+# Generated at build by scripts/generate-llms.js
+public/llms.txt

@@ -14,23 +14,40 @@
  *
  * Output is React elements only, never raw HTML, so nothing typed in admin
  * can inject markup or script. Links accept only http(s) and site paths.
- * Parsing lives in blogMarks.js.
+ * Parsing lives in blogMarks.js. With `autoLink`, the first mention of a
+ * product, industry or region is linked to its page (blogAutoLinks.js);
+ * headings are never linked.
  */
 import { Link } from "react-router-dom";
 import { parseBlogContent } from "./blogMarks";
+import { autoLinkPieces, createAutoLinkState } from "./blogAutoLinks";
 
 const SAFE_HREF = /^(https?:\/\/|\/(?!\/))/i;
 const LINK_CLASS = "text-[#C68345] underline underline-offset-2 hover:text-[#19234D]";
 
-/** **bold** and [text](url) inside one line. */
-const renderInline = (text, keyBase) => {
+/** Plain text with automatic internal links (see blogAutoLinks.js). */
+const renderPlain = (text, keyBase, auto) => {
+  if (!auto) return [text];
+  return autoLinkPieces(text, auto).map((piece, i) =>
+    piece.path ? (
+      <Link key={`${keyBase}-a${i}`} to={piece.path} className={LINK_CLASS}>
+        {piece.text}
+      </Link>
+    ) : (
+      piece.text
+    ),
+  );
+};
+
+/** **bold** and [text](url) inside one line. `auto` turns on automatic links. */
+const renderInline = (text, keyBase, auto) => {
   const out = [];
   const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
   let match;
   let i = 0;
   while ((match = pattern.exec(text))) {
-    if (match.index > last) out.push(text.slice(last, match.index));
+    if (match.index > last) out.push(...renderPlain(text.slice(last, match.index), `${keyBase}-p${i}`, auto));
     const key = `${keyBase}-${i++}`;
     if (match[1] !== undefined) {
       out.push(
@@ -56,13 +73,14 @@ const renderInline = (text, keyBase) => {
     }
     last = pattern.lastIndex;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(...renderPlain(text.slice(last), `${keyBase}-pe`, auto));
   return out;
 };
 
 /** The post body as React elements, styled to match the article text. */
-const BlogBody = ({ text }) =>
-  parseBlogContent(text).map((block, b) => {
+const BlogBody = ({ text, autoLink = false }) => {
+  const auto = autoLink ? createAutoLinkState(text) : null;
+  return parseBlogContent(text).map((block, b) => {
     const key = `b${b}`;
     switch (block.type) {
       case "h2":
@@ -81,7 +99,7 @@ const BlogBody = ({ text }) =>
         return (
           <ul key={key} className="list-disc space-y-2 pl-6 opacity-90 marker:text-[#C68345]">
             {block.items.map((item, i) => (
-              <li key={i}>{renderInline(item, `${key}-${i}`)}</li>
+              <li key={i}>{renderInline(item, `${key}-${i}`, auto)}</li>
             ))}
           </ul>
         );
@@ -93,17 +111,18 @@ const BlogBody = ({ text }) =>
             className="list-decimal space-y-2 pl-6 opacity-90 marker:font-semibold marker:text-[#C68345]"
           >
             {block.items.map((item, i) => (
-              <li key={i}>{renderInline(item, `${key}-${i}`)}</li>
+              <li key={i}>{renderInline(item, `${key}-${i}`, auto)}</li>
             ))}
           </ol>
         );
       default:
         return (
           <p key={key} className="opacity-90">
-            {renderInline(block.text, key)}
+            {renderInline(block.text, key, auto)}
           </p>
         );
     }
   });
+};
 
 export default BlogBody;

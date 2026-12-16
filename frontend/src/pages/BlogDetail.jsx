@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, Folder } from "lucide-react";
 import api from "../utils/serviceAPI"; // adjust path to match your configuration
 import { BRAND_SUFFIX, SITE_URL } from "../seo/pageMeta";
 import { buildArticleGraph } from "../seo/schema";
+import { extractBlogFaqs } from "../utils/blogMarks";
 import JsonLd from "../components/JsonLd";
 import { getPrerenderData } from "../seo/prerenderData";
 import { blogMetaDescription, blogMetaTitle } from "../seo/blogDescription";
@@ -146,6 +147,7 @@ const BlogDetail = () => {
               : `${backendURL}/uploads/${blog.image}`
             : null,
           category: categoryName,
+          faqs: extractBlogFaqs(blog.content),
         })}
       />
 
@@ -236,7 +238,7 @@ const BlogDetail = () => {
           }}
         >
           {/* Headings, lists, bold and links from Admin → Blogs: utils/BlogBody.jsx */}
-          <BlogBody text={blog.content} />
+          <BlogBody text={blog.content} autoLink />
         </article>
       </main>
 

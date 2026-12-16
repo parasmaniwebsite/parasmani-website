@@ -8,6 +8,17 @@ import heroImg from "../assets/blogs/heroImg.webp";
 
 const backendURL = import.meta.env.VITE_BACKEND_URI;
 
+// ImageKit can resize on the fly: cards are at most ~400px wide, so ask for
+// 800px (2x for sharp screens) instead of the full-size upload (~313 KB -> ~89 KB).
+const cardImageSrc = (image, backendURL) => {
+  if (image && /^https?:\/\//.test(image)) {
+    return image.includes("ik.imagekit.io") && !image.includes("?")
+      ? `${image}?tr=w-800`
+      : image;
+  }
+  return `${backendURL}/uploads/${image}`;
+};
+
 const BlogPage = () => {
   const [activeFilter, setActiveFilter] = useState("All");
   // The prerendered /blogs page carries the post list (seo/prerenderData.js),
@@ -169,14 +180,10 @@ const BlogPage = () => {
                   {/* Image Container */}
                   <div className="relative h-64 overflow-hidden">
                     <img
-                      src={
-                        post.image &&
-                        (post.image.startsWith("http://") ||
-                          post.image.startsWith("https://"))
-                          ? post.image
-                          : `${backendURL}/uploads/${post.image}`
-                      }
+                      src={cardImageSrc(post.image, backendURL)}
                       alt={post.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
 
