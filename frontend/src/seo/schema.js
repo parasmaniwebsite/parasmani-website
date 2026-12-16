@@ -223,6 +223,7 @@ export const ORGANIZATION = {
     "https://www.linkedin.com/company/parasmani-tubes/",
     "https://www.youtube.com/@ParasmaniCopper",
     "https://www.google.com/search?kgmid=/g/11nj42czcj",
+    "https://www.indiamart.com/parasmani-tubes-pvtltd/",
     "https://www.justdial.com/Mumbai/Parasmani-Tubes-Copper-Private-Limited-Andheri-West/022PXX22-XX22-230627180634-Y3R4_BZDET",
   ],
   knowsAbout: [
