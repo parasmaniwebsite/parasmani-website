@@ -117,14 +117,29 @@ const SITE_CONTENT_DEFAULTS = {
       imgUrl: certificates_isoCertificate2,
       isAvailable: true,
     },
-    // Was the BIS letter, which is in the old company's name. BIS issues no new
-    // certificate on transfer, so the licence is shown as its own card below
-    // the grid (CertificationsAndApprovals.jsx) instead.
-    // isAvailable stays true: the live ISO 45001 override in this slot does
-    // not set it, and with no image the page still shows "Coming Soon".
-    { id: 3, type: "Certification", title: "Coming Soon", isAvailable: true },
-    // 6 "Coming Soon" Slots to make it a perfect 9-card matrix
-    { id: 4, type: "Certification", title: "Coming Soon", isAvailable: false },
+    // Slots 3 and 4 match what admin has uploaded (Admin → Site Content), so
+    // the prerendered page and the no-API fallback show them too. Images are
+    // the admin uploads on ImageKit. (Slot 3 was the BIS letter, in the old
+    // company's name; the licence is its own card below the grid instead.)
+    {
+      id: 3,
+      type: "ISO Certificate",
+      title: "ISO 45001:2018",
+      issuer: "Certificate of Registration",
+      imgUrl:
+        "https://ik.imagekit.io/parasmani/site-content/1796756667399-ISO-45001-2018_PGX8FLAWx.webp",
+      isAvailable: true,
+    },
+    {
+      id: 4,
+      type: "ISO Certificate",
+      title: "ISO 14001:2015",
+      issuer: "Certificate of Registration",
+      imgUrl:
+        "https://ik.imagekit.io/parasmani/site-content/1796756684072-ISO-14001-2015_zpnPuagUR.webp",
+      isAvailable: true,
+    },
+    // "Coming Soon" slots to fill the grid
     { id: 5, type: "Certification", title: "Coming Soon", isAvailable: false },
     { id: 6, type: "Certification", title: "Coming Soon", isAvailable: false },
   ],

@@ -78,7 +78,7 @@ const Footer = () => {
               className="h-auto w-[230px] object-contain"
             />
             <p className="font-albert text-[14px] font-light leading-[1.3] text-[#FFFFFF]/90 tracking-wide">
-              Parasmani Tubes Copper Pvt. Ltd. is a BIS & ISO 9001:2015 certified manufacturer of seamless copper tubes, pancake copper coils, and copper fittings in Umbergaon, Gujarat.
+              Parasmani Tubes Copper Pvt. Ltd. is a BIS and ISO 9001, ISO 14001 and ISO 45001 certified manufacturer of seamless copper tubes, pancake copper coils, and copper fittings in Umbergaon, Gujarat.
             </p>
             <div className="pt-2">
               <img

@@ -549,7 +549,7 @@ export const REGION_PAGES = [
       MANUFACTURER,
       PRODUCTS,
       ["Standards", "ASTM B280, ASTM B68, ASTM B819, EN 1057, EN 12735, EN 13348, JIS H 3300"],
-      ["Quality", "ISO 9001:2015 certified plant, mill test certificate with every batch"],
+      ["Quality", "ISO 9001, ISO 14001 and ISO 45001 certified plant, mill test certificate with every batch"],
       ["Factory", "GIDC Umbergaon, Gujarat, India, close to Nhava Sheva (JNPT) and Hazira ports"],
       ["Export enquiries", "Middle East, Africa, UK and Europe, North America and Asia"],
     ],
@@ -564,7 +564,7 @@ export const REGION_PAGES = [
           "Tubes to ASTM B280, EN 1057, EN 12735 and JIS H 3300",
           "Medical gas tubes to EN 13348",
           "Mill test certificate with every batch",
-          "ISO 9001:2015 certified plant",
+          "ISO 9001, ISO 14001 and ISO 45001 certified plant",
         ],
       },
       {
@@ -622,7 +622,7 @@ export const REGION_PAGES = [
         id: "ex-faq-4",
         question: "What documents come with an export order?",
         answer:
-          "Every batch comes with a mill test certificate, and the plant is ISO 9001:2015 certified. If your buyer or project needs other documents or third-party inspection, mention it in your enquiry.",
+          "Every batch comes with a mill test certificate, and the plant is certified to ISO 9001 (quality), ISO 14001 (environment) and ISO 45001 (health and safety). If your buyer or project needs other documents or third-party inspection, mention it in your enquiry.",
       },
       {
         id: "ex-faq-5",

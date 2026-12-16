@@ -44,7 +44,7 @@ export const pageMeta = {
   "/": {
     title: "Copper Tubes & Fittings Manufacturer in India | Parasmani",
     description:
-      "BIS & ISO 9001:2015 certified maker of seamless copper tubes, pancake coils & fittings for HVAC/R, medical gas & plumbing. Trusted by OEMs & exporters.",
+      "BIS & ISO 9001, 14001, 45001 certified maker of seamless copper tubes, pancake coils & fittings for HVAC/R, medical gas & plumbing, trusted by OEMs.",
   },
 
   // ── Products ──────────────────────────────────────────────────────────
@@ -144,17 +144,17 @@ export const pageMeta = {
   "/about": {
     title: "About Parasmani — Copper Tube Manufacturer, Gujarat",
     description:
-      "Three decades making seamless copper tubes in Umbergaon, Gujarat. BIS & ISO 9001:2015 certified, OEM-approved and export-ready for HVAC & medical gas.",
+      "Three decades making seamless copper tubes in Umbergaon, Gujarat. BIS, ISO 9001, 14001 & 45001 certified, OEM-approved, export-ready for HVAC & medical gas.",
   },
   "/quality": {
     title: "Copper Tube Testing & Quality Assurance | Parasmani",
     description:
-      "Eddy-current, hydrostatic & mechanical testing on every batch to BIS & ISO 9001:2015. How Parasmani assures copper tube quality from cathode to finished coil.",
+      "Eddy-current, hydrostatic & mechanical testing on every batch, in an ISO 9001 certified plant. How Parasmani assures copper tube quality from cathode to coil.",
   },
   "/certifications": {
     title: "Certifications & OEM Approvals | Parasmani",
     description:
-      "ISO 9001:2015 & OEM approvals. Download Parasmani's copper tube certificates, mill test reports & compliance documents for HVAC & MGPS.",
+      "ISO 9001, ISO 14001, ISO 45001, BIS & OEM approvals. Download Parasmani copper tube certificates, mill test reports & compliance documents for HVAC & MGPS.",
   },
   "/contact": {
     title: "Contact Us — Copper Tube Manufacturer Gujarat | Parasmani",
