@@ -2,12 +2,57 @@ import { GoArrowRight, GoArrowLeft } from "react-icons/go";
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import api from "../utils/serviceAPI";
+import { getPrerenderData } from "../seo/prerenderData";
 
 const backendURL = import.meta.env.VITE_BACKEND_URI;
 
-const InsightsSection = () => {
-  const [articles, setArticles] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+// Order comes from the server (admin's displayOrder, newest-first as the
+// tie-break). Re-sorting would throw that arrangement away, except under a
+// post, where posts from the same category come first.
+const toArticles = (blogs, excludeSlug, category) => {
+  const list = blogs
+    .filter((b) => !excludeSlug || b.slug !== excludeSlug)
+    .map((b) => ({
+      category:
+        typeof b.category === "object" && b.category
+          ? b.category.name
+          : b.category,
+      date: new Date(b.createdAt).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }),
+      title: b.title,
+      desc: b.description,
+      image: b.image,
+      id: b._id,
+      slug: b.slug,
+    }));
+  if (!category) return list;
+  return [
+    ...list.filter((a) => a.category === category),
+    ...list.filter((a) => a.category !== category),
+  ];
+};
+
+/**
+ * Post cards. On the homepage it shows every post; under a post (with
+ * `excludeSlug`) it shows the others, same category first. A prerendered page
+ * carries the list (seo/blogList.js), so the cards are links in the HTML
+ * from the start; it is still re-fetched in the browser.
+ */
+const InsightsSection = ({
+  heading = "Insights and News",
+  intro = "Latest engineering insights, industry updates, and technical articles from Parasmani experts.",
+  excludeSlug = null,
+  category = null,
+}) => {
+  const [seed] = useState(() => {
+    const embedded = getPrerenderData()?.blogList;
+    return Array.isArray(embedded) ? toArticles(embedded, excludeSlug, category) : null;
+  });
+  const [articles, setArticles] = useState(seed || []);
+  const [isLoading, setIsLoading] = useState(!seed);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCards, setVisibleCards] = useState(3);
   const containerRef = useRef(null);
@@ -17,28 +62,9 @@ const InsightsSection = () => {
     let mounted = true;
     const load = async () => {
       try {
-        setIsLoading(true);
         const res = await api.get("/api/blog");
         if (res.data?.success && Array.isArray(res.data.blogs)) {
-          // Order comes from the server (admin's displayOrder, newest-first as
-          // the tie-break). Re-sorting here would throw that arrangement away.
-          const blogs = res.data.blogs.map((b) => ({
-            category:
-              typeof b.category === "object" && b.category
-                ? b.category.name
-                : b.category,
-            date: new Date(b.createdAt).toLocaleDateString(undefined, {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            }),
-            title: b.title,
-            desc: b.description,
-            image: b.image,
-            id: b._id,
-            slug: b.slug,
-          }));
-          if (mounted) setArticles(blogs);
+          if (mounted) setArticles(toArticles(res.data.blogs, excludeSlug, category));
         }
       } catch (err) {
         console.error("Failed to load insights:", err);
@@ -50,7 +76,7 @@ const InsightsSection = () => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [excludeSlug, category]);
 
   // Handle responsive visible card calculation dynamically
   useEffect(() => {
@@ -116,11 +142,10 @@ const InsightsSection = () => {
         <div className="mb-[40px] flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <h2 className="h2 tracking-wide text-[#272727] leading-[1.1] mb-4">
-              Insights and News 
+              {heading}
             </h2>
             <p className="p2 font-albert text-[#272727] opacity-85 max-w-[800px]">
-              Latest engineering insights, industry updates, and technical
-              articles from Parasmani experts.
+              {intro}
             </p>
           </div>
         </div>

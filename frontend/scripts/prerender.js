@@ -33,6 +33,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
+import { slimBlogList } from "../src/seo/blogList.js";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
@@ -166,16 +167,20 @@ const main = async () => {
     if (h1 !== 1) problems.push(`${route}: ${h1} <h1> elements`);
   };
 
+  const blogs = await fetchBlogs();
+  // Post cards for the homepage and under each post, so they link the posts.
+  const blogList = blogs ? slimBlogList(blogs) : null;
+
   // Every route in pageMeta except the noindex admin screens.
   const routes = Object.keys(pageMeta).filter((r) => !pageMeta[r].noindex);
   for (const route of routes) {
-    const page = buildPage(route, template, render(route));
+    const data = route === "/" && blogList ? { blogList } : undefined;
+    const page = buildPage(route, template, render(route, data), data);
     check(route, page);
     writePage(route, page.html);
   }
   console.log(`[prerender] ${routes.length} pages written.`);
 
-  const blogs = await fetchBlogs();
   if (blogs) {
     // The /blogs list page again, this time with the posts in it.
     const listData = { blogs };
@@ -190,7 +195,7 @@ const main = async () => {
         continue;
       }
       const route = `/blog/${blog.slug}`;
-      const data = { blog };
+      const data = { blog, blogList };
       const page = buildPage(route, template, render(route, data), data);
       check(route, page);
       writePage(route, page.html);
