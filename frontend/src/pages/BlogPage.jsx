@@ -126,7 +126,7 @@ const BlogPage = () => {
       {/* `md:px-0` used to zero the gutter out from 768px up, so between there
          and the point the viewport clears max-w-7xl the cards ran into the
          window edge. The gutter now grows with the breakpoint instead. */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16 py-0">
+      <main className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16 pt-0 pb-16 md:pb-24">
         <h2 className="h2 text-[#172045] mb-8"></h2>
 
         {/* Filter Tabs */}
