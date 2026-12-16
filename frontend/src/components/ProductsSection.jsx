@@ -18,7 +18,7 @@ const ProductsSection = () => {
   return (
     <section
       id="products"
-      className="bg-white pt-[50px] pb-0 px-6 lg:px-0 select-none mt-15"
+      className="bg-white pt-[50px] pb-0 px-6 md:px-10 select-none mt-15"
     >
       <div className="max-w-[1166px] mx-auto">
         {/* Header Section */}
