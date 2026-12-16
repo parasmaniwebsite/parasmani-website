@@ -23,6 +23,16 @@
       "statusCode": 301
     },
     {
+      "source": "/blogs/eddy-current-testing",
+      "destination": "/blog/copper-tube-quality-tests-every-test-that-matters-and-why-some-manufacturers-skip-them",
+      "statusCode": 301
+    },
+    {
+      "source": "/blogs/copper-tubes-modern-hvac",
+      "destination": "/hvac-refrigeration",
+      "statusCode": 301
+    },
+    {
       "source": "/blogs/medical-gas-pipeline-standards",
       "destination": "/blog/en-13348-medical-gas-copper-tube-what-the-standard-demands-and-why-there-s-no-margin-for-error",
       "statusCode": 301
