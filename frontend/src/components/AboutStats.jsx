@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
+import { motion, useMotionValue, useTransform, animate, useInView, useReducedMotion } from "framer-motion";
 
 /* Served from public/ at a fixed path rather than imported: Vite content-
    hashes bundled assets, and an indexable video needs a stable, crawlable
@@ -30,18 +30,24 @@ const Counter = ({ value }) => {
   // FIX: Cast the rounded value explicitly to a String to ensure stable node updates
   const rounded = useTransform(count, (latest) => String(Math.round(latest)));
 
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
-    if (isInView) {
-      const controls = animate(count, numericTarget, {
-        duration: 2, // Animation duration in seconds
-        ease: "easeOut",
-      });
-      return controls.stop;
+    if (!isInView) return;
+    // Visitors who ask for less motion get the final figure straight away.
+    if (reduceMotion) {
+      count.set(numericTarget);
+      return;
     }
-  }, [isInView, count, numericTarget]);
+    const controls = animate(count, numericTarget, {
+      duration: 2, // Animation duration in seconds
+      ease: "easeOut",
+    });
+    return controls.stop;
+  }, [isInView, count, numericTarget, reduceMotion]);
 
   return (
-    <span ref={ref}>
+    <span ref={ref} className="tabular-nums">
       <motion.span>{rounded}</motion.span>
       {suffix}
     </span>
