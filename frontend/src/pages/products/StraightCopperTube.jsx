@@ -27,6 +27,7 @@ import SpecificationsSection from "./straightCopperTube/SpecificationsSection";
 import PuritySection from "./straightCopperTube/PuritySection";
 import { motion, useScroll, useTransform } from "framer-motion";
 import ProductHeroActions from "../../components/ProductHeroActions";
+import ProductViewer3D from "../../components/product3d/ProductViewer3D";
 import { faqs } from "./straightCopperTube/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
 
@@ -156,6 +157,12 @@ const StraightCopperTube = () => {
 
             {/* 3. BY THE NUMBERS (DIMENSIONS) */}
             <SpecificationsSection />
+
+            <ProductViewer3D
+                model="tube"
+                title="Straight Copper Tube in 3D"
+                intro="Turn the tube to see the seamless wall and the open bore at the cut end."
+            />
 
             {/* 4. BRAND / ECOSYSTEM SECTIONS */}
             <AvailableBrands />

@@ -23,6 +23,7 @@ import BSI from "../../assets/about/qualityAssurance/BSI.webp";
 import ISI from "../../assets/about/qualityAssurance/ISI.webp";
 import { useNavigate } from "react-router-dom";
 import ProductHeroActions from "../../components/ProductHeroActions";
+import ProductViewer3D from "../../components/product3d/ProductViewer3D";
 import { faqs } from "./pancake/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
 
@@ -112,6 +113,12 @@ const PancakeCoil = () => {
 
             {/* 3. BY THE NUMBERS */}
             <ByTheNumbers />
+
+            <ProductViewer3D
+                model="coil"
+                title="Pancake Copper Coil in 3D"
+                intro="Turn the coil to see how the tube is wound flat in a spiral, ready to uncoil on site."
+            />
 
             {/* 4. BRAND DISTINCTION */}
             <AvailableBrands />
