@@ -7,6 +7,7 @@ import HVACSolutions from "../components/HVACsolutions";
 import InsightsSection from "../components/InsightsSection";
 import ProductsSection from "../components/ProductsSection";
 import Apollo from "../components/Apollo";
+import SupplyMap from "../components/supplyMap/SupplyMap";
 
 /* Served from public/ at a fixed path rather than imported: Vite content-
    hashes bundled assets, and an indexable video needs a stable, crawlable
@@ -66,6 +67,7 @@ const Home = () => {
       <ProductsSection />
       <FeaturesSection />
       <ManufacturerSection />
+      <SupplyMap />
       <BrandsServed />
       <AboutStats />
       <InsightsSection />
