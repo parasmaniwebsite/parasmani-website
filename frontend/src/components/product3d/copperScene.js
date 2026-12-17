@@ -101,7 +101,7 @@ const copperMaterial = (acrossV, maxAniso) => {
    drawn straight onto the target canvas at its final size, so the dots stay
    round and crisp instead of being resampled. */
 const PRINT_TEXT = "PARASMANI COPPER TUBES";
-const INK = "#F7F2EC"; // white inkjet dots, as on the straight tube hero photo
+const INK = "rgba(39, 39, 39, 0.72)"; // #272727 at 72%, so the print is not too dark
 const FONT_5X7 = {
   A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
   B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
