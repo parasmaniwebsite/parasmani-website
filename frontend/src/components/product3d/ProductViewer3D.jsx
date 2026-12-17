@@ -14,6 +14,13 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
   const boxRef = useRef(null);
   const [near, setNear] = useState(false);
   const [status, setStatus] = useState("loading"); // loading | ready | failed
+  const sceneRef = useRef(null);
+  const handleZoom = (e) => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    if (e.currentTarget.dataset.zoom === "in") scene.zoomIn();
+    else scene.zoomOut();
+  };
 
   // Load only when the block approaches the viewport.
   useEffect(() => {
@@ -44,6 +51,7 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
         if (cancelled) return;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         scene = mountCopperScene(el, { model, autoRotate: !reduceMotion });
+        sceneRef.current = scene;
         setStatus("ready");
         // Pause rendering while off screen.
         visibility = new IntersectionObserver(([entry]) => scene.setActive(entry.isIntersecting));
@@ -57,6 +65,7 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
       cancelled = true;
       visibility?.disconnect();
       scene?.dispose();
+      sceneRef.current = null;
     };
   }, [near, model]);
 
@@ -77,6 +86,26 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
           {status !== "ready" && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center font-albert text-[14px] text-[#9CA3AF]">
               {status === "failed" ? "3D view is not available in this browser." : "Loading 3D view…"}
+            </div>
+          )}
+
+          {status === "ready" && (
+            <div className="absolute right-4 top-4 flex flex-col gap-2">
+              {[
+                ["+", "Zoom in", "in"],
+                ["−", "Zoom out", "out"],
+              ].map(([sign, label, dir]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  data-zoom={dir}
+                  onClick={handleZoom}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#14204A]/20 bg-white/90 font-albert text-[20px] leading-none text-[#14204A] transition-colors hover:bg-[#F7F4EF]"
+                >
+                  {sign}
+                </button>
+              ))}
             </div>
           )}
 
