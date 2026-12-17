@@ -1,112 +1,119 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GoArrowRight } from "react-icons/go";
 import { MAP_WIDTH, MAP_HEIGHT, FACTORY_POINT, STATES } from "./indiaStates";
 
 /* Supply zones, in the same order and with the same labels as the "Where we
    supply" list in Navbar.jsx. Each links to its region page
-   (pages/regions/regionPages.js). Export has no shape on the map. */
+   (pages/regions/regionPages.js). Export has no shape on the map.
+
+   `tint` is the zone's resting colour on phones and tablets, where there is
+   no hover: six copper shades, ordered so that neighbouring zones differ. */
 const ZONES = [
-  { id: "mh", label: "Maharashtra & Goa", href: "/copper-tubes-maharashtra-goa" },
-  { id: "gj", label: "Gujarat, Rajasthan & MP", href: "/copper-tubes-gujarat-rajasthan-mp" },
-  { id: "north", label: "North India", href: "/copper-tubes-north-india" },
-  { id: "east", label: "East & Central India", href: "/copper-tubes-east-central-india" },
-  { id: "ne", label: "North East India", href: "/copper-tubes-north-east-india" },
-  { id: "south", label: "South India", href: "/copper-tubes-south-india" },
+  { id: "mh", label: "Maharashtra & Goa", href: "/copper-tubes-maharashtra-goa", tint: "#D9A776" },
+  { id: "gj", label: "Gujarat, Rajasthan & MP", href: "/copper-tubes-gujarat-rajasthan-mp", tint: "#EBCFB4" },
+  { id: "north", label: "North India", href: "/copper-tubes-north-india", tint: "#D09357" },
+  { id: "east", label: "East & Central India", href: "/copper-tubes-east-central-india", tint: "#E2BB95" },
+  { id: "ne", label: "North East India", href: "/copper-tubes-north-east-india", tint: "#C68344" },
+  { id: "south", label: "South India", href: "/copper-tubes-south-india", tint: "#F3E3D3" },
 ];
 
-const ZONE_HREF = Object.fromEntries(ZONES.map((z) => [z.id, z.href]));
+const ZONE_BY_ID = Object.fromEntries(ZONES.map((z) => [z.id, z]));
+
+const COPPER = "#C68344";
+const GREY = "#E3E6EB";
+
+/* Below lg the section stacks, and the map shows every zone in its tint so it
+   reads without hover. */
+const COMPACT_QUERY = "(max-width: 1023px)";
+/* On touch screens a tap on the map selects a zone instead of leaving the
+   page, so the visitor sees which zone it is before opening it from the list. */
+const TOUCH_QUERY = "(hover: none)";
+
+const useMedia = (query) => {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const update = () => setMatches(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+};
 
 /* Homepage "Where we supply" section: an India map split into the six supply
-   zones. Hovering a zone on the map or in the list highlights it in copper;
-   clicking either opens that zone's page. The list rows are real links, so
-   crawlers and keyboard users get the same paths; the map itself is
-   decorative for assistive tech. Plain inline SVG, no library. */
+   zones, plus a list of the zones linking to their pages.
+
+   Desktop: grey map; hovering a zone on the map or in the list colours it
+   copper, and clicking either opens that zone's page.
+   Phones/tablets: map sits between the intro and the list, every zone shows
+   its tint, and each list row carries a matching dot. Tapping a zone on the
+   map highlights it and its row; the row opens the page.
+
+   The list rows are real links, so crawlers and keyboard users get the same
+   paths; the map itself is decorative for assistive tech. Plain inline SVG,
+   no library. */
 const SupplyMap = () => {
   const [activeZone, setActiveZone] = useState(null);
   const navigate = useNavigate();
+  const isCompact = useMedia(COMPACT_QUERY);
+  const isTouch = useMedia(TOUCH_QUERY);
+
+  const fillFor = (zoneId) => {
+    if (activeZone) return activeZone === zoneId ? COPPER : GREY;
+    return isCompact ? ZONE_BY_ID[zoneId].tint : GREY;
+  };
+
+  const onMapClick = (zoneId) => {
+    if (isTouch) {
+      setActiveZone((current) => (current === zoneId ? null : zoneId));
+    } else {
+      navigate(ZONE_BY_ID[zoneId].href);
+    }
+  };
+
+  // Hover handlers only on real pointers: on touch screens the emulated
+  // mouseenter would fight the tap-to-select state.
+  const hover = (zoneId) => (isTouch ? undefined : () => setActiveZone(zoneId));
+  const clearHover = isTouch ? undefined : () => setActiveZone(null);
 
   return (
     <section className="w-full bg-white py-15 md:py-24">
-      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-12 px-6 md:px-12 lg:grid-cols-2 lg:gap-16">
-        {/* Left: copy and zone list */}
-        <div>
+      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-8 px-6 md:px-12 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0">
+        {/* Intro */}
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
           <span className="eyebrow-2 mb-1 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
             Where We Supply
           </span>
           <h2 className="h2 mb-4 tracking-tight text-[#272727]">
             Copper Supply Across India
           </h2>
-          <p className="p2 mb-8 font-albert leading-[1.7] text-[#4B5563]">
+          <p className="p2 font-albert leading-[1.7] text-[#4B5563] lg:mb-8">
             Direct from our Umbergaon factory to all 28 states and 8 union
             territories. Dispatch in 7 to 10 days.
           </p>
-
-          <ul onMouseLeave={() => setActiveZone(null)}>
-            {ZONES.map((zone) => (
-              <li key={zone.id}>
-                <Link
-                  to={zone.href}
-                  onMouseEnter={() => setActiveZone(zone.id)}
-                  onFocus={() => setActiveZone(zone.id)}
-                  onBlur={() => setActiveZone(null)}
-                  className="group flex items-center justify-between py-[14px]"
-                >
-                  <span
-                    className={`font-albert text-[17px] tracking-wide transition-colors duration-200 ${
-                      activeZone === zone.id ? "text-[#C68344]" : "text-[#373737]"
-                    }`}
-                  >
-                    {zone.label}
-                  </span>
-                  <GoArrowRight
-                    size={20}
-                    className={`transition-[color,transform] duration-200 ${
-                      activeZone === zone.id
-                        ? "translate-x-1 text-[#C68344]"
-                        : "text-[#373737]/50"
-                    }`}
-                  />
-                </Link>
-                <div className="h-[1px] w-full bg-[#141C3A]/15" />
-              </li>
-            ))}
-            <li>
-              <Link
-                to="/copper-tubes-export"
-                className="group flex items-center justify-between py-[14px]"
-              >
-                <span className="font-albert text-[17px] tracking-wide text-[#373737] transition-colors duration-200 group-hover:text-[#C68344]">
-                  Export Enquiries
-                </span>
-                <GoArrowRight
-                  size={20}
-                  className="text-[#373737]/50 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-[#C68344]"
-                />
-              </Link>
-            </li>
-          </ul>
         </div>
 
-        {/* Right: map */}
-        <div className="mx-auto w-full max-w-[460px]">
+        {/* Map: between intro and list when stacked, right column on desktop */}
+        <div className="mx-auto w-full max-w-[260px] sm:max-w-[320px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[460px]">
           <svg
             viewBox={`-10 -10 ${MAP_WIDTH + 20} ${MAP_HEIGHT + 20}`}
             className="h-auto w-full"
             aria-hidden="true"
-            onMouseLeave={() => setActiveZone(null)}
+            onMouseLeave={clearHover}
           >
             {STATES.map((state) => (
               <path
                 key={state.name}
                 d={state.d}
-                fill={activeZone === state.zone ? "#C68344" : "#E3E6EB"}
+                fill={fillFor(state.zone)}
                 stroke="#FFFFFF"
                 strokeWidth="1"
                 strokeLinejoin="round"
                 className="cursor-pointer transition-[fill] duration-200"
-                onMouseEnter={() => setActiveZone(state.zone)}
-                onClick={() => navigate(ZONE_HREF[state.zone])}
+                onMouseEnter={hover(state.zone)}
+                onClick={() => onMapClick(state.zone)}
               />
             ))}
 
@@ -117,7 +124,7 @@ const SupplyMap = () => {
             </g>
           </svg>
 
-          <div className="mt-4 flex items-center justify-between gap-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <span className="flex items-center gap-2 font-albert text-[13px] text-[#4B5563]">
               <span className="inline-block h-[10px] w-[10px] rounded-full bg-[#19234D]" />
               Factory, Umbergaon, Gujarat
@@ -133,6 +140,66 @@ const SupplyMap = () => {
             </a>
           </div>
         </div>
+
+        {/* Zone list */}
+        <ul
+          className="lg:col-start-1 lg:row-start-2 lg:self-start"
+          onMouseLeave={clearHover}
+        >
+          {ZONES.map((zone) => {
+            const isActive = activeZone === zone.id;
+            return (
+              <li key={zone.id}>
+                <Link
+                  to={zone.href}
+                  onMouseEnter={hover(zone.id)}
+                  onFocus={() => setActiveZone(zone.id)}
+                  onBlur={() => setActiveZone(null)}
+                  className="flex items-center justify-between py-[14px]"
+                >
+                  <span className="flex items-center gap-3">
+                    {/* Colour key for the tinted map; desktop map is grey */}
+                    <span
+                      className="inline-block h-[10px] w-[10px] shrink-0 rounded-full lg:hidden"
+                      style={{ backgroundColor: isActive ? COPPER : zone.tint }}
+                    />
+                    <span
+                      className={`font-albert text-[17px] tracking-wide transition-colors duration-200 ${
+                        isActive ? "text-[#C68344]" : "text-[#373737]"
+                      }`}
+                    >
+                      {zone.label}
+                    </span>
+                  </span>
+                  <GoArrowRight
+                    size={20}
+                    className={`transition-[color,transform] duration-200 ${
+                      isActive ? "translate-x-1 text-[#C68344]" : "text-[#373737]/50"
+                    }`}
+                  />
+                </Link>
+                <div className="h-[1px] w-full bg-[#141C3A]/15" />
+              </li>
+            );
+          })}
+          <li>
+            <Link
+              to="/copper-tubes-export"
+              className="group flex items-center justify-between py-[14px]"
+            >
+              <span className="flex items-center gap-3">
+                <span className="inline-block h-[10px] w-[10px] shrink-0 lg:hidden" />
+                <span className="font-albert text-[17px] tracking-wide text-[#373737] transition-colors duration-200 group-hover:text-[#C68344]">
+                  Export Enquiries
+                </span>
+              </span>
+              <GoArrowRight
+                size={20}
+                className="text-[#373737]/50 transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-[#C68344]"
+              />
+            </Link>
+          </li>
+        </ul>
       </div>
     </section>
   );
