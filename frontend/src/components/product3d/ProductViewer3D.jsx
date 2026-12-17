@@ -15,6 +15,16 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
   const [near, setNear] = useState(false);
   const [status, setStatus] = useState("loading"); // loading | ready | failed
   const sceneRef = useRef(null);
+  // Yellow end caps: on for the coil (as shipped in the photo), off for the
+  // straight tube so the open bore shows first.
+  const [caps, setCaps] = useState(model === "coil");
+  const capsRef = useRef(caps);
+  const toggleCaps = () => {
+    const next = !capsRef.current;
+    capsRef.current = next;
+    setCaps(next);
+    sceneRef.current?.setCaps(next);
+  };
   const handleZoom = (e) => {
     const scene = sceneRef.current;
     if (!scene) return;
@@ -50,7 +60,7 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
       .then(({ mountCopperScene }) => {
         if (cancelled) return;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        scene = mountCopperScene(el, { model, autoRotate: !reduceMotion });
+        scene = mountCopperScene(el, { model, autoRotate: !reduceMotion, caps: capsRef.current });
         sceneRef.current = scene;
         setStatus("ready");
         // Pause rendering while off screen.
@@ -87,6 +97,21 @@ const ProductViewer3D = ({ model = "tube", title, intro }) => {
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center font-albert text-[14px] text-[#9CA3AF]">
               {status === "failed" ? "3D view is not available in this browser." : "Loading 3D view…"}
             </div>
+          )}
+
+          {status === "ready" && (
+            <button
+              type="button"
+              aria-pressed={caps}
+              onClick={toggleCaps}
+              className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-[#14204A]/20 bg-white/90 px-3.5 py-2 font-albert text-[13px] text-[#14204A] transition-colors hover:bg-[#F7F4EF]"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-3 w-3 rounded-full border ${caps ? "border-[#C9A000] bg-[#F4C20D]" : "border-[#9CA3AF] bg-transparent"}`}
+              />
+              End caps {caps ? "on" : "off"}
+            </button>
           )}
 
           {status === "ready" && (

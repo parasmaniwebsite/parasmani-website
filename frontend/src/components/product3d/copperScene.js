@@ -12,7 +12,7 @@
  * faint lengthwise drawing lines, lit by three's RoomEnvironment so it
  * reflects like metal without loading an HDR image.
  *
- * mountCopperScene(container, { model, autoRotate }) -> { zoomIn, zoomOut, setActive, dispose }
+ * mountCopperScene(container, { model, autoRotate, caps }) -> { setCaps, zoomIn, zoomOut, setActive, dispose }
  * setActive(false) stops rendering while the viewer is off screen.
  */
 import * as THREE from "three";
@@ -26,8 +26,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
    mapping is Neutral, which keeps that hue instead of pushing it orange. */
 const COPPER = "#EFB08F";
 const BORE = "#3A170B"; // inside of the tube: copper in shadow, very dark
-const CAP_YELLOW = "#F2C200"; // plastic end caps on the coil photo
-// Where round the coil tube the print band sits (0-1 of the circumference);
+const CAP_YELLOW = "#F4C20D"; // yellow plastic end caps, as on the coil photo
+// Where round the coil tube the print band sits (0-1 of the canvas height);
 // about 0.13 (near the canvas top) is the face pointing up when the coil lies flat.
 const PRINT_V = 0.13;
 
@@ -80,207 +80,256 @@ const tintFrom = (roughTex) => {
   return tex;
 };
 
-const copperMaterial = (acrossV) => {
+const copperMaterial = (acrossV, maxAniso) => {
   const roughnessMap = drawnLinesTexture(acrossV);
+  const map = tintFrom(roughnessMap);
+  roughnessMap.anisotropy = maxAniso;
+  map.anisotropy = maxAniso;
   return new THREE.MeshStandardMaterial({
     color: COPPER,
     metalness: 1,
     roughness: 0.36, // scaled by the map to roughly 0.13-0.27
     roughnessMap,
-    map: tintFrom(roughnessMap),
+    map,
     side: THREE.FrontSide,
   });
 };
 
 /* ---------- Dot-matrix print ----------
-   Copper tubes are marked with an inkjet dot-matrix line, as in the product
-   photos. The text is rendered small in an ordinary font, then every lit
-   pixel is redrawn as a round dot, which gives the dotted inkjet look. */
+   Copper tubes are marked with an inkjet dot-matrix line. Letters come from a
+   proper 5x7 dot font (only the letters the print needs), and every dot is
+   drawn straight onto the target canvas at its final size, so the dots stay
+   round and crisp instead of being resampled. */
 const PRINT_TEXT = "PARASMANI COPPER TUBES";
+const INK = "#F7F2EC"; // white inkjet dots, as on the straight tube hero photo
+const FONT_5X7 = {
+  A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+  C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
+  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
+  M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+  N: ["10001", "10001", "11001", "10101", "10011", "10001", "10001"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+  P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+};
+const GLYPH_COLS = 6; // 5 dot columns + 1 gap column
 
-/* Returns a canvas with `text` in dots, horizontal, transparent background.
-   `dot` is the dot pitch in pixels. */
-const dotMatrixText = (text, dot, ink) => {
-  const rows = 9; // glyph height in dots
-  const probe = document.createElement("canvas");
-  const pctx = probe.getContext("2d");
-  pctx.font = `bold ${rows}px monospace`;
-  // Width includes the one-dot gap added after every letter below.
-  const cols = Math.ceil(pctx.measureText(text).width) + text.length + 2;
-  probe.width = cols;
-  probe.height = rows + 2;
-  pctx.font = `bold ${rows}px monospace`;
-  pctx.textBaseline = "top";
-  pctx.fillStyle = "#000";
-  // Letter spacing like the printed marks: one dot column between letters.
-  let x = 1;
-  for (const ch of text) {
-    pctx.fillText(ch, x, 1);
-    x += pctx.measureText(ch).width + 1;
-  }
-  const lit = pctx.getImageData(0, 0, probe.width, probe.height).data;
+/* Length of `text` in dot columns. */
+const textCols = (text) => text.length * GLYPH_COLS - 1;
 
-  const out = document.createElement("canvas");
-  out.width = probe.width * dot;
-  out.height = probe.height * dot;
-  const ctx = out.getContext("2d");
-  ctx.fillStyle = ink;
-  for (let py = 0; py < probe.height; py += 1) {
-    for (let px = 0; px < probe.width; px += 1) {
-      if (lit[(py * probe.width + px) * 4 + 3] > 110) {
-        ctx.beginPath();
-        ctx.arc(px * dot + dot / 2, py * dot + dot / 2, dot * 0.36, 0, Math.PI * 2);
-        ctx.fill();
+/* Draws `text` in dots with its top-left at the current origin, running
+   along +x, `pitch` pixels between dot centres. */
+const drawDotText = (ctx, text, pitch) => {
+  ctx.fillStyle = INK;
+  [...text].forEach((ch, i) => {
+    const glyph = FONT_5X7[ch];
+    if (!glyph) return; // space
+    glyph.forEach((row, y) => {
+      for (let x = 0; x < 5; x += 1) {
+        if (row[x] === "1") {
+          ctx.beginPath();
+          ctx.arc((i * GLYPH_COLS + x + 0.5) * pitch, (y + 0.5) * pitch, pitch * 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
-    }
-  }
-  return out;
+    });
+  });
 };
 
-const printMaterial = (canvas) => {
+const printMaterial = (canvas, maxAniso) => {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = maxAniso;
   return new THREE.MeshStandardMaterial({
     map: tex,
     transparent: true,
-    alphaTest: 0.3,
     metalness: 0,
-    roughness: 0.7,
+    roughness: 0.65,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -2,
   });
 };
 
-/* Straight tube: outer skin and end rings from a lathe profile, a dark copper
-   bore, and a dot-matrix print line, laid along X. */
-const buildTube = () => {
-  const R = 0.29; // outer radius
-  const r = 0.25; // inner radius (wall exaggerated slightly to read on screen)
-  const L = 6.4;
-  const outerPts = [
-    new THREE.Vector2(r, -L / 2),
-    new THREE.Vector2(R, -L / 2),
-    new THREE.Vector2(R, L / 2),
-    new THREE.Vector2(r, L / 2),
-  ];
-  const outer = new THREE.Mesh(new THREE.LatheGeometry(outerPts, 128), copperMaterial(false));
-  outer.material.side = THREE.DoubleSide;
-  // Inside: still copper, but in shadow, so a deep dark copper.
-  const bore = new THREE.Mesh(
-    new THREE.CylinderGeometry(r, r, L, 96, 1, true),
-    new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.5, side: THREE.BackSide }),
-  );
-
-  // Print: a thin shell just over the skin. Cylinder UVs run U around and V
-  // along the length, so the text is drawn turned 90 degrees, twice along
-  // the tube. Canvas proportions follow the shell so dots stay round.
-  const pxPerUnit = 300;
-  const circ = 2 * Math.PI * R;
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(circ * pxPerUnit);
-  canvas.height = Math.round(L * pxPerUnit);
-  const ctx = canvas.getContext("2d");
-  const line = dotMatrixText(PRINT_TEXT, 4, "#2A2420");
-  // Two print lines on opposite sides, staggered, so one is always in view
-  // whichever way the tube is turned.
-  [
-    [0.0, 0.14],
-    [0.0, 0.58],
-    [0.5, 0.36],
-    [0.5, 0.8],
-  ].forEach(([round, along]) => {
-    ctx.save();
-    ctx.translate(canvas.width * round, canvas.height * along);
-    ctx.rotate(Math.PI / 2);
-    ctx.drawImage(line, -line.width / 2, -line.height / 2);
-    ctx.restore();
+/* ---------- Yellow plastic end cap ----------
+   A push-on cap: a short sleeve over the tube end with a closed, softly
+   rounded top. Built along +Y with the tube end at y = 0, the top beyond it. */
+const CAP_MATERIAL = () =>
+  new THREE.MeshPhysicalMaterial({
+    color: CAP_YELLOW,
+    roughness: 0.42,
+    metalness: 0,
+    clearcoat: 0.25,
+    clearcoatRoughness: 0.5,
+    side: THREE.DoubleSide,
   });
-  const print = new THREE.Mesh(
-    new THREE.CylinderGeometry(R * 1.002, R * 1.002, L, 128, 1, true),
-    printMaterial(canvas),
-  );
 
-  const tube = new THREE.Group();
-  tube.add(outer, bore, print);
-  tube.rotation.z = Math.PI / 2;
-  // Tilt so both the length and an open end read at first glance.
-  const group = new THREE.Group();
-  group.add(tube);
-  group.rotation.set(0.3, 0.75, -0.1);
-  return group;
+const buildCap = (tubeR) => {
+  const Rc = tubeR * 1.08; // sleeve outside
+  const d = tubeR * 1.1; // how far the sleeve runs over the tube
+  const t = tubeR * 0.32; // top thickness beyond the tube end
+  const rr = tubeR * 0.16; // rounded top edge
+  const pts = [new THREE.Vector2(tubeR * 1.01, -d), new THREE.Vector2(Rc, -d)];
+  // Slight lip at the open edge, like a moulded cap.
+  pts.push(new THREE.Vector2(Rc * 1.025, -d + tubeR * 0.06));
+  pts.push(new THREE.Vector2(Rc, -d + tubeR * 0.14));
+  pts.push(new THREE.Vector2(Rc, t - rr));
+  for (let i = 1; i <= 6; i += 1) {
+    const a = (i / 6) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(Rc - rr + Math.cos(a) * rr, t - rr + Math.sin(a) * rr));
+  }
+  pts.push(new THREE.Vector2(0, t));
+  return new THREE.Mesh(new THREE.LatheGeometry(pts, 64), CAP_MATERIAL());
 };
 
-/* Yellow plastic cap on a tube end, pointing along `dir`. */
-const buildCap = (pos, dir, radius) => {
-  const cap = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius * 1.18, radius * 1.18, radius * 2.6, 24),
-    new THREE.MeshStandardMaterial({ color: CAP_YELLOW, roughness: 0.55, metalness: 0 }),
-  );
+/* Points a cap (built along +Y) outward along `dir` from `pos`. */
+const placeCap = (cap, pos, dir) => {
   cap.position.copy(pos);
   cap.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
   return cap;
 };
 
-/* Pancake coil: tube swept along a tight Archimedean spiral in the XZ plane,
-   wound close like the coil photo, with yellow caps on both ends. */
-const buildCoil = () => {
+/* Straight tube: outer skin and end rings from a lathe profile with slightly
+   softened cut edges, a dark copper bore, a dot-matrix print line, and caps.
+   Lies flat on the ground along X. */
+const buildTube = (maxAniso) => {
+  const R = 0.29; // outer radius
+  const r = 0.25; // inner radius (wall exaggerated slightly to read on screen)
+  const L = 6.4;
+  const e = 0.006; // edge softening: real cut ends are never razor sharp
+  const outerPts = [
+    new THREE.Vector2(r, -L / 2 + e),
+    new THREE.Vector2(r + e, -L / 2),
+    new THREE.Vector2(R - e, -L / 2),
+    new THREE.Vector2(R, -L / 2 + e),
+    new THREE.Vector2(R, L / 2 - e),
+    new THREE.Vector2(R - e, L / 2),
+    new THREE.Vector2(r + e, L / 2),
+    new THREE.Vector2(r, L / 2 - e),
+  ];
+  const outer = new THREE.Mesh(new THREE.LatheGeometry(outerPts, 160), copperMaterial(false, maxAniso));
+  outer.material.side = THREE.DoubleSide;
+  // Inside: still copper, but in shadow, so a deep dark copper.
+  const bore = new THREE.Mesh(
+    new THREE.CylinderGeometry(r, r, L - 2 * e, 96, 1, true),
+    new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.5, side: THREE.BackSide }),
+  );
+
+  // Print: a thin shell just over the skin. Cylinder UVs run U around and V
+  // along the length (canvas top = top of the cylinder), so each print line
+  // is drawn turned 90 degrees. Canvas proportions follow the shell so the
+  // dots stay round.
+  const pxPerUnit = 420;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(2 * Math.PI * R * pxPerUnit);
+  canvas.height = Math.round(L * pxPerUnit);
+  const ctx = canvas.getContext("2d");
+  const pitch = 5;
+  const lineLen = textCols(PRINT_TEXT) * pitch;
+  // One print line, mid-length. It sits a little way in from the canvas edge
+  // so the letters are never split across the texture seam.
+  [[0.06, 0.5]].forEach(([round, along]) => {
+    ctx.save();
+    // Runs down the canvas (toward the cylinder's -Y end, world +X once the
+    // tube is laid along X), with the letter tops toward canvas +X.
+    ctx.translate(canvas.width * round + 3.5 * pitch, canvas.height * along - lineLen / 2);
+    ctx.rotate(Math.PI / 2);
+    drawDotText(ctx, PRINT_TEXT, pitch);
+    ctx.restore();
+  });
+  const print = new THREE.Mesh(
+    new THREE.CylinderGeometry(R * 1.002, R * 1.002, L * 0.999, 160, 1, true),
+    printMaterial(canvas, maxAniso),
+  );
+
+  const caps = new THREE.Group();
+  caps.add(
+    placeCap(buildCap(R), new THREE.Vector3(0, L / 2, 0), new THREE.Vector3(0, 1, 0)),
+    placeCap(buildCap(R), new THREE.Vector3(0, -L / 2, 0), new THREE.Vector3(0, -1, 0)),
+  );
+
+  const tube = new THREE.Group();
+  tube.add(outer, bore, print, caps);
+  tube.rotation.z = Math.PI / 2;
+  // Tilted so both the length and an open end read at first glance.
+  const group = new THREE.Group();
+  group.add(tube);
+  group.rotation.set(0.3, 0.75, -0.1);
+  return { object: group, caps };
+};
+
+/* Pancake coil: tube swept along a tight Archimedean spiral lying flat in the
+   XZ plane, wound close like the coil photo, with caps on both ends. */
+const buildCoil = (maxAniso) => {
   const turns = 14;
   const r0 = 0.62;
   const pitch = 0.074; // radial step per turn, just over the tube diameter
   const tubeRadius = 0.034;
   const pts = [];
-  const steps = turns * 72;
+  const steps = turns * 90;
   for (let i = 0; i <= steps; i += 1) {
     const t = (i / steps) * turns * Math.PI * 2;
     const rad = r0 + (pitch * t) / (Math.PI * 2);
     pts.push(new THREE.Vector3(Math.cos(t) * rad, 0, Math.sin(t) * rad));
   }
   const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
-  const geo = new THREE.TubeGeometry(curve, steps, tubeRadius, 18, false);
-  const mesh = new THREE.Mesh(geo, copperMaterial(true));
+  const geo = new THREE.TubeGeometry(curve, steps, tubeRadius, 24, false);
+  const mesh = new THREE.Mesh(geo, copperMaterial(true, maxAniso));
   mesh.material.side = THREE.DoubleSide;
 
-  // Print: a shell just over the tube along the same spiral. TubeGeometry
-  // UVs run U along the path and V around it. One canvas holds one print plus
-  // a gap and repeats along the path; the dots sit in a band on the top face.
-  const circPx = 72;
+  // Print: three short shells just over the tube, each following a piece of
+  // the spiral and carrying one print. TubeGeometry UVs run U along the path
+  // and V around it; the canvas is sized to the piece so dots stay round.
+  const circPx = 160;
   const circ = 2 * Math.PI * tubeRadius;
-  const line = dotMatrixText(PRINT_TEXT, 2, "#2A2420");
-  const canvas = document.createElement("canvas");
-  canvas.height = circPx;
-  canvas.width = Math.round(line.width * 1.6);
-  const ctx = canvas.getContext("2d");
-  const bandScale = (circPx * 0.22) / line.height; // print ~a fifth of the way round
-  ctx.save();
-  ctx.translate(canvas.width * 0.2, circPx * PRINT_V);
-  ctx.scale(bandScale, bandScale);
-  ctx.drawImage(line, 0, -line.height / 2);
-  ctx.restore();
-  const printMat = printMaterial(canvas);
-  const unitsPerRepeat = (canvas.width / circPx) * circ;
-  printMat.map.wrapS = THREE.RepeatWrapping;
-  printMat.map.repeat.set(curve.getLength() / unitsPerRepeat, 1);
-  const print = new THREE.Mesh(
-    new THREE.TubeGeometry(curve, steps, tubeRadius * 1.004, 18, false),
-    printMat,
+  const dotPitch = 6.2; // text ~27% of the way round, readable on the thin tube
+  const lineLen = textCols(PRINT_TEXT) * dotPitch;
+  const pieceLen = (lineLen / circPx) * circ * 1.08; // print length + a little margin
+  const total = curve.getLength();
+  const prints = [0.45, 0.68, 0.9].map((at) => {
+    const canvas = document.createElement("canvas");
+    canvas.height = circPx;
+    canvas.width = Math.round(lineLen * 1.08);
+    const ctx = canvas.getContext("2d");
+    ctx.translate(lineLen * 0.04, circPx * PRINT_V - 3.5 * dotPitch);
+    drawDotText(ctx, PRINT_TEXT, dotPitch);
+    // Points along this piece of the spiral, by arc length.
+    const u0 = at - pieceLen / total / 2;
+    const piecePts = [];
+    for (let i = 0; i <= 24; i += 1) {
+      piecePts.push(curve.getPointAt(u0 + (i / 24) * (pieceLen / total)));
+    }
+    const piece = new THREE.CatmullRomCurve3(piecePts);
+    return new THREE.Mesh(
+      new THREE.TubeGeometry(piece, 48, tubeRadius * 1.004, 24, false),
+      printMaterial(canvas, maxAniso),
+    );
+  });
+
+  const caps = new THREE.Group();
+  caps.add(
+    placeCap(buildCap(tubeRadius), curve.getPoint(0), curve.getTangent(0).negate()),
+    placeCap(buildCap(tubeRadius), curve.getPoint(1), curve.getTangent(1)),
   );
 
   const group = new THREE.Group();
-  group.add(
-    mesh,
-    print,
-    buildCap(curve.getPoint(0), curve.getTangent(0).negate(), tubeRadius),
-    buildCap(curve.getPoint(1), curve.getTangent(1), tubeRadius),
-  );
-  group.rotation.set(0.55, 0, 0);
-  return group;
+  group.add(mesh, ...prints, caps);
+  return { object: group, caps };
 };
 
-export function mountCopperScene(container, { model = "tube", autoRotate = true } = {}) {
+export function mountCopperScene(container, { model = "tube", autoRotate = true, caps = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  // Render at no less than 1.5x, even on 1x screens: the box is small, and the
+  // extra resolution keeps thin highlights and the print dots crisp.
+  renderer.setPixelRatio(Math.min(2, Math.max(1.5, window.devicePixelRatio)));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -297,10 +346,44 @@ export function mountCopperScene(container, { model = "tube", autoRotate = true 
   scene.environmentIntensity = 1.5;
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(0, 1.2, 5);
+  // Slightly above, like a product photo on a table; higher for the flat coil.
+  if (model === "coil") camera.position.set(0, 3.2, 4.2);
+  else camera.position.set(0, 1.2, 5);
 
-  const object = model === "coil" ? buildCoil() : buildTube();
+  const built = model === "coil" ? buildCoil(maxAniso) : buildTube(maxAniso);
+  const object = built.object;
+  built.caps.visible = caps;
   scene.add(object);
+  object.traverse((o) => {
+    if (o.isMesh) o.castShadow = true;
+  });
+
+  // Coil only: a soft contact shadow on an invisible floor, so it lies on a
+  // surface. A top light casts it and adds only a little light of its own.
+  // (The floor is one-sided, so it disappears when seen from below.)
+  const hasFloor = model === "coil";
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3());
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1),
+    new THREE.ShadowMaterial({ opacity: 0.16 }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = box.min.y - 0.001;
+  floor.scale.setScalar(Math.max(size.x, size.z) * 3);
+  floor.receiveShadow = true;
+  floor.visible = hasFloor;
+  scene.add(floor);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.5);
+  sun.position.set(0.6, 8, 1.2);
+  sun.castShadow = hasFloor;
+  sun.visible = hasFloor;
+  sun.shadow.mapSize.set(2048, 2048);
+  const half = Math.max(size.x, size.z) * 0.7;
+  Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 20 });
+  sun.shadow.radius = 6;
+  sun.shadow.bias = -0.0005;
+  scene.add(sun);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -319,7 +402,7 @@ export function mountCopperScene(container, { model = "tube", autoRotate = true 
 
   // Base distance frames the model in a landscape box. In a narrow (phone)
   // box, back off in proportion so the model's width still fits.
-  const BASE_DISTANCE = model === "coil" ? 5.9 : 6.6;
+  const BASE_DISTANCE = model === "coil" ? 4.9 : 6.6;
   // How far to back off on narrow (portrait) boxes; the long tube needs more.
   const NARROW_FIT = model === "coil" ? 1.2 : 1.75;
   const resize = () => {
@@ -356,6 +439,9 @@ export function mountCopperScene(container, { model = "tube", autoRotate = true 
   };
 
   return {
+    setCaps(on) {
+      built.caps.visible = on;
+    },
     zoomIn: () => zoomBy(0.75),
     zoomOut: () => zoomBy(1 / 0.75),
     setActive(next) {
@@ -377,6 +463,9 @@ export function mountCopperScene(container, { model = "tube", autoRotate = true 
           o.material.dispose();
         }
       });
+      floor.geometry.dispose();
+      floor.material.dispose();
+      sun.shadow.map?.dispose();
       envTexture.dispose();
       pmrem.dispose();
       renderer.dispose();
