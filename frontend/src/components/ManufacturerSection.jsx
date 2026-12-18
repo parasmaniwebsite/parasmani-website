@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
+import SupplyMap from "./supplyMap/SupplyMap";
 
 /**
  * Short factual block on the home page saying what Parasmani makes, where and
  * to what standards, with links to the product and industry pages (the
- * region pages are linked from the supply map right below it). It gives
+ * region pages are linked from the supply map in the same section). It gives
  * Google and AI tools plain text for "copper tube manufacturer in India".
  * Header styling follows the site's FAQ and section headers.
  */
@@ -41,6 +42,8 @@ export default function ManufacturerSection() {
             <Link to="/copper-tubes-export" className={LINK}>export</Link> to buyers abroad.
           </p>
         </div>
+
+        <SupplyMap />
       </div>
     </section>
   );

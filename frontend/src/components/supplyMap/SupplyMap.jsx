@@ -42,8 +42,9 @@ const useMedia = (query) => {
   return matches;
 };
 
-/* Homepage "Where we supply" section: an India map split into the six supply
-   zones, plus a list of the zones linking to their pages.
+/* Homepage "Where we supply" block, inside the "Made in India" section
+   (ManufacturerSection.jsx): an India map split into the six supply zones,
+   plus a list of the zones linking to their pages.
 
    Desktop: grey map; hovering a zone on the map or in the list colours it
    copper, and clicking either opens that zone's page.
@@ -79,16 +80,13 @@ const SupplyMap = () => {
   const clearHover = isTouch ? undefined : () => setActiveZone(null);
 
   return (
-    <section className="w-full bg-white py-15 md:py-24">
-      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-8 px-6 md:px-12 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0">
+    <div className="mt-10 border-t border-[#141C3A]/10 pt-10 md:mt-12 md:pt-12">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0">
         {/* Intro */}
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-          <span className="eyebrow-2 mb-1 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
+          <h3 className="eyebrow-2 mb-3 block font-albert uppercase tracking-[0.3em] text-[#C43A26]">
             Where We Supply
-          </span>
-          <h2 className="h2 mb-4 tracking-tight text-[#272727]">
-            Copper Supply Across India
-          </h2>
+          </h3>
           <p className="p2 font-albert leading-[1.7] text-[#4B5563] lg:mb-8">
             Direct from our Umbergaon factory to all 28 states and 8 union
             territories. Dispatch in 7 to 10 days.
@@ -119,6 +117,13 @@ const SupplyMap = () => {
 
             {/* Factory marker: Umbergaon, Gujarat */}
             <g pointerEvents="none">
+              <circle
+                cx={FACTORY_POINT.x}
+                cy={FACTORY_POINT.y}
+                r="7"
+                fill="#19234D"
+                className="animate-factory-pulse [transform-box:fill-box] [transform-origin:center]"
+              />
               <circle cx={FACTORY_POINT.x} cy={FACTORY_POINT.y} r="11" fill="#19234D" fillOpacity="0.15" />
               <circle cx={FACTORY_POINT.x} cy={FACTORY_POINT.y} r="5" fill="#19234D" stroke="#FFFFFF" strokeWidth="2" />
             </g>
@@ -201,7 +206,7 @@ const SupplyMap = () => {
           </li>
         </ul>
       </div>
-    </section>
+    </div>
   );
 };
 
