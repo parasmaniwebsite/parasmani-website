@@ -199,7 +199,7 @@ const placeCap = (cap, pos, dir) => {
 /* Straight tube: outer skin and end rings from a lathe profile with slightly
    softened cut edges, a dark copper bore, a dot-matrix print line, and caps.
    Lies flat on the ground along X. */
-export const buildTube = (maxAniso, { R = 0.29, r = 0.25, L = 6.4 } = {}) => {
+export const buildTube = (maxAniso, { R = 0.29, r = 0.25, L = 6.4, print: withPrint = true } = {}) => {
   // R outer radius, r inner (the viewer's default wall is exaggerated
   // slightly to read on screen), L length.
   const e = 0.006; // edge softening: real cut ends are never razor sharp
@@ -255,7 +255,13 @@ export const buildTube = (maxAniso, { R = 0.29, r = 0.25, L = 6.4 } = {}) => {
   );
 
   const tube = new THREE.Group();
-  tube.add(outer, bore, print, caps);
+  tube.add(outer, bore, caps);
+  if (withPrint) tube.add(print);
+  else {
+    print.geometry.dispose();
+    print.material.map?.dispose();
+    print.material.dispose();
+  }
   tube.rotation.z = Math.PI / 2;
   // Tilted so both the length and an open end read at first glance.
   const group = new THREE.Group();

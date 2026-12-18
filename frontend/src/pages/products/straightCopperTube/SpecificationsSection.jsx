@@ -268,12 +268,18 @@ export default function SpecificationsSection() {
             
             {/* TAB 1: OUTER DIAMETER VIEW */}
             {activeTab === 'od' && (
-              <div className="absolute inset-x-0 top-14 sm:top-24 bottom-0 flex items-end justify-center">
-                <img
-                  src={copperTube1}
-                  alt="Outer Diameter Pipe Preview"
-                  className="object-fill drop-shadow-md transition-[width] duration-150 ease-out h-full"
-                  style={{ width: dynamicOdWidth }}
+              <div className="absolute inset-x-0 top-12 sm:top-16 bottom-24 sm:bottom-28 px-4">
+                <SpecPreview3D
+                  mode="tubeOD"
+                  value={currentOD}
+                  fallback={
+                    <img
+                      src={copperTube1}
+                      alt="Outer Diameter Pipe Preview"
+                      className="object-fill drop-shadow-md h-full"
+                      style={{ width: dynamicOdWidth }}
+                    />
+                  }
                 />
               </div>
             )}
@@ -364,20 +370,23 @@ export default function SpecificationsSection() {
                 </svg>
                 }
               />
-              <p className="absolute top-3 sm:top-5 inset-x-0 text-center font-albert text-[11px] sm:text-[12px] text-[#7A7A7A]">
-                Wall shown to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
-              </p>
               </div>
             )}
 
             {/* TAB 3: STANDARD LENGTHS BUNDLE VIEW */}
             {activeTab === 'length' && (
-              <div className="absolute inset-x-0 top-14 sm:top-24 bottom-0 flex items-end justify-center">
-                <img
-                  src={copperTube3}
-                  alt="Standard Length Preview"
-                  className="object-fill drop-shadow-md transition-[height] duration-150 ease-out w-[16px] sm:w-[22px]"
-                  style={{ height: dynamicLengthHeight }}
+              <div className="absolute inset-x-0 top-12 sm:top-16 bottom-24 sm:bottom-28">
+                <SpecPreview3D
+                  mode="tubeLength"
+                  value={currentLength}
+                  fallback={
+                    <img
+                      src={copperTube3}
+                      alt="Standard Length Preview"
+                      className="object-fill drop-shadow-md w-[16px] sm:w-[22px]"
+                      style={{ height: dynamicLengthHeight }}
+                    />
+                  }
                 />
               </div>
             )}
@@ -461,6 +470,11 @@ export default function SpecificationsSection() {
               <span>
                 {activeTab === 'wall' ? `${limits.wall.min.toFixed(2)} mm` : activeTab === 'length' ? `${limits.length.min} mm` : `${limits.od.min} mm`}
               </span>
+              {activeTab === 'wall' && (
+                <span className="text-[11px] sm:text-[12px] text-center">
+                  to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
+                </span>
+              )}
               <span>
                 {activeTab === 'wall' ? `${limits.wall.max.toFixed(2)} mm` : activeTab === 'length' ? `${limits.length.max} mm` : `${limits.od.max} mm`}
               </span>

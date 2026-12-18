@@ -221,7 +221,9 @@ export default function SpecificationsSection() {
                             ? 'inset-0 justify-end items-center sm:items-end p-0'
                             : activeTab === 'length'
                                 ? 'inset-x-0 px-1 sm:px-2 top-9 sm:top-10 bottom-1 justify-center items-center'
-                                : 'inset-x-0 px-2 sm:px-4 top-10 sm:top-12 bottom-20 sm:bottom-24 justify-center items-center'
+                                : activeTab === 'wall'
+                                    ? 'inset-0' // close-up fills the panel edge to edge
+                                    : 'inset-x-0 px-2 sm:px-4 top-10 sm:top-12 bottom-20 sm:bottom-24 justify-center items-center'
                         }`}>
                         {activeTab === 'wall' ? (
                             <div className="w-full h-full relative">
@@ -307,9 +309,6 @@ export default function SpecificationsSection() {
                                 </svg>
                                 }
                             />
-                            <p className="absolute top-3 sm:top-5 inset-x-0 text-center font-albert text-[11px] sm:text-[12px] text-[#7A7A7A]">
-                                Wall shown to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
-                            </p>
                             </div>
                         ) : activeTab === 'od' ? (
                             <SpecPreview3D
@@ -469,6 +468,9 @@ export default function SpecificationsSection() {
                                 <div className="flex justify-between px-4 sm:px-6 text-xs sm:text-sm text-[#231F20]/70 font-light font-albert">
                                     <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors" onClick={() => setWallSliderVal(0)}>
                                         {limits.wall.min.toFixed(2)} mm
+                                    </span>
+                                    <span className="text-[11px] sm:text-[12px] text-[#7A7A7A] text-center">
+                                        to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
                                     </span>
                                     <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors" onClick={() => setWallSliderVal(100)}>
                                         {limits.wall.max.toFixed(2)} mm
