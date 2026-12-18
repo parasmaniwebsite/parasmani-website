@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
+import SpecPreview3D from '../../../components/product3d/SpecPreview3D';
 // Trimmed variants: the originals carry large transparent margins that make
 // object-contain letterbox the subject down to a fraction of the frame.
 import od from "../../../assets/products/copperFitting/specificationImg1Trim.webp";
@@ -9,6 +10,42 @@ import temper from "../../../assets/products/copperFitting/specificationImg3Trim
 
 export default function CFbyTheNumbers() {
   const [activeTab, setActiveTab] = useState('od');
+
+  // Size Range: fixed steps across the 6-130 mm range.
+  const SIZE_STEPS = [6.35, 9.52, 12.70, 19.05, 28.58, 54.10, 79.38, 130];
+  const [sizeIndex, setSizeIndex] = useState(2);
+  const sizeValue = SIZE_STEPS[sizeIndex];
+  const sizePct = (sizeIndex / (SIZE_STEPS.length - 1)) * 100;
+  const fmtMM = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+
+  // Wall Thickness: continuous 0.70-3.25 mm, drawn to scale on a 22.23 mm O.D.
+  const WALL = { min: 0.70, max: 3.25 };
+  const WALL_REF_OD = 22.23;
+  const [wallPct, setWallPct] = useState(20);
+  const currentWall = WALL.min + (wallPct / 100) * (WALL.max - WALL.min);
+
+  // Types Available: the one turned to the front of the turntable.
+  const TYPES = [
+    { id: 'elbow90', label: '90° Elbow' },
+    { id: 'elbow45', label: '45° Elbow' },
+    { id: 'coupling', label: 'Coupling' },
+    { id: 'reducer', label: 'Reducer' },
+    { id: 'tee', label: 'Equal Tee' },
+    { id: 'ubend', label: 'U Bend' },
+  ];
+  const [fittingType, setFittingType] = useState('elbow90');
+  const activeType = TYPES.find((t) => t.id === fittingType);
+
+  // Joining Method: tubes standing off the tee, or inserted and brazed.
+  const [inserted, setInserted] = useState(false);
+
+  const pillValue = {
+    od: `${fmtMM(sizeValue)} mm`,
+    wall: `${currentWall.toFixed(2)} mm`,
+    length: activeType.label,
+    temper: inserted ? 'Brazed joint' : 'Brazeable',
+  }[activeTab];
+  const pillUnit = { od: 'Size', wall: 'Wall', length: '', temper: '' }[activeTab];
 
   const specDetails = {
     od: {
@@ -93,14 +130,182 @@ export default function CFbyTheNumbers() {
           </div>
         </div>
 
-        {/* ================= RIGHT PREVIEW FRAME ================= */}
-        <div className="lg:col-span-7 w-full h-[300px] sm:h-[480px] lg:h-[600px] bg-[#F9F3EC] rounded-2xl border border-[#F2E5D9] overflow-hidden relative order-2">
-          <img
-            key={activeTab}
-            src={specDetails[activeTab].image}
-            alt={specDetails[activeTab].alt}
-            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ease-out select-none pointer-events-none ${specDetails[activeTab].imgClass}`}
-          />
+        {/* ================= RIGHT INTERACTIVE SCALE WORKBENCH ================= */}
+        <div className="lg:col-span-7 w-full h-[430px] sm:h-[540px] lg:h-[600px] bg-[#F9F3EC] rounded-2xl border border-[#F2E5D9] overflow-hidden p-4 sm:p-8 relative flex flex-col justify-between order-2">
+
+          {/* Header Metadata Display */}
+          <div className="w-full flex justify-between items-center relative z-10">
+            <span className="font-albert text-[11px] sm:text-[15px] tracking-wider text-[#373737] uppercase font-light">
+              Scale Preview
+            </span>
+            <div className="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full border border-[#C68344] text-[12px] sm:text-[16px] font-medium text-[#9C9C9C] bg-[#F9F3EC]/80 backdrop-blur-sm">
+              <span className="text-[#272727] font-light mr-1">{pillValue}</span>
+              {pillUnit && <span className="text-[#9C9C9C] font-light mr-1">{pillUnit}</span>}
+            </div>
+          </div>
+
+          {/* One persistent 3D scene for all four tabs: changing tab glides the
+              camera from one display to the next. Until the 3D is up (or
+              without WebGL) the tab's photo is the fallback. */}
+          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+            <SpecPreview3D
+              mode="fittings"
+              tab={activeTab}
+              values={{ size: sizeValue, wall: currentWall, type: fittingType, inserted }}
+              fallback={
+                <img
+                  src={specDetails[activeTab].image}
+                  alt={specDetails[activeTab].alt}
+                  className={`absolute inset-0 w-full h-full object-contain select-none pointer-events-none ${specDetails[activeTab].imgClass}`}
+                />
+              }
+            />
+          </div>
+
+          {/* SIZE RANGE: fixed steps */}
+          {activeTab === 'od' && (
+            <div className="w-full max-w-xl mx-auto px-1 pb-1 relative z-10 mt-auto flex flex-col">
+              <div className="relative w-full mb-5 px-4 sm:px-6 flex items-center select-none pt-4 h-6">
+                <div className="relative w-full h-full flex items-center">
+                  <div
+                    className="absolute bottom-full mb-7 pointer-events-none z-30 flex flex-col items-center transition-[left] duration-200"
+                    style={{ left: `${sizePct}%`, transform: 'translateX(-50%)' }}
+                  >
+                    <div className="bg-[#BC6C3D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                      {fmtMM(sizeValue)} mm
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
+                    </div>
+                  </div>
+                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-[#E9D6C5] rounded-full">
+                    <div className="h-full bg-[#BC6C3D] rounded-full transition-[width] duration-200" style={{ width: `${sizePct}%` }} />
+                  </div>
+                  <div
+                    className="absolute w-4 h-4 rounded-full border-[3px] bg-[#BC6C3D] border-[#FAF3EC] shadow-md transition-[left] duration-100 pointer-events-none z-20 top-1/2"
+                    style={{ left: `${sizePct}%`, transform: 'translate(-50%, -50%)' }}
+                  />
+                  <input
+                    type="range"
+                    min="0"
+                    max={SIZE_STEPS.length - 1}
+                    step="1"
+                    value={sizeIndex}
+                    onChange={(e) => setSizeIndex(parseInt(e.target.value, 10))}
+                    aria-label="Fitting size"
+                    className="w-full h-full opacity-0 cursor-pointer relative z-30"
+                  />
+                </div>
+              </div>
+              <div className="relative w-full h-4 px-4 sm:px-6 text-[10px] sm:text-xs font-light font-albert pb-1">
+                {SIZE_STEPS.map((step, idx) => {
+                  const pct = (idx / (SIZE_STEPS.length - 1)) * 100;
+                  return (
+                    <button
+                      key={step}
+                      type="button"
+                      onClick={() => setSizeIndex(idx)}
+                      style={{ left: `${pct}%`, transform: `translateX(-${pct}%)` }}
+                      className={`absolute top-0 transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${sizeIndex === idx ? 'text-[#BC6C3D] font-bold' : 'text-[#7A7A7A] font-normal'}`}
+                    >
+                      {fmtMM(step)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* WALL THICKNESS: continuous */}
+          {activeTab === 'wall' && (
+            <div className="w-full max-w-xl mx-auto px-1 pb-1 relative z-10 mt-auto flex flex-col">
+              <div className="relative w-full mb-5 pt-4 px-4 sm:px-6 flex items-center h-6">
+                <div className="relative w-full h-full flex items-center">
+                  <div
+                    className="absolute bottom-full mb-7 pointer-events-none z-30 flex flex-col items-center"
+                    style={{ left: `${wallPct}%`, transform: 'translateX(-50%)' }}
+                  >
+                    <div className="bg-[#BC6C3D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                      {currentWall.toFixed(2)} mm
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
+                    </div>
+                  </div>
+                  <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-[#E9D6C5] rounded-full">
+                    <div className="h-full bg-[#BC6C3D] rounded-full" style={{ width: `${wallPct}%` }} />
+                  </div>
+                  <div
+                    className="absolute w-4 h-4 rounded-full border-[3px] bg-[#BC6C3D] border-[#FAF3EC] shadow-md pointer-events-none z-20 top-1/2"
+                    style={{ left: `${wallPct}%`, transform: 'translate(-50%, -50%)' }}
+                  />
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={wallPct}
+                    onChange={(e) => setWallPct(Number(e.target.value))}
+                    aria-label="Wall thickness"
+                    className="w-full h-full opacity-0 cursor-pointer relative z-30"
+                  />
+                </div>
+              </div>
+              <div className="flex justify-between px-4 sm:px-6 text-xs sm:text-sm text-[#231F20]/70 font-light font-albert">
+                <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors whitespace-nowrap" onClick={() => setWallPct(0)}>
+                  {WALL.min.toFixed(2)} mm
+                </span>
+                <span className="text-[11px] sm:text-[12px] text-[#7A7A7A] text-center">
+                  to scale on {WALL_REF_OD.toFixed(2)} mm O.D.
+                </span>
+                <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors whitespace-nowrap" onClick={() => setWallPct(100)}>
+                  {WALL.max.toFixed(2)} mm
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* TYPES AVAILABLE: same control as the straight tube's temper toggle */}
+          {activeTab === 'length' && (
+            <div className="relative z-10 mt-auto w-full max-w-md mx-auto px-1 sm:px-2 pb-1">
+              <div className="bg-[#F6ECE3] p-2 sm:p-3 rounded-2xl grid grid-cols-3 gap-1">
+                {TYPES.map((t) => {
+                  const isActive = fittingType === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setFittingType(t.id)}
+                      aria-pressed={isActive}
+                      className={`py-2 px-1 rounded-xl text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-all duration-200 ${isActive
+                        ? "bg-white text-[#231F20] shadow-sm border border-[#C68344]"
+                        : "text-[#6E645E] hover:bg-white/40 border border-transparent"
+                        }`}
+                    >
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* JOINING METHOD: put the joint together, or take it apart */}
+          {activeTab === 'temper' && (
+            <div className="relative z-10 mt-auto mx-auto px-1 pb-1">
+              <div className="bg-[#F6ECE3] p-2 sm:p-3 rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => setInserted((v) => !v)}
+                  aria-pressed={inserted}
+                  className="min-w-[150px] flex flex-col items-center justify-center py-2 px-4 rounded-xl bg-white text-[#231F20] shadow-sm border border-[#C68344] transition-all duration-200"
+                >
+                  <span className="text-[14px] sm:text-[16px] font-normal px-3 py-1.5 sm:py-2 rounded-md mb-1 sm:mb-1.5 bg-[#C68344] text-white tracking-wider whitespace-nowrap">
+                    {inserted ? 'Take apart' : 'Insert'}
+                  </span>
+                  <span className="text-[11px] sm:text-[13px] font-medium sm:tracking-wide whitespace-nowrap">
+                    {inserted ? 'Brazed joint' : 'Slide in and braze'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
       </div>

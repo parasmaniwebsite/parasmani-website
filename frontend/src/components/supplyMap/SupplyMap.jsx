@@ -89,7 +89,7 @@ const SupplyMap = () => {
   const isTouch = useMedia(TOUCH_QUERY);
 
   const fillFor = (zoneId) => {
-    if (exportView && world) return "#FFFFFF"; // India in white on the copper world
+    if (exportView && world) return GREY; // India in grey on the copper world
     if (activeZone) return activeZone === zoneId ? COPPER : GREY;
     return isCompact ? ZONE_BY_ID[zoneId].tint : GREY;
   };

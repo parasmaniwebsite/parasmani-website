@@ -138,11 +138,11 @@ const FONT_5X7 = {
 const GLYPH_COLS = 6; // 5 dot columns + 1 gap column
 
 /* Length of `text` in dot columns. */
-const textCols = (text) => text.length * GLYPH_COLS - 1;
+export const textCols = (text) => text.length * GLYPH_COLS - 1;
 
 /* Draws `text` in dots with its top-left at the current origin, running
    along +x, `pitch` pixels between dot centres. */
-const drawDotText = (ctx, text, pitch) => {
+export const drawDotText = (ctx, text, pitch) => {
   ctx.fillStyle = INK;
   [...text].forEach((ch, i) => {
     const glyph = FONT_5X7[ch];
@@ -202,7 +202,7 @@ const drawPrintLine = (ctx, pitch) => {
   ctx.restore();
 };
 
-const printMaterial = (canvas, maxAniso) => {
+export const printMaterial = (canvas, maxAniso) => {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAniso;

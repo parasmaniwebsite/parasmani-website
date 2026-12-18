@@ -13,6 +13,8 @@ import { useEffect, useRef, useState } from "react";
    temper }) drive it,
    and changing tab eases the tube and camera to the new view.
    mode "coil": the same for the pancake coil's tabs (see coilScene.js).
+   mode "fittings": the same for the copper fittings' tabs (see
+   fittingsScene.js); values are { size, wall, type, inserted }.
    The canvas takes no pointer input. */
 const SpecPreview3D = ({ mode, value, refOD, hard = false, tab, values, fallback, className = "" }) => {
   const boxRef = useRef(null);
@@ -55,7 +57,11 @@ const SpecPreview3D = ({ mode, value, refOD, hard = false, tab, values, fallback
               ? import("./coilScene.js").then(({ mountCoilScene }) =>
                   mountCoilScene(box, { ...straightRef.current, animate: !reduceMotion }),
                 )
-              : import("./specScene.js").then(({ mountSpecScene }) =>
+              : mode === "fittings"
+                ? import("./fittingsScene.js").then(({ mountFittingsScene }) =>
+                    mountFittingsScene(box, { ...straightRef.current, animate: !reduceMotion }),
+                  )
+                : import("./specScene.js").then(({ mountSpecScene }) =>
                 mountSpecScene(box, { mode, value: valueRef.current, refOD, hard, animate: !reduceMotion }),
               );
         load
@@ -88,20 +94,19 @@ const SpecPreview3D = ({ mode, value, refOD, hard = false, tab, values, fallback
   }, [mode, refOD, hard]);
 
   // Slider changes reshape the model in place.
+  const persistent = mode === "straight" || mode === "coil" || mode === "fittings";
   useEffect(() => {
-    if (mode === "straight" || mode === "coil") return;
+    if (persistent) return;
     valueRef.current = value;
     sceneRef.current?.update(value);
-  }, [mode, value]);
-  const od = values?.od;
-  const wall = values?.wall;
-  const length = values?.length;
-  const temper = values?.temper;
+  }, [persistent, value]);
+  // values is a new object each render; compare it by content.
+  const valuesKey = JSON.stringify(values ?? {});
   useEffect(() => {
-    if (mode !== "straight" && mode !== "coil") return;
-    straightRef.current = { tab, values: { od, wall, length, temper } };
+    if (!persistent) return;
+    straightRef.current = { tab, values: JSON.parse(valuesKey) };
     sceneRef.current?.update(straightRef.current);
-  }, [mode, tab, od, wall, length, temper]);
+  }, [persistent, tab, valuesKey]);
 
   return (
     <div className={`relative h-full w-full ${className}`}>
