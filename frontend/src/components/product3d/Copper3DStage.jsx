@@ -13,9 +13,9 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
   const boxRef = useRef(null);
   const sceneRef = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | ready | failed
-  // Yellow end caps: on for the coil (as shipped in the photo), off for the
-  // straight tube so the open bore shows first.
-  const [caps, setCaps] = useState(model === "coil");
+  // Yellow end caps: on by default for both, as the tubes are shipped; the
+  // toggle takes them off to show the open bore.
+  const [caps, setCaps] = useState(true);
   const capsRef = useRef(caps);
   const onReadyRef = useRef(onReady);
   const onFailRef = useRef(onFail);

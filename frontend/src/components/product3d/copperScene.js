@@ -25,6 +25,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
    tinted with, so it is set near the highlight value; the scene's tone
    mapping is Neutral, which keeps that hue instead of pushing it orange. */
 const COPPER = "#EFB08F";
+// The straight (hard drawn) tube reads a touch richer in the photos.
+const COPPER_TUBE = "#F7AC84";
 const BORE = "#3A170B"; // inside of the tube: copper in shadow, very dark
 const CAP_YELLOW = "#F4C20D"; // yellow plastic end caps, as on the coil photo
 // Where round the coil tube the print band sits (0-1 of the canvas height);
@@ -80,13 +82,13 @@ const tintFrom = (roughTex) => {
   return tex;
 };
 
-const copperMaterial = (acrossV, maxAniso) => {
+const copperMaterial = (acrossV, maxAniso, color = COPPER) => {
   const roughnessMap = drawnLinesTexture(acrossV);
   const map = tintFrom(roughnessMap);
   roughnessMap.anisotropy = maxAniso;
   map.anisotropy = maxAniso;
   return new THREE.MeshStandardMaterial({
-    color: COPPER,
+    color,
     metalness: 1,
     roughness: 0.36, // scaled by the map to roughly 0.13-0.27
     roughnessMap,
@@ -212,7 +214,7 @@ const buildTube = (maxAniso) => {
     new THREE.Vector2(r + e, L / 2),
     new THREE.Vector2(r, L / 2 - e),
   ];
-  const outer = new THREE.Mesh(new THREE.LatheGeometry(outerPts, 160), copperMaterial(false, maxAniso));
+  const outer = new THREE.Mesh(new THREE.LatheGeometry(outerPts, 160), copperMaterial(false, maxAniso, COPPER_TUBE));
   outer.material.side = THREE.DoubleSide;
   // Inside: still copper, but in shadow, so a deep dark copper.
   const bore = new THREE.Mesh(
@@ -361,10 +363,9 @@ export function mountCopperScene(
     if (o.isMesh) o.castShadow = true;
   });
 
-  // Coil only: a soft contact shadow on an invisible floor, so it lies on a
-  // surface. A top light casts it and adds only a little light of its own.
-  // (The floor is one-sided, so it disappears when seen from below.)
-  const hasFloor = model === "coil";
+  // Floor shadow: off for both. The coil turns freely in every direction
+  // (see below), so a fixed floor would cut through it.
+  const hasFloor = false;
   const box = new THREE.Box3().setFromObject(object);
   const size = box.getSize(new THREE.Vector3());
   const floor = new THREE.Mesh(
@@ -380,7 +381,7 @@ export function mountCopperScene(
   const sun = new THREE.DirectionalLight(0xffffff, 0.5);
   sun.position.set(0.6, 8, 1.2);
   sun.castShadow = hasFloor;
-  sun.visible = hasFloor;
+  sun.visible = model === "coil"; // a little top light on the coil
   sun.shadow.mapSize.set(2048, 2048);
   const half = Math.max(size.x, size.z) * 0.7;
   Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 20 });
@@ -402,6 +403,72 @@ export function mountCopperScene(
   controls.addEventListener("start", () => {
     controls.autoRotate = false;
   });
+
+  /* Coil: a pancake coil is round, so orbiting around it sideways looks like
+     nothing moves, and the orbit's up/down tilt stops at the poles. Instead
+     the coil itself turns: drag rotates it about the screen's axes with no
+     limit, and keeps a little momentum. Until touched it stands tilted
+     towards the viewer and turns on a vertical turntable, so its face shows
+     the whole way round and it never goes edge-on. */
+  const freeSpin = model === "coil";
+  let spin = autoRotate && freeSpin;
+  const vel = { x: 0, y: 0 };
+  const AUTO_AXIS = new THREE.Vector3(0, 1, 0);
+  // Tilt kept under the camera's own 37 degree angle, so the far side of the
+  // turn still shows the face rather than the edge.
+  if (freeSpin) object.rotation.x = 0.3;
+  const qStep = new THREE.Quaternion();
+  const AXIS_X = new THREE.Vector3(1, 0, 0);
+  const AXIS_Y = new THREE.Vector3(0, 1, 0);
+  const turn = (dx, dy) => {
+    // Screen axes in world space, so a drag turns the coil the way the
+    // pointer moves whatever the camera angle.
+    const right = AXIS_X.clone().applyQuaternion(camera.quaternion);
+    const up = AXIS_Y.clone().applyQuaternion(camera.quaternion);
+    object.quaternion.premultiply(qStep.setFromAxisAngle(up, dx));
+    object.quaternion.premultiply(qStep.setFromAxisAngle(right, dy));
+  };
+  let dragging = null;
+  const onDown = (e) => {
+    dragging = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    renderer.domElement.setPointerCapture(e.pointerId);
+    spin = false;
+    vel.x = 0;
+    vel.y = 0;
+  };
+  const onMove = (e) => {
+    if (!dragging || e.pointerId !== dragging.id) return;
+    const k = 0.008;
+    vel.x = (e.clientX - dragging.x) * k;
+    vel.y = (e.clientY - dragging.y) * k;
+    turn(vel.x, vel.y);
+    dragging.x = e.clientX;
+    dragging.y = e.clientY;
+  };
+  const onUp = (e) => {
+    if (!dragging || e.pointerId !== dragging.id) return;
+    dragging = null;
+  };
+  if (freeSpin) {
+    controls.enableRotate = false;
+    controls.autoRotate = false;
+    renderer.domElement.style.touchAction = "none";
+    renderer.domElement.style.cursor = "grab";
+    renderer.domElement.addEventListener("pointerdown", onDown);
+    renderer.domElement.addEventListener("pointermove", onMove);
+    renderer.domElement.addEventListener("pointerup", onUp);
+    renderer.domElement.addEventListener("pointercancel", onUp);
+  }
+  const stepSpin = () => {
+    if (!freeSpin) return;
+    if (spin) {
+      object.quaternion.premultiply(qStep.setFromAxisAngle(AUTO_AXIS, 0.006));
+    } else if (!dragging && (Math.abs(vel.x) > 1e-4 || Math.abs(vel.y) > 1e-4)) {
+      turn(vel.x, vel.y); // momentum after release
+      vel.x *= 0.92;
+      vel.y *= 0.92;
+    }
+  };
 
   // Base distance frames the model in a landscape box. In a narrow (phone)
   // box, back off in proportion so the model's width still fits.
@@ -425,6 +492,7 @@ export function mountCopperScene(
   const loop = () => {
     if (!active) return;
     controls.update();
+    stepSpin();
     renderer.render(scene, camera);
     frame = requestAnimationFrame(loop);
   };
@@ -439,6 +507,7 @@ export function mountCopperScene(
     );
     camera.position.setLength(len);
     controls.autoRotate = false;
+    spin = false;
   };
 
   return {
@@ -458,6 +527,10 @@ export function mountCopperScene(
       cancelAnimationFrame(frame);
       ro.disconnect();
       controls.dispose();
+      renderer.domElement.removeEventListener("pointerdown", onDown);
+      renderer.domElement.removeEventListener("pointermove", onMove);
+      renderer.domElement.removeEventListener("pointerup", onUp);
+      renderer.domElement.removeEventListener("pointercancel", onUp);
       object.traverse((o) => {
         if (o.isMesh) {
           o.geometry.dispose();

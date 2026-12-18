@@ -30,11 +30,11 @@ export default function ManufacturerSection() {
             <Link to="/pancake-copper-coil" className={LINK}>pancake copper coils</Link> and{" "}
             <Link to="/copper-fittings" className={LINK}>copper fittings</Link> at its own plant in
             GIDC Umbergaon, Gujarat, with copper tube manufacturing expertise since 1989. Tubes are
-            made from 6 mm to 130 mm OD and 0.70 mm to 3.25 mm wall, under BIS licence to IS 10773
-            and certified to ISO 9001, ISO 14001 and ISO 45001.
+            made from 6 mm to 130 mm OD and 0.70 mm to 3.25 mm wall.
           </p>
           <p>
-            Our tubes go into{" "}
+            Production runs under BIS licence to IS 10773 and is certified to ISO 9001, ISO 14001
+            and ISO 45001. Our tubes go into{" "}
             <Link to="/hvac-refrigeration" className={LINK}>HVAC and refrigeration</Link>,{" "}
             <Link to="/medical-gas" className={LINK}>medical gas pipelines</Link>,{" "}
             <Link to="/plumbing-water-supply" className={LINK}>plumbing</Link> and industrial
