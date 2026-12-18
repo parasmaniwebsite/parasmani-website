@@ -357,49 +357,253 @@ const sizeScale = (mm) => {
 
 const WALL_REF_OD = 22.23; // the wall view is drawn to scale on this O.D.
 
-/* ---------- The full set, for the hero's "View in 3D" viewer ----------
-   All six types in a loose row, as on the hero photo: coupling, 90° elbow,
-   45° elbow, U bend, reducer and tee, every one for the same tube size and
-   each turned a little so its shape and print read. Built to `width` scene
-   units wide and centred on the origin. Returns { object, caps } as the
-   viewer expects (fittings ship without caps, so caps is empty). */
-const SET = [
-  // [type, rotation z, rotation y]
-  ["coupling", Math.PI / 2, 0.35],
-  ["elbow90", 0, -0.35],
-  ["elbow45", 0.2, 0.3],
-  ["ubend", -Math.PI / 2, 0],
-  ["reducer", -Math.PI / 2, 0.3],
-  ["tee", 0.35, -0.4],
-];
-export const buildFittingsSet = (maxAniso, { width = 6.2 } = {}) => {
+/* Materials shared by every fitting. The bore is copper in shadow: in a
+   short socket it is seen at a steep angle, where a metal mirrors the bright
+   room almost white, so its reflections are turned well down to keep it the
+   deep copper of the straight tube's bore. */
+const fittingMats = (maxAniso) => {
   const mats = {
     copper: copperMaterial(true, maxAniso, COPPER_TUBE),
     ring: copperMaterial(false, maxAniso, COPPER_TUBE),
-    bore: new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.5, side: THREE.BackSide }),
+    bore: new THREE.MeshStandardMaterial({
+      color: BORE,
+      metalness: 1,
+      roughness: 0.55,
+      envMapIntensity: 0.32,
+      side: THREE.BackSide,
+    }),
   };
   mats.ring.side = THREE.DoubleSide;
-  const row = new THREE.Group();
-  const GAP = 0.7;
-  let x = 0;
-  SET.forEach(([type, rz, ry]) => {
-    const f = buildFitting(type, mats, maxAniso).group;
-    f.rotation.set(0, ry, rz);
+  return mats;
+};
+
+/* ---------- Hero "View in 3D" viewer ----------
+   All six types in one straight line, seen from the front. The chosen one
+   sits in the middle, full size, and turns slowly; drag turns it any way,
+   all the way round. The rest stand small at either side, upright. */
+export const FITTING_TYPES = TYPES;
+const REST = {
+  // Upright, prints to the front, as on the hero photo.
+  coupling: Math.PI / 2,
+  elbow90: 0,
+  elbow45: 0,
+  ubend: -Math.PI / 2,
+  reducer: -Math.PI / 2,
+  tee: 0,
+};
+const SMALL_SIZE = 0.5;
+const LINE_GAP = 0.32;
+
+export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = true } = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, Math.max(1.5, window.devicePixelRatio)));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const canvas = renderer.domElement;
+  canvas.style.display = "block";
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
+  canvas.style.touchAction = "none";
+  canvas.style.cursor = "grab";
+  container.appendChild(canvas);
+
+  const finish = FINISHES.hard;
+  const scene = new THREE.Scene();
+  const envTexture = finishEnvironment(renderer, finish);
+  scene.environment = envTexture;
+  scene.environmentIntensity = finish.envIntensity;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 100);
+
+  const mats = fittingMats(maxAniso);
+  const items = TYPES.map((t) => {
+    const f = buildFitting(t, mats, maxAniso).group;
+    f.rotation.z = REST[t];
     const turned = new THREE.Group();
     turned.add(f);
     const { wrap, size } = centred(turned);
-    wrap.position.x = x + size.x / 2;
-    row.add(wrap);
-    x += size.x + GAP;
+    wrap.scale.setScalar(1 / Math.max(size.x, size.y)); // 1 unit across, front on
+    const spin = new THREE.Group(); // the visitor's turn of this piece
+    spin.add(wrap);
+    const slot = new THREE.Group(); // place and size in the line
+    slot.add(spin);
+    scene.add(slot);
+    return { type: t, slot, spin, size: SMALL_SIZE, x: 0 };
   });
-  x -= GAP;
-  row.children.forEach((c) => (c.position.x -= x / 2));
-  row.scale.setScalar(width / x);
-  const object = new THREE.Group();
-  object.add(row);
-  applyFinish(object, FINISHES.hard);
-  return { object, caps: new THREE.Group() };
-};
+  applyFinish(scene, finish);
+
+  let chosen = Math.max(0, TYPES.indexOf(type));
+  let spinning = autoRotate;
+  const vel = { x: 0, y: 0 };
+  let zoom = 1;
+
+  /* Line: the chosen piece at x = 0, the others either side, edge to edge
+     with a small gap, as they grow and shrink. */
+  const layout = () => {
+    const c = items[chosen];
+    c.x = 0;
+    for (let i = chosen + 1; i < items.length; i += 1) {
+      items[i].x = items[i - 1].x + (items[i - 1].size + items[i].size) / 2 + LINE_GAP;
+    }
+    for (let i = chosen - 1; i >= 0; i -= 1) {
+      items[i].x = items[i + 1].x - (items[i + 1].size + items[i].size) / 2 - LINE_GAP;
+    }
+  };
+  let lineX = 0; // the line slides so the chosen piece comes to the middle
+  layout();
+  items.forEach((it, i) => {
+    it.size = i === chosen ? 1 : SMALL_SIZE;
+  });
+  layout();
+
+  /* Camera: straight on, a touch above. Wide screens fit the whole line,
+     narrow ones the chosen piece and its neighbours. Bottom px are kept for
+     the picker. */
+  const view = { w: 1, h: 1 };
+  const DIR = new THREE.Vector3(0, 0.16, 1).normalize();
+  const place = () => {
+    const bottom = view.w < 640 ? 150 : 104;
+    const bh = Math.max(1, view.h - bottom);
+    camera.aspect = view.w / bh;
+    camera.setViewOffset(view.w, bh, 0, 0, view.w, view.h);
+    camera.updateProjectionMatrix();
+    const all = 1 + 5 * SMALL_SIZE + 5 * LINE_GAP + 2 * SMALL_SIZE;
+    const width = camera.aspect >= 1.1 ? all : 1 + 2 * (SMALL_SIZE + LINE_GAP) + 0.2;
+    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
+    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
+    const dist = Math.max((width / 2) / Math.tan(hHalf), 1.25 / Math.tan(vHalf)) * zoom;
+    camera.position.copy(DIR).multiplyScalar(dist);
+    camera.lookAt(0, 0, 0);
+  };
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = container;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    view.w = w;
+    view.h = h;
+    place();
+  };
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(container);
+
+  /* Drag turns the chosen piece about the screen's axes, with a little
+     momentum; it stops the slow turn for good. */
+  const qStep = new THREE.Quaternion();
+  const AX = new THREE.Vector3(1, 0, 0);
+  const AY = new THREE.Vector3(0, 1, 0);
+  const turn = (dx, dy) => {
+    const q = items[chosen].spin.quaternion;
+    q.premultiply(qStep.setFromAxisAngle(AY, dx));
+    q.premultiply(qStep.setFromAxisAngle(AX, dy));
+  };
+  let dragging = null;
+  const onDown = (e) => {
+    dragging = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor = "grabbing";
+    spinning = false;
+    vel.x = 0;
+    vel.y = 0;
+  };
+  const onMove = (e) => {
+    if (!dragging || e.pointerId !== dragging.id) return;
+    vel.x = (e.clientX - dragging.x) * 0.009;
+    vel.y = (e.clientY - dragging.y) * 0.009;
+    turn(vel.x, vel.y);
+    dragging.x = e.clientX;
+    dragging.y = e.clientY;
+  };
+  const onUp = (e) => {
+    if (!dragging || e.pointerId !== dragging.id) return;
+    dragging = null;
+    canvas.style.cursor = "grab";
+  };
+  canvas.addEventListener("pointerdown", onDown);
+  canvas.addEventListener("pointermove", onMove);
+  canvas.addEventListener("pointerup", onUp);
+  canvas.addEventListener("pointercancel", onUp);
+
+  const IDENTITY = new THREE.Quaternion();
+  const clock = new THREE.Clock();
+  let active = true;
+  let frame = 0;
+  const loop = () => {
+    if (!active) return;
+    const dt = Math.min(0.25, clock.getDelta());
+    const k = Math.min(1, dt * 6);
+    items.forEach((it, i) => {
+      const want = i === chosen ? 1 : SMALL_SIZE;
+      it.size += (want - it.size) * k;
+      // Pieces not chosen settle back upright.
+      if (i !== chosen) it.spin.quaternion.slerp(IDENTITY, k);
+    });
+    layout();
+    lineX += (0 - lineX) * k;
+    items.forEach((it) => {
+      it.slot.position.set(it.x + lineX, 0, 0);
+      it.slot.scale.setScalar(it.size);
+    });
+    if (spinning) items[chosen].spin.quaternion.premultiply(qStep.setFromAxisAngle(AY, dt * 0.45));
+    else if (!dragging && (Math.abs(vel.x) > 1e-4 || Math.abs(vel.y) > 1e-4)) {
+      turn(vel.x, vel.y);
+      vel.x *= 0.92;
+      vel.y *= 0.92;
+    }
+    renderer.render(scene, camera);
+    frame = requestAnimationFrame(loop);
+  };
+  loop();
+
+  return {
+    select(next) {
+      const i = TYPES.indexOf(next);
+      if (i < 0 || i === chosen) return;
+      // Keep the line still on screen while its centre moves to the new one.
+      lineX = items[i].x + lineX;
+      chosen = i;
+      spinning = autoRotate;
+      vel.x = 0;
+      vel.y = 0;
+    },
+    setCaps() {},
+    zoomIn() {
+      zoom = Math.max(0.45, zoom * 0.8);
+      place();
+    },
+    zoomOut() {
+      zoom = Math.min(2.2, zoom / 0.8);
+      place();
+    },
+    setActive(next) {
+      if (next === active) return;
+      active = next;
+      if (active) {
+        clock.getDelta();
+        loop();
+      } else cancelAnimationFrame(frame);
+    },
+    dispose() {
+      active = false;
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
+      canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("pointercancel", onUp);
+      scene.traverse((o) => {
+        if (!o.geometry) return;
+        o.geometry.dispose();
+        o.material.map?.dispose();
+        o.material.roughnessMap?.dispose();
+        o.material.dispose();
+      });
+      envTexture.dispose();
+      renderer.dispose();
+      canvas.remove();
+    },
+  };
+}
 
 export function mountFittingsScene(container, { tab = "od", values = {}, animate = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -421,17 +625,14 @@ export function mountFittingsScene(container, { tab = "od", values = {}, animate
   scene.environmentIntensity = finish.envIntensity;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 200);
 
-  const mats = {
-    copper: copperMaterial(true, maxAniso, COPPER_TUBE),
-    ring: copperMaterial(false, maxAniso, COPPER_TUBE),
-    bore: new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.5, side: THREE.BackSide }),
-  };
-  mats.ring.side = THREE.DoubleSide;
-  // Silver brazing alloy: a pale, slightly warm metal.
+  const mats = fittingMats(maxAniso);
+  // Silver brazing alloy: a soft, warm silver, a little less bright than
+  // the copper so it reads as metal rather than a cream band.
   const alloyMat = new THREE.MeshStandardMaterial({
-    color: "#CDBFA8",
+    color: "#BBAE98",
     metalness: 1,
-    roughness: 0.3,
+    roughness: 0.42,
+    envMapIntensity: 0.8,
     side: THREE.DoubleSide,
   });
 

@@ -9,8 +9,17 @@ import Watermark from "./Watermark";
    stage is off screen. `onReady` fires once the first frames are drawn, so a
    caller can cross-fade from a photo without a blank moment.
 
-   model: "tube" | "coil" | "fittings" (all six fitting types in a row, no
-   end caps toggle); distanceScale < 1 frames the model larger. */
+   model: "tube" | "coil" | "fittings" (all six fitting types in a line, the
+   chosen one large in the middle, picked below; no end caps toggle);
+   distanceScale < 1 frames the model larger. */
+const FITTINGS = [
+  ["elbow90", "90° Elbow"],
+  ["elbow45", "45° Elbow"],
+  ["coupling", "Coupling"],
+  ["reducer", "Reducer"],
+  ["tee", "Equal Tee"],
+  ["ubend", "U Bend"],
+];
 const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = true, distanceScale = 1 }) => {
   const boxRef = useRef(null);
   const sceneRef = useRef(null);
@@ -18,6 +27,11 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
   // Yellow end caps: on by default for both, as the tubes are shipped; the
   // toggle takes them off to show the open bore.
   const [caps, setCaps] = useState(true);
+  const [fitting, setFitting] = useState(FITTINGS[0][0]);
+  const pickFitting = (id) => {
+    setFitting(id);
+    sceneRef.current?.select?.(id);
+  };
   const capsRef = useRef(caps);
   const onReadyRef = useRef(onReady);
   const onFailRef = useRef(onFail);
@@ -47,16 +61,21 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
     let cancelled = false;
     let raf = 0;
 
-    Promise.all([import("./copperScene.js"), model === "fittings" ? import("./fittingsScene.js") : null])
-      .then(([{ mountCopperScene }, fittings]) => {
+    const loader =
+      model === "fittings"
+        ? import("./fittingsScene.js").then(({ mountFittingsViewer }) => (opts) =>
+            mountFittingsViewer(el, { type: FITTINGS[0][0], autoRotate: opts.autoRotate }),
+          )
+        : import("./copperScene.js").then(({ mountCopperScene }) => (opts) => mountCopperScene(el, opts));
+    loader
+      .then((mount) => {
         if (cancelled) return;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        scene = mountCopperScene(el, {
+        scene = mount({
           model,
           autoRotate: !reduceMotion,
           caps: capsRef.current,
           distanceScale,
-          build: fittings?.buildFittingsSet,
         });
         sceneRef.current = scene;
         // Pause rendering while off screen.
@@ -117,7 +136,28 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
           </button>
           )}
 
-          <div className="absolute bottom-4 right-4 flex gap-2">
+          {model === "fittings" && (
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-xl">
+              <div className="bg-[#F6ECE3] p-2 sm:p-3 rounded-2xl grid grid-cols-3 md:grid-cols-6 gap-1">
+                {FITTINGS.map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => pickFitting(id)}
+                    aria-pressed={fitting === id}
+                    className={`py-2 px-1 rounded-xl font-albert text-[12px] sm:text-[13px] font-medium whitespace-nowrap transition-all duration-200 ${fitting === id
+                      ? "bg-white text-[#231F20] shadow-sm border border-[#C68344]"
+                      : "text-[#6E645E] hover:bg-white/40 border border-transparent"
+                      }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className={`absolute right-4 flex gap-2 ${model === "fittings" ? "bottom-[150px] md:bottom-[104px]" : "bottom-4"}`}>
             {[
               ["−", "Zoom out", "out"],
               ["+", "Zoom in", "in"],
