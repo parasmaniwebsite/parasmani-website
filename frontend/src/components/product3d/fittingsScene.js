@@ -110,7 +110,7 @@ const profile = (knots) => (s) => {
 /* Skin of radius rOf(s) round the line from s0 to s1. The line lies in the
    XY plane, so the frame round it is fixed: v = 0.25 always faces +Z. UVs
    run U along and V round, as TubeGeometry's do, and the winding matches it. */
-const sweep = (path, s0, s1, rOf, radial, density = 30) => {
+const sweep = (path, s0, s1, rOf, radial, density = 30, floor = null) => {
   const tubular = Math.max(2, Math.ceil((s1 - s0) * density));
   const pos = new Float32Array((tubular + 1) * (radial + 1) * 3);
   const nor = new Float32Array(pos.length);
@@ -135,6 +135,8 @@ const sweep = (path, s0, s1, rOf, radial, density = 30) => {
       pos[k * 3] = x + dx * r;
       pos[k * 3 + 1] = y + dy * r;
       pos[k * 3 + 2] = dz * r;
+      // floor(z): lowest y allowed at this z (a branch seated on its run).
+      if (floor) pos[k * 3 + 1] = Math.max(pos[k * 3 + 1], floor(pos[k * 3 + 2]));
       // A tapering skin leans its normal back along the line.
       const nx = dx - tx * dr;
       const ny = dy - ty * dr;
@@ -191,10 +193,16 @@ const printBand = (path, s, r, turn, maxAniso) => {
 
 /* One swept piece of a fitting: outside, bore, and a flat ring at each open
    end. Returns the mouths (open socket ends) in the piece's frame. */
-const piece = (mats, path, outer, inner, { openStart = true, openEnd = true, radial = 96 } = {}) => {
+const piece = (
+  mats,
+  path,
+  outer,
+  inner,
+  { openStart = true, openEnd = true, radial = 96, floorOuter = null, floorInner = null } = {},
+) => {
   const group = new THREE.Group();
-  group.add(new THREE.Mesh(sweep(path, 0, path.length, outer, radial), mats.copper));
-  group.add(new THREE.Mesh(sweep(path, 0, path.length, inner, radial), mats.bore));
+  group.add(new THREE.Mesh(sweep(path, 0, path.length, outer, radial, 30, floorOuter), mats.copper));
+  group.add(new THREE.Mesh(sweep(path, 0, path.length, inner, radial, 30, floorInner), mats.bore));
   const mouths = [];
   const mouth = (s, sign) => {
     const { x, y, h } = path.at(s);
@@ -315,7 +323,9 @@ const buildFitting = (type, mats, maxAniso) => {
       [D * 0.5, RS],
       [2 * half - D * 0.5, RS],
     ]);
-    const y0 = 0.8;
+    // The branch starts at the run's axis and is seated on the run: its skin
+    // and bore stop on the run's outside and bore, the saddle of a real tee.
+    const y0 = 0;
     const Lb = 1.2 - y0 + D;
     const branch = new PlanarPath(0, y0, Math.PI / 2).line(Lb);
     const outer = profile([
@@ -331,7 +341,8 @@ const buildFitting = (type, mats, maxAniso) => {
       [Lb - D + 0.04, 1],
       [Lb, 1],
     ]);
-    add(branch, outer, inner, { openStart: false }, [[Lb - D * 0.5, RS]]);
+    const seat = (r) => (z) => Math.sqrt(Math.max(0, r * r - z * z)) * 0.998;
+    add(branch, outer, inner, { openStart: false, floorOuter: seat(RB), floorInner: seat(RI) }, [[Lb - D * 0.5, RS]]);
   }
   return { group, mouths };
 };
