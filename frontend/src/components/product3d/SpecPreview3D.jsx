@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Watermark from "./Watermark";
 
 /* 3D scale preview for the product spec panels (see specScene.js).
    three.js loads only once the panel comes near the viewport. `fallback`
@@ -112,6 +113,7 @@ const SpecPreview3D = ({ mode, value, refOD, hard = false, tab, values, fallback
           {fallback}
         </div>
       )}
+      {status === "ready" && <Watermark />}
       <div
         ref={boxRef}
         aria-hidden="true"

@@ -83,6 +83,21 @@ const tintFrom = (roughTex) => {
   return tex;
 };
 
+/* Camera position `k` of the way through a view change: the viewing
+   direction turns and the distance eases on a log scale, so the camera
+   orbits and zooms rather than cutting straight through the model. */
+export const orbitCamera = (fromPos, fromTarget, toPos, toTarget, target, k) => {
+  const d0 = fromPos.clone().sub(fromTarget);
+  const d1 = toPos.clone().sub(toTarget);
+  const l0 = Math.max(1e-6, d0.length());
+  const l1 = Math.max(1e-6, d1.length());
+  d0.divideScalar(l0);
+  d1.divideScalar(l1);
+  const turn = new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(d0, d1), k);
+  const dist = Math.exp(THREE.MathUtils.lerp(Math.log(l0), Math.log(l1), k));
+  return target.clone().addScaledVector(d0.applyQuaternion(turn), dist);
+};
+
 export const copperMaterial = (acrossV, maxAniso, color = COPPER) => {
   const roughnessMap = drawnLinesTexture(acrossV);
   const map = tintFrom(roughnessMap);
@@ -419,7 +434,7 @@ export const buildCoil = (
 
   const group = new THREE.Group();
   group.add(mesh, ...prints, caps);
-  return { object: group, caps, curve, tubeRadius };
+  return { object: group, caps, curve, tubeRadius, mesh, prints, radial };
 };
 
 /* ---------- Bendable tube ----------

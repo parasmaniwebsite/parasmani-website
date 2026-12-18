@@ -18,7 +18,7 @@
  * Imported only through a dynamic import() in SpecPreview3D.jsx.
  */
 import * as THREE from "three";
-import { FINISHES, applyFinish, buildBentTube, buildTube, finishEnvironment } from "./copperScene.js";
+import { FINISHES, applyFinish, buildBentTube, buildTube, finishEnvironment, orbitCamera } from "./copperScene.js";
 import {
   LENGTH,
   LYING_R,
@@ -326,7 +326,7 @@ export function mountStraightScene(container, { tab = "od", values, animate = tr
     currentBend = THREE.MathUtils.lerp(from.bend, pose.bend, k);
     built.setBend?.(currentBend);
     setPersonOpacity(currentPerson);
-    const camPos = from.camPos.clone().lerp(cameraFor(pose, currentBand), k);
+    const camPos = orbitCamera(from.camPos, from.target, cameraFor(pose, currentBand), pose.target, currentTarget, k);
     setCamera(camPos, currentTarget, currentBand);
     if (t >= 1) {
       from = null;
@@ -405,7 +405,7 @@ export function mountStraightScene(container, { tab = "od", values, animate = tr
   ro.observe(container);
   const loop = () => {
     if (!active) return;
-    const dt = Math.min(0.05, clock.getDelta());
+    const dt = Math.min(0.25, clock.getDelta());
     if (pending) {
       apply(pending);
       pending = null;

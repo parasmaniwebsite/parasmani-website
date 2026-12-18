@@ -12,9 +12,10 @@
  *            bent into a tight U by hand, and back, on a loop: soft annealed
  *            tube bends freely.
  *
- * While morphing, a light stand-in coil (no print, one shared material) is
- * rebuilt each frame; once settled the full coil with print, caps and the
- * tab's extras (cut-end wall, pulled-out end) takes its place.
+ * The coil that morphs is the new tab's own coil, so its copper never changes
+ * look: only its tube is reshaped each frame. Its print fades in once it has
+ * landed while the old print fades out at the start; the yellow end caps
+ * shrink away into the wall close-up and grow back out of it.
  *
  * Imported only through a dynamic import() in SpecPreview3D.jsx.
  */
@@ -27,6 +28,7 @@ import {
   buildCoil,
   copperMaterial,
   finishEnvironment,
+  orbitCamera,
   placeCap,
 } from "./copperScene.js";
 import {
@@ -191,32 +193,6 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
   const holder = new THREE.Group();
   scene.add(holder);
 
-  /* ---------- Light stand-in, for morphing ---------- */
-  const liteGroup = new THREE.Group();
-  const liteMesh = new THREE.Mesh(new THREE.BufferGeometry(), copperMaterial(true, maxAniso));
-  liteMesh.material.side = THREE.DoubleSide;
-  const liteCapA = buildCap(1);
-  const liteCapB = buildCap(1);
-  liteGroup.add(liteMesh, liteCapA, liteCapB);
-  if (finish) applyFinish(liteGroup, finish);
-  liteGroup.visible = false;
-  holder.add(liteGroup);
-  const drawLite = (shape, caps) => {
-    const { curve, steps } = spiralCurve(shape, 40);
-    liteMesh.geometry.dispose();
-    liteMesh.geometry = new THREE.TubeGeometry(curve, steps, shape.tubeRadius, 20, false);
-    [
-      [liteCapA, 0, true],
-      [liteCapB, 1, false],
-    ].forEach(([cap, u, back]) => {
-      cap.visible = caps;
-      if (!caps) return;
-      const dir = curve.getTangent(u);
-      placeCap(cap, curve.getPoint(u), back ? dir.negate() : dir);
-      cap.scale.setScalar(shape.tubeRadius);
-    });
-  };
-
   /* ---------- Full coil for a settled tab ---------- */
   let full = null; // { object, update?(value), tick?(seconds) }
   const buildFull = (t, v, shape) => {
@@ -233,9 +209,15 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
       const { curve, tubeRadius: R } = built;
       const end = curve.getPoint(1);
       const out = curve.getTangent(1);
+      // Bore and ring are built in the end's own frame (cut face on z = 0,
+      // tube running back down -z), so a morph can carry them on the end.
+      const endQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
+      const toLocal = endQ.clone().invert();
       const boreLen = 0.03;
       const boreCurve = new THREE.CatmullRomCurve3(
-        Array.from({ length: 25 }, (_, i) => curve.getPointAt(1 - boreLen + (i / 24) * boreLen)),
+        Array.from({ length: 25 }, (_, i) =>
+          curve.getPointAt(1 - boreLen + (i / 24) * boreLen).sub(end).applyQuaternion(toLocal),
+        ),
       );
       const bore = new THREE.Mesh(
         undefined,
@@ -244,9 +226,11 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
       const ringMat = copperMaterial(false, maxAniso);
       ringMat.side = THREE.DoubleSide;
       const ring = new THREE.Mesh(undefined, ringMat);
-      ring.position.copy(end);
-      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
-      built.object.add(bore, ring);
+      const endGroup = new THREE.Group();
+      endGroup.add(bore, ring);
+      endGroup.position.copy(end);
+      endGroup.quaternion.copy(endQ);
+      built.object.add(endGroup);
       const update = (w) => {
         const r = boreRadius(R, w, WALL_REF_OD);
         bore.geometry?.dispose();
@@ -255,10 +239,10 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
         ring.geometry = new THREE.RingGeometry(r, R * 1.001, 128, 1);
       };
       update(v.wall);
-      return { object: built.object, update };
+      return { object: built.object, built, update, endGroup, capsHidden: true };
     }
     const built = buildCoil(maxAniso, shape);
-    if (t !== "temper") return { object: built.object };
+    if (t !== "temper") return { object: built.object, built };
 
     // Temper: the outer end carries on as a pulled-out tail with a cap.
     const { curve, tubeRadius: R } = built;
@@ -300,7 +284,14 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
     };
     if (animate) tick(0);
     else set(TAIL_LEN, BEND_MAX);
-    return { object: built.object, tick: animate ? tick : null, tail: tailCurve, set };
+    return {
+      object: built.object,
+      built,
+      tick: animate ? tick : null,
+      tail: tailCurve,
+      set,
+      tailMeshes: [tail, cap],
+    };
   };
   const placeFull = (t, v, shape) => {
     if (full) {
@@ -308,15 +299,10 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
       disposeObject(full.object);
     }
     full = buildFull(t, v, shape);
+    full.shape = shape;
     if (finish) applyFinish(full.object, finish);
     holder.add(full.object);
     full.since = clock.elapsedTime;
-  };
-  const dropFull = () => {
-    if (!full) return;
-    holder.remove(full.object);
-    disposeObject(full.object);
-    full = null;
   };
 
   /* ---------- Camera ---------- */
@@ -371,30 +357,120 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
   // Shortest way round from a to b.
   const yawTo = (a, b) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
-  const startChange = (prevTab) => {
+  /* ---------- Morph ----------
+     The new tab's coil is built at once and morphed from the shape on screen
+     to its own; the old coil's print lingers a moment and fades. */
+  let fading = null; // old coil: only its print, fading out
+  let printIn = 1; // the settled coil's print fading in, 0..1
+  const setPrintOpacity = (f, k) => f.built.prints.forEach((m) => (m.material.opacity = k));
+  const dropFading = () => {
+    if (!fading) return;
+    holder.remove(fading.object);
+    disposeObject(fading.object);
+    fading = null;
+  };
+  const startChange = (prevTab, fromShape) => {
     from = {
       tab: prevTab,
-      shape: full ? shape : from?.liveShape ?? shape,
+      shape: fromShape,
       yaw: holder.rotation.y,
       camPos: camera.position.clone(),
       target: currentTarget.clone(),
       band: { ...currentBand },
     };
-    // From the shape actually on screen (mid-change included).
-    if (from.liveShape) from.shape = from.liveShape;
-    dropFull();
-    liteGroup.visible = true;
+    dropFading();
+    if (full) {
+      // Keep only the old print, where it is, to fade out.
+      fading = full;
+      fading.object.traverse((o) => {
+        if (o.isMesh && !fading.built.prints.includes(o)) o.visible = false;
+      });
+      full = null;
+    }
+    placeFull(state.tab, state.values, shape);
+    full.restGeo = full.built.mesh.geometry;
+    full.built.prints.forEach((m) => (m.visible = false));
+    full.tailMeshes?.forEach((m) => (m.visible = false));
+    full.built.caps.visible = true;
+    full.built.caps.children.forEach((c) => (c.visible = true));
+    printIn = 1;
     t = 0;
+    morph(0);
+  };
+
+  // Reshape the new coil to `k` of the way from the old shape to its own.
+  const morph = (k) => {
+    const live = lerpShape(from.shape, shape, k);
+    const { curve, steps } = spiralCurve(live, 90);
+    const mesh = full.built.mesh;
+    if (mesh.geometry !== full.restGeo) mesh.geometry.dispose();
+    mesh.geometry = new THREE.TubeGeometry(curve, steps, live.tubeRadius, Math.min(full.built.radial, 64), false);
+    const scale = live.tubeRadius / shape.tubeRadius;
+    // Caps shrink away going into the wall close-up, grow coming out of it.
+    let capK = 1;
+    if (state.tab === "wall") capK = 1 - smooth(Math.min(1, k / 0.4));
+    else if (from.tab === "wall") capK = smooth(Math.max(0, (k - 0.6) / 0.4));
+    const [capA, capB] = full.built.caps.children;
+    placeCap(capA, curve.getPoint(0), curve.getTangent(0).negate());
+    placeCap(capB, curve.getPoint(1), curve.getTangent(1));
+    capA.scale.setScalar(scale * capK);
+    capB.scale.setScalar(scale * capK);
+    full.built.caps.visible = capK > 0.01;
+    if (full.endGroup) {
+      full.endGroup.position.copy(curve.getPoint(1));
+      full.endGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), curve.getTangent(1));
+      full.endGroup.scale.setScalar(scale);
+    }
+  };
+
+  const land = () => {
+    // A slider moved mid-change: land on a coil built for the new value.
+    if (full.shape !== shape) {
+      placeFull(state.tab, state.values, shape);
+      full.restGeo = full.built.mesh.geometry;
+    }
+    const mesh = full.built.mesh;
+    if (mesh.geometry !== full.restGeo) mesh.geometry.dispose();
+    mesh.geometry = full.restGeo;
+    const [capA, capB] = full.built.caps.children;
+    const curve = full.built.curve;
+    placeCap(capA, curve.getPoint(0), curve.getTangent(0).negate());
+    placeCap(capB, curve.getPoint(1), curve.getTangent(1));
+    capA.scale.setScalar(1);
+    capB.scale.setScalar(1);
+    full.built.caps.visible = !full.capsHidden;
+    if (full.tailMeshes) {
+      capB.visible = false; // the pulled-out end's own cap takes over
+      full.tailMeshes.forEach((m) => (m.visible = true));
+    }
+    if (full.endGroup) {
+      full.endGroup.position.copy(curve.getPoint(1));
+      full.endGroup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), curve.getTangent(1));
+      full.endGroup.scale.setScalar(1);
+    }
+    full.built.prints.forEach((m) => (m.visible = true));
+    setPrintOpacity(full, 0);
+    printIn = 0;
+    full.since = clock.elapsedTime;
   };
 
   const step = (dt) => {
-    if (t >= 1 || !from) return false;
+    let busy = false;
+    if (fading) {
+      fading.k = (fading.k ?? 1) - dt / 0.25;
+      if (fading.k <= 0) dropFading();
+      else setPrintOpacity(fading, fading.k);
+      busy = true;
+    }
+    if (printIn < 1 && full) {
+      printIn = Math.min(1, printIn + dt / 0.4);
+      setPrintOpacity(full, smooth(printIn));
+      busy = true;
+    }
+    if (t >= 1 || !from) return busy;
     t = Math.min(1, t + dt / DURATION);
     const k = ease(t);
-    const live = lerpShape(from.shape, shape, k);
-    from.liveShape = live;
-    // No cap pops onto the open cut end the wall close-up looks into.
-    drawLite(live, state.tab !== "wall" && from.tab !== "wall");
+    if (t < 1) morph(k);
     if (pose.yaw !== null) holder.rotation.y = THREE.MathUtils.lerp(from.yaw, yawTo(from.yaw, pose.yaw), k);
     const band = bandFor(state.tab, small());
     currentBand = {
@@ -403,12 +479,11 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
     };
     const cam = cameraFor(pose, currentBand);
     currentTarget = from.target.clone().lerp(cam.target, k);
-    setCamera(from.camPos.clone().lerp(cam.position, k), currentTarget, currentBand);
+    setCamera(orbitCamera(from.camPos, from.target, cam.position, cam.target, currentTarget, k), currentTarget, currentBand);
     if (t >= 1) {
       from = null;
-      liteGroup.visible = false;
       if (pose.yaw !== null) holder.rotation.y = pose.yaw;
-      placeFull(state.tab, state.values, shape);
+      land();
       settle();
     }
     return true;
@@ -440,7 +515,8 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
       if (t >= 1) placeFull(state.tab, state.values, shape);
       return;
     }
-    const liveShape = from?.liveShape;
+    // Mid-change, the morph starts from the shape on screen.
+    const liveShape = from && t < 1 ? lerpShape(from.shape, shapeFor(prev.tab, prev.values), ease(t)) : null;
     shape = shapeFor(state.tab, state.values);
     pose = poseFor(state.tab, shape);
     if (state.tab === "temper") pose.world = true;
@@ -457,9 +533,7 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
       retract = { t: 0, len: full.tail.len, bend: full.tail.bend, prevTab: prev.tab, shape: shapeFor(prev.tab, prev.values) };
       return;
     }
-    startChange(prev.tab);
-    if (liveShape) from.shape = liveShape;
-    else from.shape = shapeFor(prev.tab, prev.values);
+    startChange(prev.tab, liveShape ?? shapeFor(prev.tab, prev.values));
   };
 
   let retract = null;
@@ -472,8 +546,7 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
     if (retract.t >= 1) {
       const { prevTab, shape: prevShape } = retract;
       retract = null;
-      startChange(prevTab);
-      from.shape = prevShape;
+      startChange(prevTab, prevShape);
     }
     return true;
   };
@@ -501,7 +574,7 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
   ro.observe(container);
   const loop = () => {
     if (!active) return;
-    const dt = Math.min(0.05, clock.getDelta());
+    const dt = Math.min(0.25, clock.getDelta());
     if (pending) {
       apply(pending);
       pending = null;

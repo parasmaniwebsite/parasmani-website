@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Watermark from "./Watermark";
 
 /* A copper tube or pancake coil in 3D, filling its parent, with small
    controls: end caps on/off, zoom in/out, and a "Drag to rotate" hint.
@@ -88,6 +89,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
 
   return (
     <div className="relative h-full w-full">
+      {status === "ready" && <Watermark />}
       <div ref={boxRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
       {status === "failed" && (
