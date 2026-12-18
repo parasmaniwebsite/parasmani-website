@@ -338,10 +338,55 @@ export const buildCoil = (
   return { object: group, caps, curve, tubeRadius };
 };
 
+/* ---------- Finish presets (experimental) ----------
+   Optional overrides for side-by-side finish tests. With no `finish`
+   option the scene is exactly the approved baseline.
+   finish: { color, roughness, envIntensity, studio }
+   studio adds long softbox strips and soft dark flags to the RoomEnvironment
+   (which stays the base), for long highlights and deeper bands along the
+   tube. The flags are mid-dark, never black, and the page background is
+   untouched (the canvas stays transparent). */
+const studioRoom = () => {
+  const room = new RoomEnvironment();
+  const add = (w, h, pos, k) => {
+    const mesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.96, 0.92).multiplyScalar(k), side: THREE.DoubleSide }),
+    );
+    mesh.position.set(...pos);
+    mesh.lookAt(0, pos[1] * 0.3, 0);
+    room.add(mesh);
+  };
+  // Long bright strips running across the room: on a cylinder these make
+  // long highlights down its length.
+  add(18, 0.9, [0, 9, 3.5], 9);
+  add(18, 0.6, [0, 6, -6], 5);
+  // Mid-dark flags between them for the deep reddish-brown bands.
+  add(18, 2.2, [0, 8, -1.5], 0.06);
+  add(18, 2.5, [0, -2, 7], 0.12);
+  return room;
+};
+/* Named finishes. The viewer uses TUBE / COIL by default; pass
+   `finish: FINISHES.approved` (null) to get the original approved look back. */
+export const FINISHES = {
+  approved: null, // "A": base material and plain RoomEnvironment at 1.5
+  tube: { color: "#B87350", roughness: 0.25, studio: true, envIntensity: 1.9 }, // "C"
+  coil: { color: "#C47A5B", roughness: 0.25 }, // "B", nudged redder from #C9825D
+};
+const applyFinish = (object, { color, roughness } = {}) => {
+  object.traverse((o) => {
+    const m = o.material;
+    if (!o.isMesh || !m || !m.roughnessMap || m.metalness !== 1) return;
+    if (color) m.color.set(color);
+    if (roughness != null) m.roughness = roughness;
+  });
+};
+
 export function mountCopperScene(
   container,
-  { model = "tube", autoRotate = true, caps = true, distanceScale = 1 } = {},
+  { model = "tube", autoRotate = true, caps = true, distanceScale = 1, finish: finishOpt } = {},
 ) {
+  const finish = finishOpt === undefined ? FINISHES[model === "coil" ? "coil" : "tube"] : finishOpt;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   // Render at no less than 1.5x, even on 1x screens: the box is small, and the
   // extra resolution keeps thin highlights and the print dots crisp.
@@ -359,10 +404,10 @@ export function mountCopperScene(
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envTexture = pmrem.fromScene(finish?.studio ? studioRoom() : new RoomEnvironment(), 0.04).texture;
   scene.environment = envTexture;
   // Brighter reflections to match the light, airy studio look of the photos.
-  scene.environmentIntensity = 1.5;
+  scene.environmentIntensity = finish?.envIntensity ?? 1.5;
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
   // Slightly above, like a product photo on a table; higher for the flat coil.
@@ -372,6 +417,7 @@ export function mountCopperScene(
   const built = model === "coil" ? buildCoil(maxAniso) : buildTube(maxAniso);
   const object = built.object;
   built.caps.visible = caps;
+  if (finish) applyFinish(built.object, finish);
   scene.add(object);
   object.traverse((o) => {
     if (o.isMesh) o.castShadow = true;
