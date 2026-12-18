@@ -1,7 +1,7 @@
 /**
  * three.js scene for the product 3D viewer. Imported ONLY through a dynamic
- * import() in ProductViewer3D.jsx, so three.js lands in its own chunk and is
- * downloaded only when a visitor scrolls to the viewer on a product page.
+ * import() in Copper3DStage.jsx, so three.js lands in its own chunk and is
+ * downloaded only after the product hero has loaded (or when the 3D view opens).
  *
  * Models are built in code, no model files:
  *  - "tube": a straight tube, a hollow lathe profile so the wall and bore show
@@ -12,7 +12,7 @@
  * faint lengthwise drawing lines, lit by three's RoomEnvironment so it
  * reflects like metal without loading an HDR image.
  *
- * mountCopperScene(container, { model, autoRotate, caps }) -> { setCaps, zoomIn, zoomOut, setActive, dispose }
+ * mountCopperScene(container, { model, autoRotate, caps, distanceScale }) -> { setCaps, zoomIn, zoomOut, setActive, dispose }
  * setActive(false) stops rendering while the viewer is off screen.
  */
 import * as THREE from "three";
@@ -322,7 +322,10 @@ const buildCoil = (maxAniso) => {
   return { object: group, caps };
 };
 
-export function mountCopperScene(container, { model = "tube", autoRotate = true, caps = true } = {}) {
+export function mountCopperScene(
+  container,
+  { model = "tube", autoRotate = true, caps = true, distanceScale = 1 } = {},
+) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   // Render at no less than 1.5x, even on 1x screens: the box is small, and the
   // extra resolution keeps thin highlights and the print dots crisp.
@@ -402,7 +405,7 @@ export function mountCopperScene(container, { model = "tube", autoRotate = true,
 
   // Base distance frames the model in a landscape box. In a narrow (phone)
   // box, back off in proportion so the model's width still fits.
-  const BASE_DISTANCE = model === "coil" ? 4.9 : 6.6;
+  const BASE_DISTANCE = (model === "coil" ? 4.9 : 6.6) * distanceScale;
   // How far to back off on narrow (portrait) boxes; the long tube needs more.
   const NARROW_FIT = model === "coil" ? 1.2 : 1.75;
   const resize = () => {

@@ -27,7 +27,7 @@ import SpecificationsSection from "./straightCopperTube/SpecificationsSection";
 import PuritySection from "./straightCopperTube/PuritySection";
 import { motion, useScroll, useTransform } from "framer-motion";
 import ProductHeroActions from "../../components/ProductHeroActions";
-import ProductViewer3D from "../../components/product3d/ProductViewer3D";
+import HeroProduct3D from "../../components/product3d/HeroProduct3D";
 import { faqs } from "./straightCopperTube/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
 
@@ -142,13 +142,17 @@ const StraightCopperTube = () => {
 
                     {/* Image Column - Renders relative on mobile, absolute on desktop to cleanly exit the container constraint on the right side.
               Breaks out of the container's horizontal padding on mobile/tablet so the tubes bleed to the screen edge without being scaled/cropped. */}
-                    <div className="relative lg:absolute right-0 w-full lg:w-1/2 h-auto lg:h-full mt-8 lg:mt-0 translate-x-1/6  md:translate-x-1/3 lg:col-span-6  -mx-6 md:-mx-12 lg:mx-0 flex items-center justify-end select-none">
-                        <img
-                            src={heroImg}
-                            alt="Polished pristine straight copper industrial pipelines"
-                            className="w-full h-auto lg:h-full max-h-[420px] sm:max-h-[500px] lg:max-h-none object-contain object-right"
-                        />
-                    </div>
+                    <HeroProduct3D model="tube" title="Straight Copper Tube">
+                        {(photoClass) => (
+                            <div className={`relative lg:absolute right-0 w-full lg:w-1/2 h-auto lg:h-full mt-8 lg:mt-0 translate-x-1/6  md:translate-x-1/3 lg:col-span-6  -mx-6 md:-mx-12 lg:mx-0 flex items-center justify-end select-none ${photoClass}`}>
+                                <img
+                                    src={heroImg}
+                                    alt="Polished pristine straight copper industrial pipelines"
+                                    className="w-full h-auto lg:h-full max-h-[420px] sm:max-h-[500px] lg:max-h-none object-contain object-right"
+                                />
+                            </div>
+                        )}
+                    </HeroProduct3D>
                 </div>
             </section>
 
@@ -157,12 +161,6 @@ const StraightCopperTube = () => {
 
             {/* 3. BY THE NUMBERS (DIMENSIONS) */}
             <SpecificationsSection />
-
-            <ProductViewer3D
-                model="tube"
-                title="Straight Copper Tube in 3D"
-                intro="Turn the tube to see the seamless wall and the open bore at the cut end."
-            />
 
             {/* 4. BRAND / ECOSYSTEM SECTIONS */}
             <AvailableBrands />

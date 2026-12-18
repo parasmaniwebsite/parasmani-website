@@ -23,7 +23,7 @@ import BSI from "../../assets/about/qualityAssurance/BSI.webp";
 import ISI from "../../assets/about/qualityAssurance/ISI.webp";
 import { useNavigate } from "react-router-dom";
 import ProductHeroActions from "../../components/ProductHeroActions";
-import ProductViewer3D from "../../components/product3d/ProductViewer3D";
+import HeroProduct3D from "../../components/product3d/HeroProduct3D";
 import { faqs } from "./pancake/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
 
@@ -96,15 +96,19 @@ const PancakeCoil = () => {
                     </div>
 
                     {/* Image Column - Renders relative on mobile, absolute on desktop to cleanly exit the container constraint on the right side */}
-                    <div className="relative lg:absolute w-full lg:w-1/2 flex items-center justify-center lg:justify-end select-none h-auto lg:h-full right-0 lg:right-24 mt-6 lg:mt-0 lg:col-span-6">
-                        <div className="relative w-full max-w-[520px] sm:max-w-[650px] lg:max-w-[800px] flex items-center justify-center lg:justify-end ml-auto">
-                            <img
-                                src={heroImg}
-                                alt="Polished pristine copper coils"
-                                className="w-full max-h-[300px] sm:max-h-[350px] lg:max-h-[480px] object-contain lg:object-right transition-transform duration-500 hover:scale-[1.02]"
-                            />
-                        </div>
-                    </div>
+                    <HeroProduct3D model="coil" title="Pancake Copper Coil">
+                        {(photoClass) => (
+                            <div className={`relative lg:absolute w-full lg:w-1/2 flex items-center justify-center lg:justify-end select-none h-auto lg:h-full right-0 lg:right-24 mt-6 lg:mt-0 lg:col-span-6 ${photoClass}`}>
+                                <div className="relative w-full max-w-[520px] sm:max-w-[650px] lg:max-w-[800px] flex items-center justify-center lg:justify-end ml-auto">
+                                    <img
+                                        src={heroImg}
+                                        alt="Polished pristine copper coils"
+                                        className="w-full max-h-[300px] sm:max-h-[350px] lg:max-h-[480px] object-contain lg:object-right transition-transform duration-500 hover:scale-[1.02]"
+                                    />
+                                </div>
+                            </div>
+                        )}
+                    </HeroProduct3D>
                 </div>
             </section>
 
@@ -113,12 +117,6 @@ const PancakeCoil = () => {
 
             {/* 3. BY THE NUMBERS */}
             <ByTheNumbers />
-
-            <ProductViewer3D
-                model="coil"
-                title="Pancake Copper Coil in 3D"
-                intro="Turn the coil to see how the tube is wound flat in a spiral, ready to uncoil on site."
-            />
 
             {/* 4. BRAND DISTINCTION */}
             <AvailableBrands />
