@@ -957,7 +957,8 @@ export function mountFittingsScene(container, { tab = "od", values = {}, animate
 
   const show = () => {
     Object.entries(stands).forEach(([t, st]) => {
-      st.object.visible = t === state.tab || (travel && t === travel.tab);
+      // A strict boolean: three.js only skips objects whose visible is false.
+      st.object.visible = t === state.tab || Boolean(travel && t === travel.tab);
     });
   };
   const settle = () => {
