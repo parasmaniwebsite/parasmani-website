@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SpecPreview3D from '../../../components/product3d/SpecPreview3D';
 
 import od from "../../../assets/products/pancake/specificationImg1.webp";
 import standardlength from "../../../assets/products/pancake/specificationImg3.webp";
@@ -63,6 +64,8 @@ export default function SpecificationsSection() {
     const innerRadius = outerRadius - computedStroke;
 
     const currentOdPct = getStepPercentage(odIndex, odSteps.length);
+    // The 3D wall preview draws the wall to scale on a tube of this OD.
+    const WALL_REF_OD = 12.70;
 
     return (
         <section className="w-full bg-[#F7F7F7] py-10 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-12 lg:px-20 select-none font-sans">
@@ -221,7 +224,12 @@ export default function SpecificationsSection() {
                                 : 'inset-x-0 px-2 sm:px-4 top-10 sm:top-12 bottom-20 sm:bottom-24 justify-center items-center'
                         }`}>
                         {activeTab === 'wall' ? (
-                            <div className="w-full h-full flex items-center justify-center">
+                            <div className="w-full h-full relative">
+                            <SpecPreview3D
+                                mode="wall"
+                                value={currentWall}
+                                refOD={WALL_REF_OD}
+                                fallback={
                                 <svg
                                     viewBox="-130 -130 260 260"
                                     className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 filter drop-shadow-[0_12px_24px_rgba(61,26,8,0.4)]"
@@ -297,7 +305,25 @@ export default function SpecificationsSection() {
                                         className="transition-all duration-100 ease-out"
                                     />
                                 </svg>
+                                }
+                            />
+                            <p className="absolute top-3 sm:top-5 inset-x-0 text-center font-albert text-[11px] sm:text-[12px] text-[#7A7A7A]">
+                                Wall shown to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
+                            </p>
                             </div>
+                        ) : activeTab === 'od' ? (
+                            <SpecPreview3D
+                                mode="coilOD"
+                                value={odValue}
+                                fallback={
+                                    <img
+                                        src={od}
+                                        alt={specDetails.od.alt}
+                                        style={{ transform: `scale(${0.5 + (currentOdPct / 100) * 0.6})` }}
+                                        className="w-full h-full max-h-[270px] sm:max-h-[380px] md:max-h-[450px] object-contain select-none pointer-events-none"
+                                    />
+                                }
+                            />
                         ) : (
                             <img
                                 key={activeTab}

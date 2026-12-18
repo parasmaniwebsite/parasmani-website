@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SpecPreview3D from '../../../components/product3d/SpecPreview3D';
 // Alpha-trimmed copy: the padded original is ~92% transparent, which would make
 // the OD view stretch empty space instead of the pipe itself.
 import copperTube1 from "../../../assets/products/sct/copperPipeTrim.webp";
@@ -108,6 +109,8 @@ export default function SpecificationsSection() {
 
   const dynamicLengthHeight = `${getLengthHeightPct(currentLength)}%`;
   
+  // The 3D wall preview draws the wall to scale on a tube of this OD.
+  const WALL_REF_OD = 22.23;
   const outerRadius = 100; 
   const computedStroke = 8 + (wallSliderVal / 100) * 27; 
   const innerRadius = outerRadius - computedStroke;
@@ -277,7 +280,13 @@ export default function SpecificationsSection() {
 
             {/* TAB 2: WALL THICKNESS DYNAMIC COIL PROFILE */}
             {activeTab === 'wall' && (
-              <div className="flex items-center justify-center pb-6 sm:pb-8 w-full h-full max-h-[220px] sm:max-h-[320px]">
+              <div className="absolute inset-x-0 top-12 sm:top-16 bottom-24 sm:bottom-28 px-4">
+              <SpecPreview3D
+                mode="wall"
+                hard
+                value={currentWall}
+                refOD={WALL_REF_OD}
+                fallback={
                 <svg 
                   viewBox="-130 -130 260 260" 
                   className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 filter drop-shadow-[0_12px_24px_rgba(61,26,8,0.4)]"
@@ -353,6 +362,11 @@ export default function SpecificationsSection() {
                     className="transition-all duration-100 ease-out"
                   />
                 </svg>
+                }
+              />
+              <p className="absolute top-3 sm:top-5 inset-x-0 text-center font-albert text-[11px] sm:text-[12px] text-[#7A7A7A]">
+                Wall shown to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
+              </p>
               </div>
             )}
 

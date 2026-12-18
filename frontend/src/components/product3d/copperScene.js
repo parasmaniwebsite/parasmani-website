@@ -24,10 +24,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
    rgb(200,130,100). For a metal the base colour is what its reflections are
    tinted with, so it is set near the highlight value; the scene's tone
    mapping is Neutral, which keeps that hue instead of pushing it orange. */
-const COPPER = "#EFB08F";
+export const COPPER = "#EFB08F";
 // The straight (hard drawn) tube reads a touch richer in the photos.
-const COPPER_TUBE = "#F7AC84";
-const BORE = "#3A170B"; // inside of the tube: copper in shadow, very dark
+export const COPPER_TUBE = "#F7AC84";
+export const BORE = "#3A170B"; // inside of the tube: copper in shadow, very dark
 const CAP_YELLOW = "#F4C20D"; // yellow plastic end caps, as on the coil photo
 // Where round the coil tube the print band sits (0-1 of the canvas height);
 // about 0.13 (near the canvas top) is the face pointing up when the coil lies flat.
@@ -82,7 +82,7 @@ const tintFrom = (roughTex) => {
   return tex;
 };
 
-const copperMaterial = (acrossV, maxAniso, color = COPPER) => {
+export const copperMaterial = (acrossV, maxAniso, color = COPPER) => {
   const roughnessMap = drawnLinesTexture(acrossV);
   const map = tintFrom(roughnessMap);
   roughnessMap.anisotropy = maxAniso;
@@ -267,11 +267,8 @@ const buildTube = (maxAniso) => {
 
 /* Pancake coil: tube swept along a tight Archimedean spiral lying flat in the
    XZ plane, wound close like the coil photo, with caps on both ends. */
-const buildCoil = (maxAniso) => {
-  const turns = 14;
-  const r0 = 0.62;
-  const pitch = 0.074; // radial step per turn, just over the tube diameter
-  const tubeRadius = 0.034;
+export const buildCoil = (maxAniso, { turns = 14, r0 = 0.62, pitch = 0.074, tubeRadius = 0.034 } = {}) => {
+  // pitch: radial step per turn, just over the tube diameter.
   const pts = [];
   const steps = turns * 90;
   for (let i = 0; i <= steps; i += 1) {
@@ -287,7 +284,9 @@ const buildCoil = (maxAniso) => {
   // Print: three short shells just over the tube, each following a piece of
   // the spiral and carrying one print. TubeGeometry UVs run U along the path
   // and V around it; the canvas is sized to the piece so dots stay round.
-  const circPx = 160;
+  // Canvas pixels round the tube grow with its radius, so the printed
+  // letters stay the same physical size on thicker tubes (as real print does).
+  const circPx = Math.max(120, Math.round(160 * (tubeRadius / 0.034)));
   const circ = 2 * Math.PI * tubeRadius;
   const dotPitch = 6.2; // text ~27% of the way round, readable on the thin tube
   const lineLen = textCols(PRINT_TEXT) * dotPitch;
