@@ -89,7 +89,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
 
   return (
     <div className="relative h-full w-full">
-      {status === "ready" && <Watermark />}
+      {status === "ready" && <Watermark className="left-5 top-2" />}
       <div ref={boxRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
 
       {status === "failed" && (

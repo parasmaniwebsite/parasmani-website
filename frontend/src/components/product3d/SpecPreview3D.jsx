@@ -113,7 +113,7 @@ const SpecPreview3D = ({ mode, value, refOD, hard = false, tab, values, fallback
           {fallback}
         </div>
       )}
-      {status === "ready" && <Watermark />}
+      {status === "ready" && <Watermark className="left-5 top-12 sm:left-8 sm:top-[72px]" />}
       <div
         ref={boxRef}
         aria-hidden="true"

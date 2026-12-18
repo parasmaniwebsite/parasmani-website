@@ -258,7 +258,7 @@ export function mountCoilScene(container, { tab = "od", values = {}, animate = t
       copperMaterial(true, maxAniso),
     );
     tail.material.side = THREE.DoubleSide;
-    const cap = buildCap(R);
+    const cap = buildCap(R, "pu");
     built.object.add(tail, cap);
     const set = (len, bend) => {
       tailCurve.len = len;

@@ -230,7 +230,78 @@ const CAP_MATERIAL = () =>
     side: THREE.DoubleSide,
   });
 
-export const buildCap = (tubeR) => {
+/* Embossed PT mark for the straight tube cap's top: a soft-edged white mark
+   on black, used as a bump map so the logo stands up out of the plastic. */
+let embossTexture = null;
+const capEmboss = () => {
+  if (embossTexture) return embossTexture;
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, size, size);
+  // White copy of the mark, then blurred a touch so the relief has a slope.
+  const mark = document.createElement("canvas");
+  const logo = logoImage();
+  mark.width = logo.width;
+  mark.height = logo.height;
+  const m = mark.getContext("2d");
+  m.drawImage(logo, 0, 0);
+  m.globalCompositeOperation = "source-in";
+  m.fillStyle = "#fff";
+  m.fillRect(0, 0, mark.width, mark.height);
+  const h = size * 0.56;
+  const w = (h * logo.width) / logo.height;
+  ctx.filter = "blur(1.5px)";
+  ctx.drawImage(mark, (size - w) / 2, (size - h) / 2, w, h);
+  embossTexture = new THREE.CanvasTexture(canvas);
+  return embossTexture;
+};
+
+/* Pancake coil end cap: a soft PU plug cap, matte, wider at its open end and
+   tapering to a rounded tip, as fitted on the coils. */
+const PU_YELLOW = "#C4951A"; // mustard PU, as on the coil photo
+const buildPuCap = (tubeR) => {
+  // Round body over the tube end, a shoulder curving in, and a small
+  // rounded nipple at the tip.
+  const body = tubeR * 1.13; // open end, over the tube
+  const top = tubeR * 1.08; // body at the shoulder
+  const d = tubeR * 1.2; // how far it runs back over the tube
+  const shoulderY = tubeR * 0.7; // body ends, shoulder starts
+  const nip = tubeR * 0.42; // nipple radius
+  const nipY = tubeR * 1.35; // shoulder meets the nipple
+  const pts = [new THREE.Vector2(tubeR * 1.01, -d), new THREE.Vector2(body, -d)];
+  pts.push(new THREE.Vector2(body * 1.01, -d + tubeR * 0.12));
+  pts.push(new THREE.Vector2(top, shoulderY));
+  // Shoulder: a quarter ellipse in from the body to the nipple's base.
+  for (let i = 1; i <= 14; i += 1) {
+    const a = (i / 14) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(nip + (top - nip) * Math.cos(a), shoulderY + (nipY - shoulderY) * Math.sin(a)));
+  }
+  // Short neck, then the nipple's rounded top.
+  pts.push(new THREE.Vector2(nip * 0.96, nipY + nip * 0.25));
+  for (let i = 1; i <= 10; i += 1) {
+    const a = (i / 10) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(nip * 0.96 * Math.cos(a), nipY + nip * 0.25 + nip * 0.9 * Math.sin(a)));
+  }
+  pts[pts.length - 1].x = 0;
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: PU_YELLOW,
+    roughness: 0.68,
+    metalness: 0,
+    sheen: 0.15,
+    sheenRoughness: 0.8,
+    side: THREE.DoubleSide,
+  });
+  return new THREE.Mesh(new THREE.LatheGeometry(pts, 64), mat);
+};
+
+/* kind "pu": the coil's tapered PU cap; otherwise the straight tube's flat
+   push-on cap with the PT mark embossed on its top. */
+export const buildCap = (tubeR, kind = "flat") => {
+  if (kind === "pu") return buildPuCap(tubeR);
   const Rc = tubeR * 1.08; // sleeve outside
   const d = tubeR * 1.1; // how far the sleeve runs over the tube
   const t = tubeR * 0.32; // top thickness beyond the tube end
@@ -245,7 +316,17 @@ export const buildCap = (tubeR) => {
     pts.push(new THREE.Vector2(Rc - rr + Math.cos(a) * rr, t - rr + Math.sin(a) * rr));
   }
   pts.push(new THREE.Vector2(0, t));
-  return new THREE.Mesh(new THREE.LatheGeometry(pts, 64), CAP_MATERIAL());
+  const cap = new THREE.Mesh(new THREE.LatheGeometry(pts, 64), CAP_MATERIAL());
+  // The flat top with the embossed mark, a hair above the lathe's top.
+  const faceMat = CAP_MATERIAL();
+  faceMat.bumpMap = capEmboss();
+  faceMat.bumpScale = 10;
+  faceMat.side = THREE.FrontSide;
+  const face = new THREE.Mesh(new THREE.CircleGeometry(Rc - rr, 64), faceMat);
+  face.rotation.x = -Math.PI / 2;
+  face.position.y = t + tubeR * 0.002;
+  cap.add(face);
+  return cap;
 };
 
 /* Points a cap (built along +Y) outward along `dir` from `pos`. */
@@ -428,8 +509,8 @@ export const buildCoil = (
 
   const caps = new THREE.Group();
   caps.add(
-    placeCap(buildCap(tubeRadius), curve.getPoint(0), curve.getTangent(0).negate()),
-    placeCap(buildCap(tubeRadius), curve.getPoint(1), curve.getTangent(1)),
+    placeCap(buildCap(tubeRadius, "pu"), curve.getPoint(0), curve.getTangent(0).negate()),
+    placeCap(buildCap(tubeRadius, "pu"), curve.getPoint(1), curve.getTangent(1)),
   );
 
   const group = new THREE.Group();
