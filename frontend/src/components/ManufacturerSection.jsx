@@ -2,20 +2,12 @@ import { Link } from "react-router-dom";
 
 /**
  * Short factual block on the home page saying what Parasmani makes, where and
- * to what standards, with links to the product and region pages. It gives
+ * to what standards, with links to the product and industry pages (the
+ * region pages are linked from the supply map right below it). It gives
  * Google and AI tools plain text for "copper tube manufacturer in India".
  * Header styling follows the site's FAQ and section headers.
  */
 const LINK = "text-[#C68345] underline underline-offset-2 hover:text-[#19234D]";
-
-const REGIONS = [
-  ["/copper-tubes-maharashtra-goa", "Maharashtra & Goa"],
-  ["/copper-tubes-gujarat-rajasthan-mp", "Gujarat, Rajasthan & MP"],
-  ["/copper-tubes-north-india", "North India"],
-  ["/copper-tubes-east-central-india", "East & Central India"],
-  ["/copper-tubes-north-east-india", "North East India"],
-  ["/copper-tubes-south-india", "South India"],
-];
 
 export default function ManufacturerSection() {
   return (
@@ -45,14 +37,7 @@ export default function ManufacturerSection() {
             <Link to="/hvac-refrigeration" className={LINK}>HVAC and refrigeration</Link>,{" "}
             <Link to="/medical-gas" className={LINK}>medical gas pipelines</Link>,{" "}
             <Link to="/plumbing-water-supply" className={LINK}>plumbing</Link> and industrial
-            projects. We supply across India, including{" "}
-            {REGIONS.map(([path, name], i) => (
-              <span key={path}>
-                <Link to={path} className={LINK}>{name}</Link>
-                {i < REGIONS.length - 2 ? ", " : i === REGIONS.length - 2 ? " and " : ""}
-              </span>
-            ))}
-            , and{" "}
+            projects across India, and we also{" "}
             <Link to="/copper-tubes-export" className={LINK}>export</Link> to buyers abroad.
           </p>
         </div>
