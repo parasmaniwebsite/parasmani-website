@@ -30,7 +30,7 @@ const COMPACT_QUERY = "(max-width: 1023px)";
    page, so the visitor sees which zone it is before opening it from the list. */
 const TOUCH_QUERY = "(hover: none)";
 
-/* Export view: hovering "Export Enquiries" zooms the map out from India to
+/* Export view: hovering "Export" zooms the map out from India to
    the world. The world outline (worldMap.js, ~12 KB gzip) is loaded only
    when the visitor's pointer first comes near the map.
 
@@ -89,7 +89,7 @@ const SupplyMap = () => {
   const isTouch = useMedia(TOUCH_QUERY);
 
   const fillFor = (zoneId) => {
-    if (exportView && world) return COPPER; // India stands out on the world map
+    if (exportView && world) return "#FFFFFF"; // India in white on the copper world
     if (activeZone) return activeZone === zoneId ? COPPER : GREY;
     return isCompact ? ZONE_BY_ID[zoneId].tint : GREY;
   };
@@ -158,7 +158,7 @@ const SupplyMap = () => {
                 <g transform={`translate(${L.tx} ${L.ty}) scale(${L.s})`}>
                   <path
                     d={world.WORLD_PATH}
-                    fill={GREY}
+                    fill={COPPER}
                     stroke="#FFFFFF"
                     strokeWidth="0.6"
                     vectorEffect="non-scaling-stroke"
@@ -275,7 +275,7 @@ const SupplyMap = () => {
               <span className="flex items-center gap-3">
                 <span className="inline-block h-[10px] w-[10px] shrink-0 lg:hidden" />
                 <span className="font-albert text-[17px] tracking-wide text-[#373737] transition-colors duration-200 group-hover:text-[#C68344]">
-                  Export Enquiries
+                  Export
                 </span>
               </span>
               <GoArrowRight
