@@ -661,7 +661,7 @@ export const applyFinish = (object, { color, roughness } = {}) => {
 
 export function mountCopperScene(
   container,
-  { model = "tube", autoRotate = true, caps = true, distanceScale = 1, finish: finishOpt } = {},
+  { model = "tube", autoRotate = true, caps = true, distanceScale = 1, finish: finishOpt, build } = {},
 ) {
   const finish = finishOpt === undefined ? FINISHES[model === "coil" ? "coil" : "tube"] : finishOpt;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -691,7 +691,9 @@ export function mountCopperScene(
   if (model === "coil") camera.position.set(0, 3.2, 4.2);
   else camera.position.set(0, 1.2, 5);
 
-  const built = model === "coil" ? buildCoil(maxAniso) : buildTube(maxAniso);
+  // build(maxAniso) -> { object, caps }: a model made elsewhere (the
+  // fittings set, from fittingsScene.js), lit and framed like the tube.
+  const built = build ? build(maxAniso) : model === "coil" ? buildCoil(maxAniso) : buildTube(maxAniso);
   const object = built.object;
   built.caps.visible = caps;
   if (finish) applyFinish(built.object, finish);

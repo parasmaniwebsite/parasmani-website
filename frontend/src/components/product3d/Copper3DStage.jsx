@@ -9,7 +9,8 @@ import Watermark from "./Watermark";
    stage is off screen. `onReady` fires once the first frames are drawn, so a
    caller can cross-fade from a photo without a blank moment.
 
-   model: "tube" | "coil"; distanceScale < 1 frames the model larger. */
+   model: "tube" | "coil" | "fittings" (all six fitting types in a row, no
+   end caps toggle); distanceScale < 1 frames the model larger. */
 const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = true, distanceScale = 1 }) => {
   const boxRef = useRef(null);
   const sceneRef = useRef(null);
@@ -46,8 +47,8 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
     let cancelled = false;
     let raf = 0;
 
-    import("./copperScene.js")
-      .then(({ mountCopperScene }) => {
+    Promise.all([import("./copperScene.js"), model === "fittings" ? import("./fittingsScene.js") : null])
+      .then(([{ mountCopperScene }, fittings]) => {
         if (cancelled) return;
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         scene = mountCopperScene(el, {
@@ -55,6 +56,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
           autoRotate: !reduceMotion,
           caps: capsRef.current,
           distanceScale,
+          build: fittings?.buildFittingsSet,
         });
         sceneRef.current = scene;
         // Pause rendering while off screen.
@@ -100,6 +102,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
 
       {status === "ready" && (
         <>
+          {model !== "fittings" && (
           <button
             type="button"
             aria-pressed={caps}
@@ -112,6 +115,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
             />
             End caps {caps ? "on" : "off"}
           </button>
+          )}
 
           <div className="absolute bottom-4 right-4 flex gap-2">
             {[

@@ -355,7 +355,51 @@ const sizeScale = (mm) => {
   return 0.1 + Math.sqrt(k) * 0.4;
 };
 
-const WALL_REF_OD = 22.23; // the cut-away is drawn to scale on this O.D.
+const WALL_REF_OD = 22.23; // the wall view is drawn to scale on this O.D.
+
+/* ---------- The full set, for the hero's "View in 3D" viewer ----------
+   All six types in a loose row, as on the hero photo: coupling, 90° elbow,
+   45° elbow, U bend, reducer and tee, every one for the same tube size and
+   each turned a little so its shape and print read. Built to `width` scene
+   units wide and centred on the origin. Returns { object, caps } as the
+   viewer expects (fittings ship without caps, so caps is empty). */
+const SET = [
+  // [type, rotation z, rotation y]
+  ["coupling", Math.PI / 2, 0.35],
+  ["elbow90", 0, -0.35],
+  ["elbow45", 0.2, 0.3],
+  ["ubend", -Math.PI / 2, 0],
+  ["reducer", -Math.PI / 2, 0.3],
+  ["tee", 0.35, -0.4],
+];
+export const buildFittingsSet = (maxAniso, { width = 6.2 } = {}) => {
+  const mats = {
+    copper: copperMaterial(true, maxAniso, COPPER_TUBE),
+    ring: copperMaterial(false, maxAniso, COPPER_TUBE),
+    bore: new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.5, side: THREE.BackSide }),
+  };
+  mats.ring.side = THREE.DoubleSide;
+  const row = new THREE.Group();
+  const GAP = 0.7;
+  let x = 0;
+  SET.forEach(([type, rz, ry]) => {
+    const f = buildFitting(type, mats, maxAniso).group;
+    f.rotation.set(0, ry, rz);
+    const turned = new THREE.Group();
+    turned.add(f);
+    const { wrap, size } = centred(turned);
+    wrap.position.x = x + size.x / 2;
+    row.add(wrap);
+    x += size.x + GAP;
+  });
+  x -= GAP;
+  row.children.forEach((c) => (c.position.x -= x / 2));
+  row.scale.setScalar(width / x);
+  const object = new THREE.Group();
+  object.add(row);
+  applyFinish(object, FINISHES.hard);
+  return { object, caps: new THREE.Group() };
+};
 
 export function mountFittingsScene(container, { tab = "od", values = {}, animate = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });

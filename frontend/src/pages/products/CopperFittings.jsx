@@ -12,6 +12,7 @@ import fittingType3 from "../../assets/products/copperFitting/fittingType3.webp"
 import fromParasManiImg1 from "../../assets/products/copperFitting/fromParasManiImg1.webp";
 import fromParasManiImg2 from "../../assets/products/copperFitting/fromParasManiImg2.webp";
 import bottomImg from "../../assets/products/copperFitting/bottomImg.webp";
+import View3DButton from "../../components/product3d/View3DButton";
 import FittingTypesSection from "./copperFittings/FittingTypesSection";
 
 import CFAPplicationSection from "./copperFittings/CFApplicationSection";
@@ -103,6 +104,7 @@ const CopperFittings = () => {
 
             {/* Action Buttons */}
             <ProductHeroActions />
+            <View3DButton model="fittings" title="Copper Fittings" className="mt-4" />
           </div>
 
           {/* Image Column - Renders relative on mobile, absolute on desktop to cleanly exit the container constraint on the right side */}
