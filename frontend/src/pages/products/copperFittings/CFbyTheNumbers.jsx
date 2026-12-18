@@ -18,7 +18,7 @@ export default function CFbyTheNumbers() {
   const sizePct = (sizeIndex / (SIZE_STEPS.length - 1)) * 100;
   const fmtMM = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-  // Wall Thickness: continuous 0.70-3.25 mm, drawn to scale on a 22.23 mm O.D.
+  // Wall Thickness: continuous 0.70-3.25 mm, drawn to scale for a 22.23 mm tube (fixed socket I.D.)
   const WALL = { min: 0.70, max: 3.25 };
   const WALL_REF_OD = 22.23;
   const [wallPct, setWallPct] = useState(20);
@@ -252,7 +252,7 @@ export default function CFbyTheNumbers() {
                   {WALL.min.toFixed(2)} mm
                 </span>
                 <span className="text-[11px] sm:text-[12px] text-[#7A7A7A] text-center">
-                  to scale on {WALL_REF_OD.toFixed(2)} mm O.D.
+                  to scale for a {WALL_REF_OD.toFixed(2)} mm tube
                 </span>
                 <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors whitespace-nowrap" onClick={() => setWallPct(100)}>
                   {WALL.max.toFixed(2)} mm

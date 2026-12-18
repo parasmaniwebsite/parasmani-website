@@ -36,7 +36,6 @@ import {
   printMaterial,
   textCols,
 } from "./copperScene.js";
-import { boreRadius } from "./specScene.js";
 
 const DURATION = 1.1; // seconds per tab change
 const SPIN = 0.22; // rad/s, the size elbow's idle turn
@@ -690,12 +689,17 @@ export function mountFittingsScene(container, { tab = "od", values = {}, animate
 
   const buildWall = () => {
     /* A coupling lying at the straight tube's wall angle, seen close at one
-       open end so the wall reads as a ring. The slider changes the bore
-       only: the outside and its print never change. */
-    const g = 0.29 / RS; // socket outside = the straight tube's wall-view radius
+       open end so the wall reads as a ring. A socket has to take the same
+       22.23 mm tube whatever its wall, so the bore never changes: a thicker
+       wall grows the outside. */
+    const g = 0.29 / (RS * 1.15);
     const L = 2 * D + 0.24;
     const m = L / 2;
     const path = new PlanarPath(-m, 0).line(L);
+    const ri = RS; // the bore: the tube's outside, fixed
+    const mmToUnit = ri / (WALL_REF_OD / 2);
+    // Outside skin and print, built at radius RS and stretched round the
+    // axis (the path runs along X) as the wall changes.
     const outer = profile([
       [0, RS - 0.025],
       [0.05, RS],
@@ -705,19 +709,28 @@ export function mountFittingsScene(container, { tab = "od", values = {}, animate
       [L - 0.05, RS],
       [L, RS - 0.025],
     ]);
-    const coupling = new THREE.Group();
-    coupling.add(new THREE.Mesh(sweep(path, 0, L, outer, 192), mats.copper));
+    const shell = new THREE.Group();
+    shell.add(new THREE.Mesh(sweep(path, 0, L, outer, 192), mats.copper));
     [D * 0.5, L - D * 0.5].forEach((at) => {
-      coupling.add(printBand(path, at, RS, 0.25, maxAniso));
-      coupling.add(printBand(path, at, RS, 0.75, maxAniso));
+      shell.add(printBand(path, at, RS, 0.25, maxAniso));
+      shell.add(printBand(path, at, RS, 0.75, maxAniso));
     });
-    const bore = new THREE.Mesh(undefined, mats.bore);
+    // The tube stop: the bore pinched in by the rolled groove.
+    const inner = profile([
+      [0, ri],
+      [m - 0.14, ri],
+      [m, ri - 0.08],
+      [m + 0.14, ri],
+      [L, ri],
+    ]);
+    const bore = new THREE.Mesh(sweep(path, 0, L, inner, 128), mats.bore);
     const rings = [new THREE.Mesh(undefined, mats.ring), new THREE.Mesh(undefined, mats.ring)];
     rings[0].position.set(-m, 0, 0);
     rings[0].rotation.y = -Math.PI / 2;
     rings[1].position.set(m, 0, 0);
     rings[1].rotation.y = Math.PI / 2;
-    coupling.add(bore, ...rings);
+    const coupling = new THREE.Group();
+    coupling.add(shell, bore, ...rings);
     coupling.scale.setScalar(g);
     // Same turn as the straight tube's wall view (its tube runs along -X here).
     const tilt = new THREE.Group();
@@ -729,20 +742,12 @@ export function mountFittingsScene(container, { tab = "od", values = {}, animate
     const set = (w) => {
       if (w === wall) return;
       wall = w;
-      const ri = boreRadius(RS, w, WALL_REF_OD);
-      // The tube stop: the bore pinched in by the rolled groove.
-      const inner = profile([
-        [0, ri],
-        [m - 0.14, ri],
-        [m, ri - 0.08],
-        [m + 0.14, ri],
-        [L, ri],
-      ]);
-      bore.geometry?.dispose();
-      bore.geometry = sweep(path, 0, L, inner, 128);
+      const ro = ri + w * mmToUnit;
+      const f = ro / RS;
+      shell.scale.set(1, f, f);
       rings.forEach((r) => {
         r.geometry?.dispose();
-        r.geometry = new THREE.RingGeometry(ri, RS - 0.025, 128, 1);
+        r.geometry = new THREE.RingGeometry(ri, (RS - 0.025) * f, 128, 1);
       });
     };
     return {
