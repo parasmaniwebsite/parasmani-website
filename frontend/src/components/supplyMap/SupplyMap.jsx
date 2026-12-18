@@ -30,6 +30,31 @@ const COMPACT_QUERY = "(max-width: 1023px)";
    page, so the visitor sees which zone it is before opening it from the list. */
 const TOUCH_QUERY = "(hover: none)";
 
+/* Export view: hovering "Export Enquiries" zooms the map out from India to
+   the world. The world outline (worldMap.js, ~12 KB gzip) is loaded only
+   when the visitor's pointer first comes near the map.
+
+   Everything is drawn in India-map units. The world layer is placed so that
+   India's box in the world outline sits on the India map; the "camera" (a
+   CSS transform on one group) then either shows India at full size or
+   shrinks everything so the whole world fits the same frame. */
+const VIEW_W = MAP_WIDTH + 20; // matches the viewBox below
+const VIEW_H = MAP_HEIGHT + 20;
+
+const worldLayout = (world) => {
+  const box = world.WORLD_INDIA_BOX;
+  // World units -> India-map units, uniform scale, India boxes centred.
+  const s = Math.min(MAP_WIDTH / box.w, MAP_HEIGHT / box.h);
+  const tx = MAP_WIDTH / 2 - (box.x + box.w / 2) * s;
+  const ty = MAP_HEIGHT / 2 - (box.y + box.h / 2) * s;
+  // Camera for the world view: fit the whole world (in India units) into
+  // the frame, centred vertically.
+  const c = VIEW_W / (world.WORLD_WIDTH * s);
+  const camX = -10 - tx * c;
+  const camY = -10 + (VIEW_H - world.WORLD_HEIGHT * s * c) / 2 - ty * c;
+  return { s, tx, ty, c, camX, camY };
+};
+
 const useMedia = (query) => {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
@@ -57,11 +82,14 @@ const useMedia = (query) => {
    no library. */
 const SupplyMap = () => {
   const [activeZone, setActiveZone] = useState(null);
+  const [world, setWorld] = useState(null);
+  const [exportView, setExportView] = useState(false);
   const navigate = useNavigate();
   const isCompact = useMedia(COMPACT_QUERY);
   const isTouch = useMedia(TOUCH_QUERY);
 
   const fillFor = (zoneId) => {
+    if (exportView && world) return COPPER; // India stands out on the world map
     if (activeZone) return activeZone === zoneId ? COPPER : GREY;
     return isCompact ? ZONE_BY_ID[zoneId].tint : GREY;
   };
@@ -79,8 +107,28 @@ const SupplyMap = () => {
   const hover = (zoneId) => (isTouch ? undefined : () => setActiveZone(zoneId));
   const clearHover = isTouch ? undefined : () => setActiveZone(null);
 
+  // Fetch the world outline the first time a pointer comes near the map.
+  const loadWorld = () => {
+    if (world || isTouch) return;
+    import("./worldMap.js").then((m) => setWorld(m));
+  };
+  const showWorld = isTouch ? undefined : () => {
+    loadWorld();
+    setExportView(true);
+  };
+  const hideWorld = isTouch ? undefined : () => setExportView(false);
+
+  const zoomed = exportView && world;
+  const L = world ? worldLayout(world) : null;
+  // Camera: identity for India, shrink-to-world for the export view.
+  // (transform-box: view-box puts the transform origin at user-space 0,0.)
+  const camera = zoomed ? `matrix(${L.c}, 0, 0, ${L.c}, ${L.camX}, ${L.camY})` : "matrix(1, 0, 0, 1, 0, 0)";
+  const markerAt = zoomed
+    ? `translate(${L.c * FACTORY_POINT.x + L.camX}px, ${L.c * FACTORY_POINT.y + L.camY}px)`
+    : `translate(${FACTORY_POINT.x}px, ${FACTORY_POINT.y}px)`;
+
   return (
-    <div className="mt-10 border-t border-[#141C3A]/10 pt-10 md:mt-12 md:pt-12">
+    <div className="mt-10 border-t border-[#141C3A]/10 pt-10 md:mt-12 md:pt-12" onMouseEnter={loadWorld}>
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0">
         {/* Intro */}
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
@@ -101,31 +149,56 @@ const SupplyMap = () => {
             aria-hidden="true"
             onMouseLeave={clearHover}
           >
-            {STATES.map((state) => (
-              <path
-                key={state.name}
-                d={state.d}
-                fill={fillFor(state.zone)}
-                stroke="#FFFFFF"
-                strokeWidth="1"
-                strokeLinejoin="round"
-                className="cursor-pointer transition-[fill] duration-200"
-                onMouseEnter={hover(state.zone)}
-                onClick={() => onMapClick(state.zone)}
-              />
-            ))}
+            {/* Camera group: India at full size, or the whole world. */}
+            <g
+              className="transition-transform duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none [transform-box:view-box] [transform-origin:0_0]"
+              style={{ transform: camera }}
+            >
+              {world && (
+                <g transform={`translate(${L.tx} ${L.ty}) scale(${L.s})`}>
+                  <path
+                    d={world.WORLD_PATH}
+                    fill={GREY}
+                    stroke="#FFFFFF"
+                    strokeWidth="0.6"
+                    vectorEffect="non-scaling-stroke"
+                    strokeLinejoin="round"
+                    className={`transition-opacity duration-700 motion-reduce:transition-none ${zoomed ? "opacity-100" : "opacity-0"}`}
+                    pointerEvents="none"
+                  />
+                </g>
+              )}
 
-            {/* Factory marker: Umbergaon, Gujarat */}
-            <g pointerEvents="none">
+              {STATES.map((state) => (
+                <path
+                  key={state.name}
+                  d={state.d}
+                  fill={fillFor(state.zone)}
+                  stroke="#FFFFFF"
+                  strokeWidth={zoomed ? 0 : 1}
+                  vectorEffect="non-scaling-stroke"
+                  strokeLinejoin="round"
+                  className="cursor-pointer transition-[fill,stroke-width] duration-200"
+                  onMouseEnter={hover(state.zone)}
+                  onClick={() => onMapClick(state.zone)}
+                />
+              ))}
+            </g>
+
+            {/* Factory marker: Umbergaon, Gujarat. Kept outside the camera so
+                it stays the same size in the world view. */}
+            <g
+              pointerEvents="none"
+              className="transition-transform duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none [transform-box:view-box] [transform-origin:0_0]"
+              style={{ transform: markerAt }}
+            >
               <circle
-                cx={FACTORY_POINT.x}
-                cy={FACTORY_POINT.y}
                 r="7"
                 fill="#19234D"
                 className="animate-factory-pulse [transform-box:fill-box] [transform-origin:center]"
               />
-              <circle cx={FACTORY_POINT.x} cy={FACTORY_POINT.y} r="11" fill="#19234D" fillOpacity="0.15" />
-              <circle cx={FACTORY_POINT.x} cy={FACTORY_POINT.y} r="5" fill="#19234D" stroke="#FFFFFF" strokeWidth="2" />
+              <circle r="11" fill="#19234D" fillOpacity="0.15" />
+              <circle r="5" fill="#19234D" stroke="#FFFFFF" strokeWidth="2" />
             </g>
           </svg>
 
@@ -190,6 +263,13 @@ const SupplyMap = () => {
           <li>
             <Link
               to="/copper-tubes-export"
+              onMouseEnter={showWorld}
+              onMouseLeave={hideWorld}
+              onFocus={() => {
+                loadWorld();
+                setExportView(true);
+              }}
+              onBlur={() => setExportView(false)}
               className="group flex items-center justify-between py-[14px]"
             >
               <span className="flex items-center gap-3">
