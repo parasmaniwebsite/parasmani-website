@@ -199,22 +199,21 @@ const placeCap = (cap, pos, dir) => {
 /* Straight tube: outer skin and end rings from a lathe profile with slightly
    softened cut edges, a dark copper bore, a dot-matrix print line, and caps.
    Lies flat on the ground along X. */
-const buildTube = (maxAniso) => {
-  const R = 0.29; // outer radius
-  const r = 0.25; // inner radius (wall exaggerated slightly to read on screen)
-  const L = 6.4;
+export const buildTube = (maxAniso, { R = 0.29, r = 0.25, L = 6.4 } = {}) => {
+  // R outer radius, r inner (the viewer's default wall is exaggerated
+  // slightly to read on screen), L length.
   const e = 0.006; // edge softening: real cut ends are never razor sharp
-  const outerPts = [
-    new THREE.Vector2(r, -L / 2 + e),
-    new THREE.Vector2(r + e, -L / 2),
+  const profile = (ri) => [
+    new THREE.Vector2(ri, -L / 2 + e),
+    new THREE.Vector2(ri + e, -L / 2),
     new THREE.Vector2(R - e, -L / 2),
     new THREE.Vector2(R, -L / 2 + e),
     new THREE.Vector2(R, L / 2 - e),
     new THREE.Vector2(R - e, L / 2),
-    new THREE.Vector2(r + e, L / 2),
-    new THREE.Vector2(r, L / 2 - e),
+    new THREE.Vector2(ri + e, L / 2),
+    new THREE.Vector2(ri, L / 2 - e),
   ];
-  const outer = new THREE.Mesh(new THREE.LatheGeometry(outerPts, 160), copperMaterial(false, maxAniso, COPPER_TUBE));
+  const outer = new THREE.Mesh(new THREE.LatheGeometry(profile(r), 192), copperMaterial(false, maxAniso, COPPER_TUBE));
   outer.material.side = THREE.DoubleSide;
   // Inside: still copper, but in shadow, so a deep dark copper.
   const bore = new THREE.Mesh(
@@ -262,12 +261,22 @@ const buildTube = (maxAniso) => {
   const group = new THREE.Group();
   group.add(tube);
   group.rotation.set(0.3, 0.75, -0.1);
-  return { object: group, caps };
+  // Reshape the wall in place (spec preview slider): new inner radius.
+  const setInner = (ri) => {
+    outer.geometry.dispose();
+    outer.geometry = new THREE.LatheGeometry(profile(ri), 192);
+    bore.scale.set(ri / r, 1, ri / r);
+  };
+  return { object: group, caps, tube, L, setInner };
 };
 
 /* Pancake coil: tube swept along a tight Archimedean spiral lying flat in the
    XZ plane, wound close like the coil photo, with caps on both ends. */
-export const buildCoil = (maxAniso, { turns = 14, r0 = 0.62, pitch = 0.074, tubeRadius = 0.034 } = {}) => {
+export const buildCoil = (
+  maxAniso,
+  { turns = 14, r0 = 0.62, pitch = 0.074, tubeRadius = 0.034, radial = 24 } = {},
+) => {
+  // radial: sides round the tube; close-ups need more to keep the cut round.
   // pitch: radial step per turn, just over the tube diameter.
   const pts = [];
   const steps = turns * 90;
@@ -277,7 +286,7 @@ export const buildCoil = (maxAniso, { turns = 14, r0 = 0.62, pitch = 0.074, tube
     pts.push(new THREE.Vector3(Math.cos(t) * rad, 0, Math.sin(t) * rad));
   }
   const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
-  const geo = new THREE.TubeGeometry(curve, steps, tubeRadius, 24, false);
+  const geo = new THREE.TubeGeometry(curve, steps, tubeRadius, radial, false);
   const mesh = new THREE.Mesh(geo, copperMaterial(true, maxAniso));
   mesh.material.side = THREE.DoubleSide;
 
@@ -307,7 +316,7 @@ export const buildCoil = (maxAniso, { turns = 14, r0 = 0.62, pitch = 0.074, tube
     }
     const piece = new THREE.CatmullRomCurve3(piecePts);
     return new THREE.Mesh(
-      new THREE.TubeGeometry(piece, 48, tubeRadius * 1.004, 24, false),
+      new THREE.TubeGeometry(piece, 48, tubeRadius * 1.004, radial, false),
       printMaterial(canvas, maxAniso),
     );
   });
@@ -320,7 +329,7 @@ export const buildCoil = (maxAniso, { turns = 14, r0 = 0.62, pitch = 0.074, tube
 
   const group = new THREE.Group();
   group.add(mesh, ...prints, caps);
-  return { object: group, caps };
+  return { object: group, caps, curve, tubeRadius };
 };
 
 export function mountCopperScene(

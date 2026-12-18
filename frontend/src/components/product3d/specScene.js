@@ -1,64 +1,46 @@
 /**
  * Small three.js scenes for the "Scale Preview" panels on the product pages.
  * Imported only through a dynamic import() in SpecPreview3D.jsx, and shares
- * three.js and the copper materials with the product 3D viewer.
+ * three.js, the copper materials and the models with the product 3D viewer.
  *
  *  - "coilOD": a pancake coil whose tube gets thicker with the chosen outer
- *    diameter. The coil keeps its overall size, so a thicker tube means fewer
- *    turns, as on real coils.
- *  - "wall": the cut end of a tube, seen at an angle, whose copper wall gets
- *    thicker (and bore smaller) with the chosen wall thickness, in true
- *    proportion to a reference outer diameter.
+ *    diameter. The number of turns stays the same, so the coil grows outward
+ *    with the tube instead of looking shorter; the camera is set for the
+ *    largest size, so the growth shows.
+ *  - "wall", soft (coil page): a still close-up of a coil's cut end at a low
+ *    angle, the rest of the coil running out of frame.
+ *  - "wall", hard (straight tube page): the viewer's straight tube, still, at
+ *    the viewer's angle, framed on its open end.
+ *  In both wall views the wall is to scale for a tube of refOD mm: the bore
+ *  radius is R * (1 - wall / (refOD / 2)).
  *
  * mountSpecScene(container, { mode, value, refOD, hard, animate })
- *   (hard: straight-tube copper tone instead of the softer coil tone)
  *   -> { update(value), setActive(on), dispose() }
- * No controls: the panel is a preview driven by the slider, so the canvas
- * never captures scrolling or dragging.
+ * No controls: the panel is driven by its slider, so the canvas never
+ * captures scrolling or dragging.
  */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { BORE, COPPER, COPPER_TUBE, buildCoil, copperMaterial } from "./copperScene.js";
+import { BORE, COPPER, buildCoil, buildTube, copperMaterial } from "./copperScene.js";
 
-/* ---------- Coil OD ----------
-   Tube radius follows the OD across the coil sizes (4.76 to 22.23 mm),
-   exaggerated at the thin end so the smallest tube still reads. */
+/* ---------- Coil OD ---------- */
 const OD_MIN = 4.76;
 const OD_MAX = 22.23;
-const COIL_R0 = 0.62; // inner radius of the coil
-const COIL_OUTER = 1.66; // outer radius, kept the same at every size
-const coilParams = (od) => {
+const COIL_TURNS = 11;
+const COIL_R0 = 0.8;
+// Tube radius follows the OD, a little exaggerated at the thin end so the
+// smallest tube still reads.
+const tubeRadiusFor = (od) => {
   const k = THREE.MathUtils.clamp((od - OD_MIN) / (OD_MAX - OD_MIN), 0, 1);
-  const tubeRadius = 0.02 + k * 0.058;
-  const pitch = tubeRadius * 2.18; // turns sit just clear of each other
-  const turns = Math.max(5, Math.round((COIL_OUTER - COIL_R0) / pitch));
-  return { tubeRadius, pitch, turns, r0: COIL_R0 };
+  return 0.02 + k * 0.058;
 };
-
-/* ---------- Wall ----------
-   A short tube on its side, open end toward the viewer. R is fixed; the bore
-   radius is R * (1 - wall / (refOD / 2)), so the wall is to scale for a tube
-   of the reference OD. */
-const SEG_R = 0.62;
-const SEG_L = 2.4;
-const wallInner = (wall, refOD) => SEG_R * Math.max(0.2, 1 - wall / (refOD / 2));
-
-const segmentGeometry = (r) => {
-  const R = SEG_R;
-  const L = SEG_L;
-  const e = 0.006; // softened cut edges
-  const pts = [
-    new THREE.Vector2(r, -L / 2 + e),
-    new THREE.Vector2(r + e, -L / 2),
-    new THREE.Vector2(R - e, -L / 2),
-    new THREE.Vector2(R, -L / 2 + e),
-    new THREE.Vector2(R, L / 2 - e),
-    new THREE.Vector2(R - e, L / 2),
-    new THREE.Vector2(r + e, L / 2),
-    new THREE.Vector2(r, L / 2 - e),
-  ];
-  return new THREE.LatheGeometry(pts, 192);
+const coilParams = (od) => {
+  const tubeRadius = tubeRadiusFor(od);
+  return { tubeRadius, pitch: tubeRadius * 2.18, turns: COIL_TURNS, r0: COIL_R0 };
 };
+const COIL_FIT = COIL_R0 + COIL_TURNS * tubeRadiusFor(OD_MAX) * 2.18 + 0.1;
+
+const boreRadius = (R, wall, refOD) => R * Math.max(0.2, 1 - wall / (refOD / 2));
 
 export function mountSpecScene(
   container,
@@ -81,13 +63,11 @@ export function mountSpecScene(
   scene.environment = envTexture;
   scene.environmentIntensity = 1.5;
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  const holder = new THREE.Group(); // turned by the idle animation
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+  const holder = new THREE.Group(); // turned by the coil's idle animation
   scene.add(holder);
 
-  let fitRadius = 1;
-  let built = null; // current model, rebuilt or reshaped on update()
-
+  const owned = []; // everything to dispose
   const disposeObject = (obj) => {
     obj.traverse((o) => {
       if (!o.isMesh) return;
@@ -98,102 +78,151 @@ export function mountSpecScene(
     });
   };
 
-  // Coil: rebuilt per size (eight discrete steps, cheap enough).
-  const showCoil = (od) => {
-    if (built) {
-      holder.remove(built.object);
-      disposeObject(built.object);
-    }
-    built = buildCoil(maxAniso, coilParams(od));
-    built.caps.visible = true;
-    holder.add(built.object);
+  // Framing: the camera looks at `target` from direction `dir`, backed off so
+  // a sphere of `fit` around the target fills the frame at any aspect.
+  let target = new THREE.Vector3();
+  let dir = new THREE.Vector3(0, 0, 1);
+  let fit = 1;
+  const place = () => {
+    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
+    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
+    const dist = fit / Math.sin(Math.min(vHalf, hHalf));
+    camera.position.copy(target).addScaledVector(dir, dist);
+    camera.lookAt(target);
   };
 
-  // Wall: one tube whose lathe profile and bore are reshaped per value.
-  let outer = null;
-  let bore = null;
-  const showWall = (wall) => {
-    const r = wallInner(wall, refOD);
-    if (!outer) {
-      outer = new THREE.Mesh(segmentGeometry(r), copperMaterial(false, maxAniso, hard ? COPPER_TUBE : COPPER));
-      outer.material.side = THREE.DoubleSide;
-      bore = new THREE.Mesh(
-        new THREE.CylinderGeometry(1, 1, SEG_L - 0.012, 128, 1, true),
-        new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.5, side: THREE.BackSide }),
-      );
-      const tube = new THREE.Group();
-      tube.add(outer, bore);
-      // Lying along the view direction, open end toward the camera, tilted
-      // so the end face and some length both show.
-      tube.rotation.x = Math.PI / 2;
-      const group = new THREE.Group();
-      group.add(tube);
-      group.rotation.set(0.32, -0.62, 0);
-      built = { object: group };
-      holder.add(group);
-    } else {
-      outer.geometry.dispose();
-      outer.geometry = segmentGeometry(r);
-    }
-    bore.scale.set(r, 1, r);
-  };
+  let update = () => {};
 
   if (mode === "coilOD") {
-    camera.position.set(0, 4.4, 2.4); // from above, like the coil photo
-    fitRadius = COIL_OUTER + 0.1;
-    showCoil(value);
-  } else {
-    camera.position.set(0, 0, 5);
-    fitRadius = 1.45;
-    showWall(value);
-  }
-  camera.lookAt(0, 0, 0);
+    let built = null;
+    const show = (od) => {
+      if (built) {
+        holder.remove(built.object);
+        disposeObject(built.object);
+      }
+      built = buildCoil(maxAniso, coilParams(od));
+      holder.add(built.object);
+    };
+    show(value);
+    owned.push(() => built && disposeObject(built.object));
+    dir = new THREE.Vector3(0, 4.4, 2.4).normalize(); // from above, like the coil photo
+    fit = COIL_FIT;
+    update = show;
+  } else if (!hard) {
+    /* Soft wall: a 1/2" coil, still, seen low and close at its outer cut end.
+       The coil's outer skin is open at the ends, so the end gets a ring face
+       (the wall) and a short dark bore just inside it. */
+    const built = buildCoil(maxAniso, { ...coilParams(refOD), radial: 128 });
+    built.caps.visible = false;
+    holder.add(built.object);
+    const { curve, tubeRadius: R } = built;
+    const end = curve.getPoint(1);
+    const out = curve.getTangent(1); // pointing out of the open end
+    const along = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), out);
 
-  // Keep the model's bounding sphere inside the frame at any aspect.
-  const dir = camera.position.clone().normalize();
+    // Bore: a short dark tube just inside the end, following the curve.
+    const boreLen = 0.03; // fraction of the coil's length: several tube diameters
+    const boreCurve = new THREE.CatmullRomCurve3(
+      Array.from({ length: 25 }, (_, i) => curve.getPointAt(1 - boreLen + (i / 24) * boreLen)),
+    );
+    // Inside: copper in shadow, matte and dark, fading into the tube.
+    const boreMat = new THREE.MeshStandardMaterial({ color: BORE, metalness: 0.9, roughness: 0.6, envMapIntensity: 0.35, side: THREE.BackSide });
+    const ringMat = copperMaterial(false, maxAniso, COPPER);
+    ringMat.side = THREE.DoubleSide;
+    let bore = null;
+    let ring = null;
+    const show = (wall) => {
+      const r = boreRadius(R, wall, refOD);
+      if (bore) {
+        bore.geometry.dispose();
+        ring.geometry.dispose();
+      } else {
+        bore = new THREE.Mesh(undefined, boreMat);
+        ring = new THREE.Mesh(undefined, ringMat);
+        ring.position.copy(end);
+        ring.quaternion.copy(along);
+        built.object.add(bore, ring);
+      }
+      bore.geometry = new THREE.TubeGeometry(boreCurve, 64, r, 128, false);
+      ring.geometry = new THREE.RingGeometry(r, R * 1.001, 128, 1);
+    };
+    show(value);
+    owned.push(() => disposeObject(built.object));
+
+    // Camera: in front of the end, a little outside the coil and above it,
+    // so the cut face and the winding behind it both show.
+    const outward = new THREE.Vector3(end.x, 0, end.z).normalize();
+    dir = out.clone().multiplyScalar(1).addScaledVector(outward, 0.55).add(new THREE.Vector3(0, 0.32, 0)).normalize();
+    target = end.clone().addScaledVector(out, -R * 2.2);
+    fit = R * 4.2;
+    update = show;
+  } else {
+    /* Hard wall: the viewer's straight tube (print included), still, at the
+       viewer's angle, framed on its near open end with the length running
+       off to the right. */
+    const R = 0.29;
+    const built = buildTube(maxAniso, { R, r: boreRadius(R, value, refOD), L: 6.4 });
+    built.caps.visible = false;
+    holder.add(built.object);
+    holder.updateMatrixWorld(true);
+    const end = built.tube.localToWorld(new THREE.Vector3(0, built.L / 2, 0));
+    const far = built.tube.localToWorld(new THREE.Vector3(0, -built.L / 2, 0));
+    owned.push(() => disposeObject(built.object));
+    // Between the viewer's camera angle and the tube's own axis, so the open
+    // end faces the viewer the way it does after a turn in the viewer.
+    const axis = end.clone().sub(far).normalize();
+    dir = new THREE.Vector3(0, 1.2, 5).normalize().addScaledVector(axis, 0.75).normalize();
+    target = end.clone().lerp(far, 0.1);
+    fit = 0.78;
+    update = (wall) => built.setInner(boreRadius(R, wall, refOD));
+  }
+
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = container;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    const vHalf = THREE.MathUtils.degToRad(camera.fov / 2);
-    const hHalf = Math.atan(Math.tan(vHalf) * camera.aspect);
-    const dist = (fitRadius / Math.sin(Math.min(vHalf, hHalf))) * 1.02;
-    camera.position.copy(dir).multiplyScalar(dist);
-    camera.lookAt(0, 0, 0);
+    place();
   };
   resize();
-  const ro = new ResizeObserver(resize);
-  ro.observe(container);
 
-  // Idle motion: the coil turns slowly on its axis (the print and ends move
-  // past); the tube sways a little so the light runs over the cut face.
+  // Only the OD coil moves: a slow turn on its axis. The wall views are still.
+  const spins = mode === "coilOD" && animate;
   const clock = new THREE.Clock();
   let active = true;
   let frame = 0;
+  let dirty = true; // still views redraw only when something changes
+  const ro = new ResizeObserver(() => {
+    resize();
+    dirty = true;
+  });
+  ro.observe(container);
   const loop = () => {
     if (!active) return;
-    const t = clock.getElapsedTime();
-    if (animate) {
-      if (mode === "coilOD") holder.rotation.y = t * 0.12;
-      else holder.rotation.y = Math.sin(t * 0.45) * 0.22;
+    if (spins) {
+      holder.rotation.y = clock.getElapsedTime() * 0.12;
+      dirty = true;
     }
-    renderer.render(scene, camera);
+    if (dirty) {
+      renderer.render(scene, camera);
+      dirty = false;
+    }
     frame = requestAnimationFrame(loop);
   };
   loop();
 
   return {
     update(next) {
-      if (mode === "coilOD") showCoil(next);
-      else showWall(next);
+      update(next);
+      dirty = true;
     },
     setActive(next) {
       if (next === active) return;
       active = next;
       if (active) {
         clock.start();
+        dirty = true;
         loop();
       } else {
         clock.stop();
@@ -204,7 +233,7 @@ export function mountSpecScene(
       active = false;
       cancelAnimationFrame(frame);
       ro.disconnect();
-      if (built) disposeObject(built.object);
+      owned.forEach((fn) => fn());
       envTexture.dispose();
       pmrem.dispose();
       renderer.dispose();
