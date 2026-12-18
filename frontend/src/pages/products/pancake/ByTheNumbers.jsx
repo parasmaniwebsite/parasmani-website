@@ -29,6 +29,14 @@ export default function SpecificationsSection() {
     // Compute precise continuous wall readout on the fly
     const currentWall = getLinearValue(wallSliderVal, limits.wall.min, limits.wall.max);
 
+    // Coil length in metres (3 m to 16 m), starting at the standard 15.24 m.
+    const LENGTH_MIN = 3;
+    const LENGTH_MAX = 16;
+    const LENGTH_STANDARD = 15.24;
+    const [coilLength, setCoilLength] = useState(LENGTH_STANDARD);
+    const lengthPct = ((coilLength - LENGTH_MIN) / (LENGTH_MAX - LENGTH_MIN)) * 100;
+    const standardPct = ((LENGTH_STANDARD - LENGTH_MIN) / (LENGTH_MAX - LENGTH_MIN)) * 100;
+
     const specDetails = {
         od: {
             label: `OD: ${odValue.toFixed(2)} mm`,
@@ -203,7 +211,7 @@ export default function SpecificationsSection() {
                             <span className='text-[#272727] font-light mr-1'>
                                 {activeTab === 'od' && `${odValue.toFixed(2)} mm`}
                                 {activeTab === 'wall' && `${currentWall.toFixed(2)} mm`}
-                                {activeTab === 'length' && `3 m – 16 m`}
+                                {activeTab === 'length' && `${coilLength.toFixed(2)} m`}
                                 {activeTab === 'temper' && `Soft Annealed`}
                             </span>
                             <span className='text-[#9C9C9C] font-light mr-1'>
@@ -217,21 +225,17 @@ export default function SpecificationsSection() {
             If the active tab is 'temper', we clear the standard padded absolute bounds (top-14 bottom-24 px-4)
             and let the inner container span the absolute bottom-right corner ('inset-0 justify-end items-end').
           */}
-                    <div className={`absolute z-0 flex pointer-events-none overflow-hidden transition-all duration-300 ${activeTab === 'temper'
-                            ? 'inset-0 justify-end items-center sm:items-end p-0'
-                            : activeTab === 'length'
-                                ? 'inset-x-0 px-1 sm:px-2 top-9 sm:top-10 bottom-1 justify-center items-center'
-                                : activeTab === 'wall'
-                                    ? 'inset-0' // close-up fills the panel edge to edge
-                                    : 'inset-x-0 px-2 sm:px-4 top-10 sm:top-12 bottom-20 sm:bottom-24 justify-center items-center'
-                        }`}>
-                        {activeTab === 'wall' ? (
-                            <div className="w-full h-full relative">
-                            <SpecPreview3D
-                                mode="wall"
-                                value={currentWall}
-                                refOD={WALL_REF_OD}
-                                fallback={
+                    {/* One persistent 3D scene for all four tabs: changing tab glides
+                        the camera to the new view while the coil models crossfade.
+                        Until the 3D is up (or without WebGL) the old per-tab image
+                        is the fallback. */}
+                    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+                        <SpecPreview3D
+                            mode="coil"
+                            tab={activeTab}
+                            values={{ od: odValue, wall: currentWall, length: coilLength }}
+                            fallback={
+                                activeTab === 'wall' ? (
                                 <svg
                                     viewBox="-130 -130 260 260"
                                     className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 filter drop-shadow-[0_12px_24px_rgba(61,26,8,0.4)]"
@@ -307,42 +311,20 @@ export default function SpecificationsSection() {
                                         className="transition-all duration-100 ease-out"
                                     />
                                 </svg>
-                                }
-                            />
-                            </div>
-                        ) : activeTab === 'od' ? (
-                            <SpecPreview3D
-                                mode="coilOD"
-                                value={odValue}
-                                fallback={
+                                ) : (
                                     <img
-                                        src={od}
-                                        alt={specDetails.od.alt}
-                                        style={{ transform: `scale(${0.5 + (currentOdPct / 100) * 0.6})` }}
-                                        className="w-full h-full max-h-[270px] sm:max-h-[380px] md:max-h-[450px] object-contain select-none pointer-events-none"
+                                        src={specDetails[activeTab].image}
+                                        alt={specDetails[activeTab].alt}
+                                        style={activeTab === 'od' ? { transform: `scale(${0.5 + (currentOdPct / 100) * 0.6})` } : undefined}
+                                        className="w-full h-full max-h-[70%] object-contain select-none pointer-events-none"
                                     />
-                                }
-                            />
-                        ) : (
-                            <img
-                                key={activeTab}
-                                src={specDetails[activeTab].image}
-                                alt={specDetails[activeTab].alt}
-                                style={{
-                                    transform:
-                                        activeTab === 'od' ? `scale(${0.5 + (currentOdPct / 100) * 0.6})` : 'none'
-                                }}
-                                className={`transition-transform duration-300 ease-out select-none pointer-events-none object-contain
-                  ${activeTab === 'od' ? 'w-full h-full max-w-[115%] max-h-[270px] sm:max-h-[380px] md:max-h-[450px]' : ''}
-                  ${activeTab === 'length' ? 'w-full h-full max-w-full max-h-full' : ''}
-                  ${activeTab === 'temper' ? 'w-full sm:w-[95%] md:w-[92%] h-auto object-right-bottom ml-auto translate-y-4 sm:translate-y-6 lg:translate-y-8' : ''}
-                `}
-                            />
-                        )}
+                                )
+                            }
+                        />
                     </div>
 
                     {/* Bottom Dynamic Interactive Slider Control Track Station */}
-                    <div className={`w-full max-w-xl mx-auto px-1 pb-1 relative z-10 mt-auto transition-all duration-300 ${['length', 'temper'].includes(activeTab) ? 'opacity-0 pointer-events-none h-0 pt-0 overflow-hidden' : 'opacity-100'}`}>
+                    <div className={`w-full max-w-xl mx-auto px-1 pb-1 relative z-10 mt-auto transition-all duration-300 ${['temper'].includes(activeTab) ? 'opacity-0 pointer-events-none h-0 pt-0 overflow-hidden' : 'opacity-100'}`}>
 
                         {/* FIXED STEP INTERACTIVE CONTROLLER FOR SIZE RANGE (OD) */}
                         {activeTab === 'od' && (
@@ -411,6 +393,82 @@ export default function SpecificationsSection() {
                                             </button>
                                         );
                                     })}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* CONTINUOUS CONTROLLER FOR COIL LENGTH */}
+                        {activeTab === 'length' && (
+                            <div className="w-full flex flex-col">
+                                {/* px-4 gutter gives the centred tooltip room at either extreme */}
+                                <div className="relative w-full mb-5 pt-4 px-4 sm:px-6 flex items-center h-6">
+                                    <div className="relative w-full h-full flex items-center">
+                                        {/* Centred Floating Tooltip Bubble Container */}
+                                        <div
+                                            className="absolute bottom-full mb-7 pointer-events-none z-30 flex flex-col items-center"
+                                            style={{
+                                                left: `${lengthPct}%`,
+                                                transform: 'translateX(-50%)'
+                                            }}
+                                        >
+                                            <div className="bg-[#BC6C3D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                                                {coilLength.toFixed(2)} m
+                                                {/* Arrow Pin */}
+                                                <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
+                                            </div>
+                                        </div>
+
+                                        {/* Underlay Track Rails */}
+                                        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-[#E9D6C5] rounded-full">
+                                            <div
+                                                className="h-full bg-[#BC6C3D] rounded-full"
+                                                style={{ width: `${lengthPct}%` }}
+                                            />
+                                        </div>
+
+                                        {/* Standard 15.24 m (50 ft) landmark */}
+                                        <button
+                                            type="button"
+                                            onClick={() => setCoilLength(LENGTH_STANDARD)}
+                                            className="absolute w-2.5 h-2.5 rounded-full bg-[#FAF3EC] border border-[#BC6C3D] shadow-sm hover:scale-125 transition-transform duration-150 z-40 top-1/2 cursor-pointer focus:outline-none"
+                                            style={{
+                                                left: `${standardPct}%`,
+                                                transform: 'translate(-50%, -50%)'
+                                            }}
+                                            title="Jump to the standard 15.24 m coil"
+                                        />
+
+                                        {/* Dynamic Sliding Middle Thumb Node */}
+                                        <div
+                                            className="absolute w-4 h-4 rounded-full border-[3px] bg-[#BC6C3D] border-[#FAF3EC] shadow-md pointer-events-none z-20 top-1/2"
+                                            style={{
+                                                left: `${lengthPct}%`,
+                                                transform: 'translate(-50%, -50%)'
+                                            }}
+                                        />
+
+                                        {/* Range Slider input driving full values smoothly */}
+                                        <input
+                                            type="range"
+                                            min={LENGTH_MIN}
+                                            max={LENGTH_MAX}
+                                            step="0.01"
+                                            value={coilLength}
+                                            onChange={(e) => setCoilLength(Number(e.target.value))}
+                                            className="w-full h-full opacity-0 cursor-pointer relative z-30"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex justify-between px-4 sm:px-6 text-xs sm:text-sm text-[#231F20]/70 font-light font-albert">
+                                    <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors" onClick={() => setCoilLength(LENGTH_MIN)}>
+                                        {LENGTH_MIN} m
+                                    </span>
+                                    <span className="text-[11px] sm:text-[12px] text-[#7A7A7A] text-center">
+                                        standard coil 15.24 m (50 ft)
+                                    </span>
+                                    <span className="cursor-pointer hover:text-[#BC6C3D] transition-colors" onClick={() => setCoilLength(LENGTH_MAX)}>
+                                        {LENGTH_MAX} m
+                                    </span>
                                 </div>
                             </div>
                         )}

@@ -18,6 +18,13 @@ const STANDARD_LENGTH_PCT =
 
 export default function SpecificationsSection() {
   const [activeTab, setActiveTab] = useState('od');
+  // Temper shown in the 3D preview: the tube bends as far as it allows.
+  const [temper, setTemper] = useState('Half Hard');
+  const TEMPERS = [
+    { id: 'Hard', label: 'Hard', short: 'H' },
+    { id: 'Half Hard', label: 'Half Hard', short: 'HH' },
+    { id: 'Quarter Hard', label: 'Quarter Hard', short: 'QH' },
+  ];
 
   // Continuous fluid ranges driven directly from the input scales (0 to 100)
   const [odSliderVal, setOdSliderVal] = useState(0);
@@ -109,8 +116,6 @@ export default function SpecificationsSection() {
 
   const dynamicLengthHeight = `${getLengthHeightPct(currentLength)}%`;
   
-  // The 3D wall preview draws the wall to scale on a tube of this OD.
-  const WALL_REF_OD = 22.23;
   const outerRadius = 100; 
   const computedStroke = 8 + (wallSliderVal / 100) * 27; 
   const innerRadius = outerRadius - computedStroke;
@@ -256,7 +261,7 @@ export default function SpecificationsSection() {
               Scale Preview
             </span>
             <div className="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full border border-[#C68344]   text-[17px] font-medium text-[#9C9C9C] bg-[#F9F3EC]/80 backdrop-blur-sm">
-              <span className='text-[#272727] font-light mr-1'>{specDetails[activeTab].label}</span>
+              <span className='text-[#272727] font-light mr-1'>{activeTab === 'temper' ? temper : specDetails[activeTab].label}</span>
               <span className='text-[#9C9C9C] font-light mr-1'>
                 {activeTab === 'wall' ? 'Wall' : activeTab === 'length' ? 'Length' : activeTab === 'temper' ? '' : 'O.D.'}
               </span>
@@ -266,33 +271,17 @@ export default function SpecificationsSection() {
           {/* Central Interactive Content Display Area */}
           <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden px-4">
             
-            {/* TAB 1: OUTER DIAMETER VIEW */}
-            {activeTab === 'od' && (
-              <div className="absolute inset-x-0 top-12 sm:top-16 bottom-24 sm:bottom-28 px-4">
-                <SpecPreview3D
-                  mode="tubeOD"
-                  value={currentOD}
-                  fallback={
-                    <img
-                      src={copperTube1}
-                      alt="Outer Diameter Pipe Preview"
-                      className="object-fill drop-shadow-md h-full"
-                      style={{ width: dynamicOdWidth }}
-                    />
-                  }
-                />
-              </div>
-            )}
-
-            {/* TAB 2: WALL THICKNESS DYNAMIC COIL PROFILE */}
-            {activeTab === 'wall' && (
-              <div className="absolute inset-x-0 top-12 sm:top-16 bottom-24 sm:bottom-28 px-4">
+            {/* One persistent 3D scene for all four tabs. The tube stays on
+                screen and turns to show each spec; for Temper it bends as far
+                as the chosen temper allows. Until the 3D is ready (or without
+                WebGL) the old per-tab image shows. */}
+            <div className="absolute inset-0">
               <SpecPreview3D
-                mode="wall"
-                hard
-                value={currentWall}
-                refOD={WALL_REF_OD}
+                mode="straight"
+                tab={activeTab}
+                values={{ od: currentOD, wall: currentWall, length: currentLength, temper }}
                 fallback={
+                  activeTab === 'wall' ? (
                 <svg 
                   viewBox="-130 -130 260 260" 
                   className="w-32 h-32 sm:w-56 sm:h-56 lg:w-64 lg:h-64 filter drop-shadow-[0_12px_24px_rgba(61,26,8,0.4)]"
@@ -368,43 +357,70 @@ export default function SpecificationsSection() {
                     className="transition-all duration-100 ease-out"
                   />
                 </svg>
-                }
-              />
-              </div>
-            )}
-
-            {/* TAB 3: STANDARD LENGTHS BUNDLE VIEW */}
-            {activeTab === 'length' && (
-              <div className="absolute inset-x-0 top-12 sm:top-16 bottom-24 sm:bottom-28">
-                <SpecPreview3D
-                  mode="tubeLength"
-                  value={currentLength}
-                  fallback={
+                  ) : activeTab === 'length' ? (
                     <img
                       src={copperTube3}
                       alt="Standard Length Preview"
                       className="object-fill drop-shadow-md w-[16px] sm:w-[22px]"
                       style={{ height: dynamicLengthHeight }}
                     />
-                  }
-                />
-              </div>
-            )}
+                  ) : activeTab === 'temper' ? (
+                    <img
+                      src={copperTube4}
+                      alt="Tempers Form Preview"
+                      className="w-full max-w-[320px] sm:max-w-[480px] object-contain drop-shadow-sm"
+                    />
+                  ) : activeTab === 'od' ? (
+                    <img
+                      src={copperTube1}
+                      alt="Outer Diameter Pipe Preview"
+                      className="object-fill drop-shadow-md h-full"
+                      style={{ width: dynamicOdWidth }}
+                    />
+                  ) : null
+                }
+              />
+            </div>
 
-            {/* TAB 4: TEMPERS STRUCTURAL BENT VIEW */}
-            {activeTab === 'temper' && (
-              <div className="flex items-center justify-center p-2 pb-6 sm:pb-8 w-full max-w-[320px] sm:max-w-[480px]">
-                <img 
-                  src={copperTube4}
-                  alt="Tempers Form Preview"
-                  className="w-full object-contain drop-shadow-sm"
-                />
-              </div>
-            )}
           </div>
 
+          {/* TEMPER TOGGLE: same control as the "Choose the right form" picker */}
+          {activeTab === 'temper' && (
+            <div className="relative z-10 mt-auto w-full max-w-md mx-auto px-1 sm:px-4 pb-1">
+              <div className="bg-[#F6ECE3] p-2 sm:p-3 rounded-2xl grid grid-cols-3 gap-1">
+                {TEMPERS.map((t) => {
+                  const isActive = temper === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setTemper(t.id)}
+                      aria-pressed={isActive}
+                      className={`flex flex-col items-center justify-center py-2 px-2 rounded-xl transition-all duration-200 ${isActive
+                        ? "bg-white text-[#231F20] shadow-sm border border-[#C68344]"
+                        : "text-[#6E645E] hover:bg-white/40"
+                        }`}
+                    >
+                      <span
+                        className={`text-[14px] sm:text-[16px] font-normal px-3 py-1.5 sm:py-2 rounded-md mb-1 sm:mb-1.5 transition-colors tracking-wider ${isActive
+                          ? "bg-[#C68344] text-white"
+                          : "bg-[#EDD9C5] text-[#464F71]"
+                          }`}
+                      >
+                        {t.short}
+                      </span>
+                      <span className="text-[11px] sm:text-[13px] font-medium sm:tracking-wide whitespace-nowrap">
+                        {t.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* ================= CONTINUOUS STEPPING SLIDER CONTROLLER ================= */}
-          <div className={`w-full max-w-xl mx-auto px-4 sm:px-6 pb-1 relative z-10 mt-auto transition-all duration-300 ${['temper'].includes(activeTab) ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+          <div className={`w-full max-w-xl mx-auto px-4 sm:px-6 pb-1 relative z-10 mt-auto transition-all duration-300 ${['temper'].includes(activeTab) ? 'hidden' : 'opacity-100'}`}>
             <div className="relative flex items-center select-none h-6 mt-6 sm:mt-8">
               
               {/* PIXEL PERFECT LOCKED TOOLTIP CONTAINER */}
@@ -470,11 +486,6 @@ export default function SpecificationsSection() {
               <span>
                 {activeTab === 'wall' ? `${limits.wall.min.toFixed(2)} mm` : activeTab === 'length' ? `${limits.length.min} mm` : `${limits.od.min} mm`}
               </span>
-              {activeTab === 'wall' && (
-                <span className="text-[11px] sm:text-[12px] text-center">
-                  to scale on a {WALL_REF_OD.toFixed(2)} mm O.D. tube
-                </span>
-              )}
               <span>
                 {activeTab === 'wall' ? `${limits.wall.max.toFixed(2)} mm` : activeTab === 'length' ? `${limits.length.max} mm` : `${limits.od.max} mm`}
               </span>
