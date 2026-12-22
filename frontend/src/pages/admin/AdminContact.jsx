@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import AdminLayout from "../../components/admin/AdminLayout.jsx";
 import ContactTable from "../../components/admin/ContactTable.jsx";
 import api from "../../utils/serviceAPI";
@@ -25,17 +26,24 @@ const TABS = [
   { key: "Contacted", label: "Contacted" },
   { key: "Converted", label: "Converted" },
   { key: "Closed", label: "Closed" },
+  { key: "due", label: "Follow up" },
   { key: "spam", label: "Spam" },
+  { key: "trash", label: "Trash" },
 ];
 
-const EMPTY_COUNTS = { all: 0, New: 0, Contacted: 0, Converted: 0, Closed: 0, spam: 0 };
+const EMPTY_COUNTS = { all: 0, New: 0, Contacted: 0, Converted: 0, Closed: 0, spam: 0, due: 0, trash: 0 };
 
 const AdminContact = () => {
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [tab, setTab] = useState("all");
+  // ?view=due opens a tab and ?open=<id> one enquiry (phone alerts use both).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const viewParam = searchParams.get("view");
+  const openId = searchParams.get("open");
+  const tab = TABS.some((t) => t.key === viewParam) ? viewParam : "all";
+  const [viewing, setViewing] = useState(null);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [source, setSource] = useState("");
@@ -53,6 +61,34 @@ const AdminContact = () => {
     setPage(1);
   };
 
+  const selectTab = (key) => {
+    setSearchParams(key === "all" ? {} : { view: key }, { replace: true });
+    setPage(1);
+  };
+
+  useEffect(() => {
+    if (!openId) return;
+    let mounted = true;
+    api
+      .get(`/api/contact/${encodeURIComponent(openId)}`)
+      .then((res) => mounted && setViewing(res.data.contact))
+      .catch((err) => mounted && setError(err.response?.data?.message || "Could not open this enquiry"));
+    return () => {
+      mounted = false;
+    };
+  }, [openId]);
+
+  const closeViewing = useCallback(() => {
+    setViewing(null);
+    setSearchParams(
+      (params) => {
+        params.delete("open");
+        return params;
+      },
+      { replace: true },
+    );
+  }, [setSearchParams]);
+
   // Wait for a pause in typing before searching.
   useEffect(() => {
     const id = setTimeout(() => {
@@ -68,7 +104,7 @@ const AdminContact = () => {
   const buildParams = useCallback(
     (overrides = {}) => {
       const params = { page, limit: PAGE_SIZE, ...overrides };
-      if (tab === "spam") params.tab = "spam";
+      if (["spam", "due", "trash"].includes(tab)) params.tab = tab;
       else if (tab !== "all") params.status = tab;
       if (search) params.q = search;
       if (source) params.source = source;
@@ -127,7 +163,7 @@ const AdminContact = () => {
   };
 
   const handleDeleteContact = async (id) => {
-    if (!window.confirm("Are you absolutely sure you want to remove this enquiry entry permanently?")) {
+    if (!window.confirm("Move this enquiry to Trash? You can restore it later.")) {
       return;
     }
     try {
@@ -136,6 +172,16 @@ const AdminContact = () => {
     } catch (error) {
       console.error("Error deleting contact record:", error);
       alert(error.response?.data?.message || "Failed to delete record entry");
+    }
+  };
+
+  const handleRestore = async (id) => {
+    try {
+      await api.patch(`/api/contact/${id}/restore`);
+      getContacts();
+    } catch (error) {
+      console.error("Error restoring contact:", error);
+      alert(error.response?.data?.message || "Failed to restore enquiry");
     }
   };
 
@@ -164,7 +210,7 @@ const AdminContact = () => {
     };
 
     const headers = [
-      "ID,Source,Name,Company,Country Code,Phone,Email,Brand,Timeline,Estimated Metres,Estimated Weight,Message,Status,Spam,Spam Reason,Date\n",
+      "ID,Source,Name,Company,Country Code,Phone,Email,Brand,Timeline,Estimated Metres,Estimated Weight,Message,Page,Came From,Follow Up,Notes,Status,Spam,Spam Reason,Date\n",
     ];
     const rows = rowsData.map((c, index) =>
       [
@@ -180,6 +226,10 @@ const AdminContact = () => {
         cell(c.estimate?.meters),
         cell(c.estimate?.weight),
         cell(c.message),
+        cell(c.page),
+        cell(c.referrer),
+        cell(c.followUpAt && new Date(c.followUpAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })),
+        cell(c.notes?.map((n) => n.text).join("\n")),
         cell(c.status || "New"),
         cell(c.isSpam ? "Yes" : "No"),
         cell(c.spamReason),
@@ -218,7 +268,7 @@ const AdminContact = () => {
             return (
               <button
                 key={key}
-                onClick={() => withPageReset(setTab)(key)}
+                onClick={() => selectTab(key)}
                 className={`flex shrink-0 items-center gap-2.5 px-5 py-4 text-[14px] font-bold tracking-wide uppercase transition-all border-b-[3px] ${
                   active
                     ? isSpamTab
@@ -328,6 +378,14 @@ const AdminContact = () => {
                 onStatusChange={handleUpdateStatus}
                 onDelete={handleDeleteContact}
                 onToggleSpam={handleToggleSpam}
+                onRestore={handleRestore}
+                viewing={viewing}
+                onView={setViewing}
+                onCloseView={closeViewing}
+                onUpdated={(contact) => {
+                  setViewing(contact);
+                  getContacts();
+                }}
               />
             </div>
           )}

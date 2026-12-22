@@ -35,7 +35,7 @@ const BlogPage = () => {
 
   const fetchBlogs = async () => {
     try {
-      const response = await api.get("/api/blog");
+      const response = await api.get("/api/blog", { params: { view: "card" } });
       if (response.data.success) {
         setBlogPosts(response.data.blogs || []);
       }

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { jsPDF } from "jspdf";
 import { FaWhatsapp } from "react-icons/fa";
 import api from "../utils/serviceAPI";
+import { leadSource } from "../utils/leadSource";
 import heroImg from "../assets/tools/copperEstimator/estimator-hero.webp";
 
 /* ────────────────────────────────────────────────────────────
@@ -518,6 +519,7 @@ const CopperEstimator = () => {
                 email: lead.email.trim() || undefined,
                 message: summary,
                 source: "Project Estimator",
+                ...leadSource(),
                 company: lead.company.trim() || undefined,
                 brand: lead.brand.trim() || undefined,
                 timeline: lead.timeline || undefined,

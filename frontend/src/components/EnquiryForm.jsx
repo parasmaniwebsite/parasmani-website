@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from "react";
+import { WHATSAPP_URL } from "./WhatsAppFloat.jsx";
+import { leadSource } from "../utils/leadSource";
 import api from "../utils/serviceAPI";
 import icon1 from "../assets/contact/Icon1.webp";
 import icon2 from "../assets/contact/Icon2.webp";
@@ -232,6 +234,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  // Set when sending fails, so the visitor can still reach us on WhatsApp.
+  const [whatsappFallback, setWhatsappFallback] = useState("");
   const [success, setSuccess] = useState("");
 
   // Search and selector logic states
@@ -259,6 +263,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     setError("");
+    setWhatsappFallback("");
   };
 
   const handleCountrySelect = (code) => {
@@ -274,9 +279,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
       return (setError("Please enter your contact number"), false);
     if (!/^[0-9\s\-+()]+$/.test(formData.contactNumber))
       return (setError("Please enter a valid contact number"), false);
-    if (!formData.email.trim())
-      return (setError("Please enter your email address"), false);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+    if (formData.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
       return (setError("Please enter a valid email address"), false);
     if (!formData.message.trim())
       return (setError("Please enter your message"), false);
@@ -292,12 +295,14 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     try {
       setLoading(true);
       setError("");
+      setWhatsappFallback("");
       await api.post("/api/contact", {
         fullName: formData.fullName.trim(),
         countryCode: formData.countryCode,
         contactNumber: formData.contactNumber.trim(),
-        email: formData.email.trim(),
+        email: formData.email.trim() || undefined,
         message: formData.message.trim(),
+        ...leadSource(),
         // Hidden "website" field: people never see it, bots fill it in.
         website: honeypotRef.current?.value || undefined,
       });
@@ -306,7 +311,9 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
       setTimeout(() => setSuccess(""), 5000);
       onSuccess?.();
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to submit enquiry.");
+      setError(err.response?.data?.message || "Your enquiry could not be sent. Please try again.");
+      const text = `Hi Parasmani, I am ${formData.fullName.trim()}. ${formData.message.trim()}`;
+      setWhatsappFallback(`${WHATSAPP_URL.split("?")[0]}?text=${encodeURIComponent(text)}`);
     } finally {
       setLoading(false);
     }
@@ -322,7 +329,17 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     <>
       {error && (
         <div className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs">
-          {error}
+          <p>{error}</p>
+          {whatsappFallback && (
+            <a
+              href={whatsappFallback}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block rounded-full bg-[#157A38] px-5 py-2.5 text-[14px] font-medium text-white"
+            >
+              Send on WhatsApp instead
+            </a>
+          )}
         </div>
       )}
       {success && (
@@ -440,12 +457,11 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           <input
             type="email"
             name="email"
-            placeholder="Email"
+            placeholder="Email (optional)"
             aria-label="Email"
             autoComplete="email"
             value={formData.email}
             onChange={handleChange}
-            required
             pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
             title="Please enter a valid email address."
             className="w-full bg-transparent outline-none text-[14px] text-slate-800 placeholder-gray-400 font-albert pr-8"

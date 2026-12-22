@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import LeadFollowUp from "./LeadFollowUp.jsx";
 import {
   ChevronDown,
   Check,
@@ -17,6 +18,8 @@ import {
   MessageCircle,
   ShieldAlert,
   ShieldCheck,
+  RotateCcw,
+  Globe,
 } from "lucide-react";
 
 /* Shared by the table and the detail modal, so a date or a status badge looks
@@ -147,10 +150,14 @@ const ContactTable = ({
   onStatusChange,
   onDelete,
   onToggleSpam,
+  onRestore,
+  viewing,
+  onView,
+  onCloseView,
+  onUpdated,
   total = contacts.length,
   offset = 0,
 }) => {
-  const [viewing, setViewing] = useState(null);
   const [expanded, setExpanded] = useState(() => new Set());
 
   const toggleExpanded = (id) =>
@@ -229,19 +236,29 @@ const ContactTable = ({
                 <WhatsAppButton contact={item} compact />
                 {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} />}
                 <button
-                  onClick={() => setViewing(item)}
+                  onClick={() => onView(item)}
                   className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E5EC] bg-slate-50 px-3 py-2 text-[13px] font-semibold text-[#141C3A] transition-all hover:bg-slate-100 active:scale-95"
                 >
                   <Eye size={15} />
                   <span>View</span>
                 </button>
-                <button
-                  onClick={() => onDelete(item._id)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-600 transition-all hover:bg-red-100 active:scale-95"
-                >
-                  <Trash2 size={15} />
-                  <span>Delete</span>
-                </button>
+                {item.deletedAt ? (
+                  <button
+                    onClick={() => onRestore(item._id)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[13px] font-semibold text-emerald-700 transition-all hover:bg-emerald-100 active:scale-95"
+                  >
+                    <RotateCcw size={15} />
+                    <span>Restore</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => onDelete(item._id)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-600 transition-all hover:bg-red-100 active:scale-95"
+                  >
+                    <Trash2 size={15} />
+                    <span>Delete</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -314,19 +331,29 @@ const ContactTable = ({
                     <WhatsAppButton contact={item} compact />
                     {onToggleSpam && <SpamButton contact={item} onToggleSpam={onToggleSpam} compact />}
                     <button
-                      onClick={() => setViewing(item)}
+                      onClick={() => onView(item)}
                       className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-50 px-3 py-2 text-[13px] font-semibold text-[#141C3A] border border-[#E2E5EC] transition-all hover:bg-slate-100 active:scale-95"
                       title="View Enquiry"
                     >
                       <Eye size={15} />
                     </button>
-                    <button
-                      onClick={() => onDelete(item._id)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-600 border border-red-100 transition-all hover:bg-red-100 hover:text-red-700 active:scale-95"
-                      title="Delete Enquiry"
-                    >
-                      <Trash2 size={15} />
-                    </button>
+                    {item.deletedAt ? (
+                      <button
+                        onClick={() => onRestore(item._id)}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[13px] font-semibold text-emerald-700 transition-all hover:bg-emerald-100 active:scale-95"
+                      >
+                        <RotateCcw size={15} />
+                        <span>Restore</span>
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => onDelete(item._id)}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-600 border border-red-100 transition-all hover:bg-red-100 hover:text-red-700 active:scale-95"
+                        title="Delete Enquiry"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -343,7 +370,7 @@ const ContactTable = ({
     </div>
 
       {viewing && (
-        <EnquiryModal contact={viewing} onClose={() => setViewing(null)} />
+        <EnquiryModal contact={viewing} onClose={onCloseView} onUpdated={onUpdated} />
       )}
     </>
   );
@@ -351,7 +378,7 @@ const ContactTable = ({
 
 /* Full enquiry detail, portalled to body so the table's overflow-x-auto
    container cannot clip it. */
-const EnquiryModal = ({ contact, onClose }) => {
+const EnquiryModal = ({ contact, onClose, onUpdated }) => {
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -400,6 +427,8 @@ const EnquiryModal = ({ contact, onClose }) => {
     { icon: Wind, label: "AC Brand / Make", value: contact.brand },
     { icon: CalendarClock, label: "Project Timeline", value: contact.timeline },
     { icon: Calculator, label: "Source", value: contact.source },
+    { icon: Globe, label: "Sent from page", value: contact.page },
+    { icon: Globe, label: "Came from", value: contact.referrer },
   ].filter((row) => row.value || ["Phone", "Email", "Received"].includes(row.label));
 
   const estimateFacts = estimate
@@ -459,7 +488,7 @@ const EnquiryModal = ({ contact, onClose }) => {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-7 py-6">
+        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
           <div className="grid gap-4 sm:grid-cols-2">
             {rows.map(({ icon: Icon, label, value, href }) => (
               <div
@@ -497,6 +526,8 @@ const EnquiryModal = ({ contact, onClose }) => {
               {contact.message || "—"}
             </p>
           </div>
+
+          <LeadFollowUp contact={contact} onUpdated={onUpdated} />
 
           {/* Estimator leads only: what the tool actually quoted them. */}
           {estimate && (
@@ -551,13 +582,22 @@ const EnquiryModal = ({ contact, onClose }) => {
           )}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-[#ECECEC] bg-[#FAFAFB] px-7 py-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-[#ECECEC] bg-[#FAFAFB] px-5 py-4 sm:gap-3 sm:px-7">
+          {contact.contactNumber && (
+            <a
+              href={`tel:${phoneDisplay(contact).replace(/ /g, "")}`}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#141C3A] px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-[#1E2B5C]"
+            >
+              <Phone size={15} /> Call
+            </a>
+          )}
+          <WhatsAppButton contact={contact} />
           {contact.email && (
             <a
               href={`mailto:${contact.email}`}
               className="inline-flex items-center gap-2 rounded-lg bg-[#C27847] px-4 py-2.5 text-[14px] font-semibold text-white shadow-sm transition hover:bg-[#a96537]"
             >
-              <Mail size={15} /> Reply by Email
+              <Mail size={15} /> Email
             </a>
           )}
           <button

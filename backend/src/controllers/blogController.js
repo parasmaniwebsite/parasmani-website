@@ -128,7 +128,10 @@ export const getBlogs = async (req, res) => {
   try {
     // The admin's chosen order wins; newest-first only breaks ties between
     // posts that share a position (unplaced posts all sit at 0).
-    const blogs = await Blog.find()
+    // ?view=card leaves out each post's full text, which the public lists
+    // never show and which made this reply several times bigger.
+    const blogs = await Blog.find({ deletedAt: null })
+      .select(req.query.view === "card" ? "-content" : "")
       .sort({ displayOrder: 1, createdAt: -1 })
       .populate("category");
 
@@ -209,11 +212,11 @@ export const getSingleBlog = async (req, res) => {
   try {
     const { slugOrId } = req.params;
 
-    let blog = await Blog.findOne({ slug: slugOrId }).populate("category");
+    let blog = await Blog.findOne({ slug: slugOrId, deletedAt: null }).populate("category");
 
     // Anything already shared as /blog/<objectid> must not start 404ing.
     if (!blog && mongoose.Types.ObjectId.isValid(slugOrId)) {
-      blog = await Blog.findById(slugOrId).populate("category");
+      blog = await Blog.findOne({ _id: slugOrId, deletedAt: null }).populate("category");
     }
 
     if (!blog) {
@@ -288,14 +291,41 @@ export const updateBlog = async (req, res) => {
   }
 };
 
-// DELETE BLOG
+// Delete moves a post to Trash: off the site, but it can be restored.
+export const getTrashedBlogs = async (req, res) => {
+  try {
+    const blogs = await Blog.find({ deletedAt: { $ne: null } })
+      .select("title slug image deletedAt")
+      .sort({ deletedAt: -1 });
+    res.status(200).json({ success: true, blogs });
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
+export const restoreBlog = async (req, res) => {
+  try {
+    const blog = await Blog.findByIdAndUpdate(req.params.id, { deletedAt: null }, { new: true });
+    if (!blog) {
+      return res.status(404).json({ success: false, message: "Blog not found" });
+    }
+    res.status(200).json({ success: true, message: "Blog restored" });
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
 export const deleteBlog = async (req, res) => {
   try {
-    await Blog.findByIdAndDelete(req.params.id);
+    const blog = await Blog.findByIdAndUpdate(req.params.id, { deletedAt: new Date() });
+
+    if (!blog) {
+      return res.status(404).json({ success: false, message: "Blog not found" });
+    }
 
     res.status(200).json({
       success: true,
-      message: "Blog deleted",
+      message: "Blog moved to Trash",
     });
   } catch (error) {
     sendServerError(res, error);
@@ -306,7 +336,7 @@ export const deleteBlog = async (req, res) => {
 export const getBlogCategories = async (req, res) => {
   try {
     // Blog.category is an ObjectId reference, so resolve the ids to names.
-    const ids = await Blog.distinct("category");
+    const ids = await Blog.distinct("category", { deletedAt: null });
     const docs = await Category.find({ _id: { $in: ids } }).sort({ name: 1 });
     const filteredCategories = docs
       .map((doc) => doc.name)

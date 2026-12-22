@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
-import logoMain from "../assets/logoVideo.mp4";
+// 144px tall copy of logoVideo.mp4: three times the size it is shown at.
+import logoMain from "../assets/logoVideoSmall.mp4";
 import EnquiryModal from "./EnquiryModal";
 
 const NAV_LINKS = [

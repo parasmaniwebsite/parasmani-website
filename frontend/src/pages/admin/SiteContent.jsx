@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { History, ImageUp, Lock, RotateCcw, Save, X } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout.jsx";
 import api from "../../utils/serviceAPI";
+import { prepareImage } from "../../utils/prepareImage";
 import SITE_CONTENT_DEFAULTS from "../../content/siteContentDefaults.js";
 import { mergeSiteContent } from "../../content/useSiteContent.js";
 
@@ -47,42 +48,6 @@ const FIELD_NAMES = {
 
 // Vercel rejects requests over 4.5 MB; keep each save comfortably below it.
 const MAX_SAVE_BYTES = 4 * 1024 * 1024;
-
-/* Shrinks a photo in the browser before upload: at most 1920px wide, WebP
-   (JPEG where WebP output is unsupported). Keeps uploads small and the site
-   fast whatever the camera produced. */
-const prepareImage = (file, quality) =>
-  new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, 1920 / img.naturalWidth);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.naturalWidth * scale);
-      canvas.height = Math.round(img.naturalHeight * scale);
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) return reject(new Error("Could not read this image."));
-          const webp = blob.type === "image/webp";
-          const base = file.name.replace(/\.[^.]+$/, "") || "image";
-          resolve({
-            file: new File([blob], `${base}.${webp ? "webp" : "jpg"}`, { type: blob.type }),
-            width: canvas.width,
-            height: canvas.height,
-          });
-        },
-        "image/webp",
-        quality,
-      );
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Could not read this image. Use JPG, PNG or WebP."));
-    };
-    img.src = url;
-  });
 
 const formatDate = (value) =>
   new Date(value).toLocaleString("en-IN", {

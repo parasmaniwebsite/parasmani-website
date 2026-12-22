@@ -12,6 +12,7 @@ import Apollo from "../components/Apollo";
    hashes bundled assets, and an indexable video needs a stable, crawlable
    URL that public/sitemap.xml and the VideoObject markup can both name. */
 const mainVideo = "/videos/copper-product-range.mp4";
+const mainVideoMobile = "/videos/copper-product-range-mobile.mp4";
 const mainVideoPoster = "/videos/copper-product-range-poster.jpg";
 
 const Home = () => {
@@ -47,14 +48,17 @@ const Home = () => {
               Google requires and this 2.6 MB file otherwise made the visitor
               wait on: until now the hero was an empty box while it buffered. */}
           <video
-            src={mainVideo}
             poster={mainVideoPoster}
             autoPlay
             muted
             loop
             playsInline
             className="absolute inset-0 h-full w-full py-20 object-cover landscape:top-[-14%] landscape:h-[130%] landscape:py-0 landscape:object-contain lg:top-[-14%] lg:h-[130%] lg:py-0 lg:object-contain"
-          />
+          >
+            {/* Same video at 1600px for phones: 0.4 MB instead of 2.6 MB. */}
+            <source src={mainVideoMobile} type="video/mp4" media="(max-width: 767px)" />
+            <source src={mainVideo} type="video/mp4" />
+          </video>
         </section>
 
         <div className="relative z-10 w-full shrink-0 overflow-x-hidden">

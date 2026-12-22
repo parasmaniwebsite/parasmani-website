@@ -1,6 +1,7 @@
 import { sendServerError } from "../utils/http.js";
 import Admin from "../models/admin.js";
 import PasswordReset from "../models/PasswordReset.js";
+import PushSubscription from "../models/PushSubscription.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
@@ -416,6 +417,9 @@ export const resetPassword = async (req, res) => {
     admin.passwordChangedAt = new Date(Date.now() - 1000);
 
     await admin.save();
+
+    // Signed out everywhere also means no more customer details on those phones.
+    await PushSubscription.deleteMany({ admin: admin._id });
 
     // Any other in-flight reset for this admin is now meaningless.
     await PasswordReset.updateMany(

@@ -77,6 +77,8 @@ export const buildLeadAlert = (contact) => {
           ${row("Brand", escapeHtml(contact.brand))}
           ${row("Timeline", escapeHtml(contact.timeline))}
           ${estimateRows}
+          ${row("Sent from page", escapeHtml(contact.page))}
+          ${row("Came from", escapeHtml(contact.referrer))}
           ${row("Received", escapeHtml(when))}
         </table>
         <p style="margin:20px 0 6px;color:#6B7280;font-size:13px;">Message</p>

@@ -8,6 +8,8 @@ import {
   deleteBlog,
   getBlogCategories,
   reorderBlogs,
+  getTrashedBlogs,
+  restoreBlog,
 } from "../controllers/blogController.js";
 
 import authMiddleware from "../middlewares/authMiddleware.js";
@@ -20,6 +22,9 @@ const router = express.Router();
 router.get("/", getBlogs);
 
 router.get("/categories/all", getBlogCategories);
+
+// ADMIN: two segments, so it can never be mistaken for a slug.
+router.get("/trash/all", authMiddleware, getTrashedBlogs);
 
 // Accepts a slug ("copper-tube-quality-tests") or a raw id for older links.
 router.get("/:slugOrId", getSingleBlog);
@@ -45,6 +50,8 @@ router.put(
   ]),
   updateBlog,
 );
+
+router.patch("/:id/restore", authMiddleware, restoreBlog);
 
 router.delete("/:id", authMiddleware, deleteBlog);
 

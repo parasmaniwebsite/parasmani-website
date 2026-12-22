@@ -7,6 +7,7 @@ import helmet from "helmet";
 import connectDB from "./utils/db.js";
 
 import authRoutes from "./routes/authRoute.js";
+import pushRoute from "./routes/pushRoute.js";
 import testRoute from "./routes/testRoute.js";
 import contactRoute from "./routes/contactRoute.js";
 import blogRoute from "./routes/blogRoute.js";
@@ -27,7 +28,14 @@ app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { poli
 app.set("trust proxy", resolveTrustProxy());
 
 app.use(cors( {
-    origin : ['http://localhost:5173', 'https://www.parasmanicopper.com', "https://parasmanicopper.com"]
+    // ALLOWED_ORIGINS (comma-separated) is for test copies only: set it on
+    // Vercel's Preview environment, never on Production.
+    origin : [
+        'http://localhost:5173',
+        'https://www.parasmanicopper.com',
+        "https://parasmanicopper.com",
+        ...(process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean),
+    ]
 }));
 
 // Bounded so an oversized body cannot be used to exhaust memory.
@@ -71,6 +79,8 @@ app.use("/api/blog", blogRoute);
 app.use("/api/category", categoryRoutes);
 
 app.use("/api/content", siteContentRoute);
+
+app.use("/api/push", pushRoute);
 
 // Static Folder
 app.use("/uploads", express.static("src/uploads"));

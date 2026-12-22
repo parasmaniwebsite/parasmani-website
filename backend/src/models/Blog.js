@@ -43,6 +43,9 @@ const blogSchema = new mongoose.Schema(
       default: 0,
       index: true,
     },
+
+    // Set when moved to Trash: hidden from the site, can be restored.
+    deletedAt: { type: Date, default: null },
   },
   {
     timestamps: true,
