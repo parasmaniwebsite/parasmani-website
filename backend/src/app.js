@@ -7,6 +7,7 @@ import helmet from "helmet";
 import connectDB from "./utils/db.js";
 
 import authRoutes from "./routes/authRoute.js";
+import pushRoute from "./routes/pushRoute.js";
 import testRoute from "./routes/testRoute.js";
 import contactRoute from "./routes/contactRoute.js";
 import blogRoute from "./routes/blogRoute.js";
@@ -71,6 +72,8 @@ app.use("/api/blog", blogRoute);
 app.use("/api/category", categoryRoutes);
 
 app.use("/api/content", siteContentRoute);
+
+app.use("/api/push", pushRoute);
 
 // Static Folder
 app.use("/uploads", express.static("src/uploads"));

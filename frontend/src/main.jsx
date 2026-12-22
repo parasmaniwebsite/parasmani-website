@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
+import { rememberReferrer } from "./utils/leadSource";
+
+rememberReferrer();
 
 // Pages built by scripts/prerender.js arrive with their own <title>, meta and
 // canonical tags marked data-prerender. React adds its own copies as soon as it

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import AdminLayout from "../../components/admin/AdminLayout.jsx";
 import BlogCard from "../../components/admin/BlogCard.jsx";
 import BlogFormModal from "../../components/admin/BlogFormModal.jsx";
+import BlogTrash from "../../components/admin/BlogTrash.jsx";
 import api from "../../utils/serviceAPI";
 import {
   Plus,
@@ -190,7 +191,7 @@ const Blogs = () => {
   };
 
   const deleteBlog = async (id) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this blog?");
+    const confirmDelete = window.confirm("Move this blog to Trash? It comes off the website, and you can restore it later.");
     if (!confirmDelete) return;
 
     try {
@@ -478,6 +479,8 @@ const Blogs = () => {
                   <p className="text-[#8A8FA3] font-medium">No blogs available</p>
                 </div>
               )}
+              {/* Remounted when the list changes, so it never shows stale items. */}
+              <BlogTrash key={blogs.length} onRestored={getBlogs} />
             </div>
 
           </div>

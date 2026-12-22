@@ -13,6 +13,9 @@ export const startTestDb = async () => {
   // so a developer's real .env can't leak keys or send mail from tests.
   process.env.RESEND_API_KEY = "";
   process.env.LEAD_ALERT_EMAILS = "";
+  process.env.VAPID_PUBLIC_KEY = "";
+  process.env.VAPID_PRIVATE_KEY = "";
+  process.env.CRON_SECRET = "test-cron";
   process.env.IMAGEKIT_PUBLIC_KEY = "test";
   process.env.IMAGEKIT_PRIVATE_KEY = "test";
   process.env.IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/test";

@@ -65,7 +65,7 @@ test("spam is only in the spam tab; legacy leads without the flag show in All", 
   assert.equal(all.body.total, 2);
   const spam = await list("?tab=spam");
   assert.equal(spam.body.total, 1);
-  assert.deepEqual(all.body.counts, { all: 2, New: 1, Contacted: 1, Converted: 0, Closed: 0, spam: 1 });
+  assert.deepEqual(all.body.counts, { all: 2, New: 1, Contacted: 1, Converted: 0, Closed: 0, spam: 1, due: 0, trash: 0 });
 });
 
 test("filters by status, source and date", async () => {

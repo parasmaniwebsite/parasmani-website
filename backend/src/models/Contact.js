@@ -95,6 +95,24 @@ const contactSchema = new mongoose.Schema(
       trim: true,
     },
 
+    /* Page of the website the form was sent from, e.g. "/medical-gas", and the
+       site or ad campaign that brought the visitor, when known. */
+    page: { type: String, trim: true },
+    referrer: { type: String, trim: true },
+
+    /* Team notes, newest last, and the day to get back to this customer. */
+    notes: [
+      {
+        text: { type: String, trim: true, required: true },
+        by: { type: String, trim: true },
+        at: { type: Date, default: Date.now },
+      },
+    ],
+    followUpAt: { type: Date, default: null, index: true },
+
+    /* Set when moved to Trash. Older leads have no value: not in Trash. */
+    deletedAt: { type: Date, default: null, index: true },
+
     status: {
       type: String,
       enum: ["New", "Contacted", "Converted", "Closed"],

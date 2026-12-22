@@ -5,6 +5,8 @@ import { motion, useMotionValue, useTransform, animate, useInView, useReducedMot
 /* Served from public/ at a fixed path rather than imported: Vite content-
    hashes bundled assets, and an indexable video needs a stable, crawlable
    URL that public/sitemap.xml and the VideoObject markup can both name. */
+import DeferredVideo from "./DeferredVideo.jsx";
+
 const factoryVideo = "/videos/copper-foundry.mp4";
 const factoryPoster = "/videos/copper-foundry-poster.jpg";
 
@@ -93,13 +95,10 @@ const AboutStats = () => {
           <div className="rounded-2xl overflow-hidden aspect-10/4 w-full max-w-xl bg-gray-200 relative">
             {/* First frame as poster: no jump when autoplay starts, and it is
                 the thumbnail the VideoObject markup points at. */}
-            <video
+            <DeferredVideo
               src={factoryVideo}
+              mobileSrc="/videos/copper-foundry-mobile.mp4"
               poster={factoryPoster}
-              autoPlay
-              muted
-              loop
-              playsInline
               className="absolute inset-0 w-full h-full  object-cover"
             />
           </div>

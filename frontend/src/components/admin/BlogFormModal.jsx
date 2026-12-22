@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import api from "../../utils/serviceAPI";
 import BlogBody from "../../utils/BlogBody";
+import { prepareImage } from "../../utils/prepareImage";
 
 // Formatting buttons for the blog body. Each adds the simple marks that
 // utils/BlogBody.jsx turns into headings, lists, bold text and links.
@@ -158,7 +159,9 @@ const BlogFormModal = ({
       blogData.append("content", formData.content.trim());
 
       if (image) {
-        blogData.append("image", image);
+        // Phone photos are often over the host's 4.5 MB limit; shrink first.
+        const prepared = await prepareImage(image, 0.82);
+        blogData.append("image", prepared.file);
       }
 
       // Let the browser set the Content-Type with proper boundary for FormData

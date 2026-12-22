@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { KeyRound, Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { turnAlertsOff } from "../../utils/phoneAlerts";
 import ResetPasswordModal from "./ResetPasswordModal.jsx";
 
 const AdminNavbar = ({ title, collapsed, onToggleCollapse, onOpenMobile }) => {
@@ -28,7 +29,7 @@ const AdminNavbar = ({ title, collapsed, onToggleCollapse, onOpenMobile }) => {
           <CollapseIcon size={20} />
         </button>
 
-        <h2 className="h2 truncate text-[#141C3A]">{title}</h2>
+        <h2 className="h2 truncate py-1 leading-tight text-[#141C3A]">{title}</h2>
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -44,7 +45,13 @@ const AdminNavbar = ({ title, collapsed, onToggleCollapse, onOpenMobile }) => {
         </button>
 
         <button
-          onClick={() => {
+          onClick={async () => {
+            // A signed-out phone must not keep showing customer details. Never
+            // let a slow network block the logout itself.
+            await Promise.race([
+              turnAlertsOff().catch(() => {}),
+              new Promise((resolve) => setTimeout(resolve, 3000)),
+            ]);
             localStorage.removeItem("token");
             window.location.href = "/admin/login";
           }}

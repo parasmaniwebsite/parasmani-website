@@ -62,7 +62,7 @@ const InsightsSection = ({
     let mounted = true;
     const load = async () => {
       try {
-        const res = await api.get("/api/blog");
+        const res = await api.get("/api/blog", { params: { view: "card" } });
         if (res.data?.success && Array.isArray(res.data.blogs)) {
           if (mounted) setArticles(toArticles(res.data.blogs, excludeSlug, category));
         }

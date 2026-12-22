@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../utils/serviceAPI";
+import { nextAfterLogin } from "../../utils/adminSession";
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
@@ -20,7 +21,7 @@ const AdminLogin = () => {
 
       localStorage.setItem("token", res.data.token);
 
-      window.location.href = "/admin/dashboard";
+      window.location.href = nextAfterLogin(window.location.search);
     } catch (error) {
       alert(error.response?.data?.message || "Login failed");
     } finally {
@@ -36,7 +37,9 @@ const AdminLogin = () => {
         </h1>
 
         <p className="mt-4 text-[#6D7487] text-[15px] leading-[24px]">
-          Login to manage blogs and contact enquiries.
+          {new URLSearchParams(window.location.search).has("expired")
+            ? "Please log in again to continue."
+            : "Login to manage blogs and contact enquiries."}
         </p>
 
         <form

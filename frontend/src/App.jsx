@@ -53,6 +53,7 @@ const SiteContent = lazy(() => import("./pages/admin/SiteContent.jsx"));
 import BlogPage from "./pages/BlogPage.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AdminAppHead from "./components/admin/AdminAppHead.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import PageMeta from "./components/PageMeta.jsx";
 import PressureCalculatorPage from "./pages/PressureCalculatorPage.jsx";
@@ -70,6 +71,7 @@ const App = () => {
     <div>
       <ScrollToTop />
       <PageMeta />
+      {isAdminRoute && <AdminAppHead />}
       {/* Hide Navbar/Footer in Admin */}
       {!isAdminRoute && <Navbar />}
 

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Newspaper, Mail, Images, X } from "lucide-react";
+import { LayoutDashboard, Newspaper, Mail, Images, IdCard, ExternalLink, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const links = [
@@ -100,6 +100,22 @@ const AdminSidebar = ({ collapsed, mobileOpen, onClose }) => {
               </NavLink>
             );
           })}
+
+          {/* Separate app with its own login. */}
+          <a
+            href="https://vepxfv.parasmanicopper.com/admin"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            title={collapsed ? "Visiting Cards" : undefined}
+            className={`flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 hover:bg-[#1E2B5C] ${
+              collapsed ? "lg:justify-center lg:px-0" : ""
+            }`}
+          >
+            <IdCard size={18} className="shrink-0" />
+            <span className={`text-[15px] whitespace-nowrap ${collapsed ? "lg:hidden" : ""}`}>Visiting Cards</span>
+            <ExternalLink size={14} className={`ml-auto shrink-0 text-white/60 ${collapsed ? "lg:hidden" : ""}`} />
+          </a>
         </nav>
       </aside>
     </>

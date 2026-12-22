@@ -2,6 +2,8 @@ import { sendServerError } from "../utils/http.js";
 import Contact from "../models/Contact.js";
 import { scoreSpam } from "../utils/spam.js";
 import { sendLeadAlert } from "../utils/sendEmail.js";
+import { sendLeadPush } from "../utils/push.js";
+import { istDay, endOfTodayIst } from "../utils/ist.js";
 
 // Create Contact
 const MAX_LENGTH = {
@@ -13,6 +15,8 @@ const MAX_LENGTH = {
   brand: 120,
   timeline: 120,
   countryCode: 6,
+  page: 300,
+  referrer: 300,
 };
 
 // Hidden field on the public forms. People never see it; bots fill it in.
@@ -49,6 +53,8 @@ export const createContact = async (req, res) => {
       brand,
       timeline,
       estimate,
+      page,
+      referrer,
     } = body;
 
     const countryCode =
@@ -74,6 +80,8 @@ export const createContact = async (req, res) => {
       brand,
       timeline,
       estimate,
+      page,
+      referrer,
       isSpam: spam.isSpam,
       spamReason: spam.reason ?? undefined,
     });
@@ -82,9 +90,12 @@ export const createContact = async (req, res) => {
     // fire-and-forget) because a serverless function can be frozen as soon as
     // it responds, which would drop the email.
     if (!contact.isSpam) {
-      await sendLeadAlert(contact).catch((error) => {
-        console.error("Lead alert failed:", error);
-      });
+      await Promise.all([
+        sendLeadAlert(contact).catch((error) => {
+          console.error("Lead alert failed:", error);
+        }),
+        sendLeadPush(contact),
+      ]);
     }
 
     res.status(201).json({
@@ -110,18 +121,11 @@ const toInt = (value, fallback) => {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 };
 
-// Dates from the admin's date pickers are Indian calendar days.
-const istDay = (value) => {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-  const date = new Date(`${value}T00:00:00+05:30`);
-  return Number.isNaN(date.getTime()) ? null : date;
-};
-
 // Older leads have no isSpam field at all, so "not spam" must be $ne: true.
 const NOT_SPAM = { isSpam: { $ne: true } };
 
 /**
- * GET /api/contact?page&limit&tab=spam&status&source&q&from&to
+ * GET /api/contact?page&limit&tab=spam|due|trash&status&source&q&from&to
  * Everything except paging is a filter; `counts` ignores status (so every tab
  * badge stays visible) but respects search, source and dates.
  */
@@ -152,16 +156,31 @@ export const getContacts = async (req, res) => {
       if (to) base.createdAt.$lt = new Date(to.getTime() + 24 * 60 * 60 * 1000);
     }
 
+    // Leads in Trash are counted and listed only in the Trash tab. `null` also
+    // matches older leads, which have no deletedAt at all.
+    const live = { ...base, deletedAt: null };
+    const trash = { ...base, deletedAt: { $ne: null } };
+    const due = {
+      ...live,
+      ...NOT_SPAM,
+      status: { $ne: "Closed" },
+      followUpAt: { $ne: null, $lt: endOfTodayIst() },
+    };
+
     const filter =
       query.tab === "spam"
-        ? { ...base, isSpam: true }
+        ? { ...live, isSpam: true }
+        : query.tab === "trash"
+        ? trash
+        : query.tab === "due"
+        ? due
         : {
-            ...base,
+            ...live,
             ...NOT_SPAM,
             ...(CONTACT_STATUSES.includes(query.status) ? { status: query.status } : {}),
           };
 
-    const [contacts, total, statusCounts, spamCount] = await Promise.all([
+    const [contacts, total, statusCounts, spamCount, dueCount, trashCount] = await Promise.all([
       Contact.find(filter)
         .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
@@ -169,13 +188,15 @@ export const getContacts = async (req, res) => {
         .lean(),
       Contact.countDocuments(filter),
       Contact.aggregate([
-        { $match: { ...base, ...NOT_SPAM } },
+        { $match: { ...live, ...NOT_SPAM } },
         { $group: { _id: { $ifNull: ["$status", "New"] }, n: { $sum: 1 } } },
       ]),
-      Contact.countDocuments({ ...base, isSpam: true }),
+      Contact.countDocuments({ ...live, isSpam: true }),
+      Contact.countDocuments(due),
+      Contact.countDocuments(trash),
     ]);
 
-    const counts = { all: 0, New: 0, Contacted: 0, Converted: 0, Closed: 0, spam: spamCount };
+    const counts = { all: 0, New: 0, Contacted: 0, Converted: 0, Closed: 0, spam: spamCount, due: dueCount, trash: trashCount };
     for (const { _id, n } of statusCounts) {
       counts.all += n;
       if (_id in counts) counts[_id] += n;
@@ -255,23 +276,71 @@ export const updateContactStatus = async (req, res) => {
   }
 };
 
-// Delete Contact
-export const deleteContact = async (req, res) => {
+// One lead, for opening an enquiry straight from a phone alert
+export const getContact = async (req, res) => {
   try {
-    const contact = await Contact.findByIdAndDelete(req.params.id);
-
+    const contact = await Contact.findById(req.params.id).lean();
     if (!contact) {
-      return res.status(404).json({
-        success: false,
-        message: "Contact not found",
-      });
+      return res.status(404).json({ success: false, message: "Contact not found" });
     }
-
-    res.status(200).json({
-      success: true,
-      message: "Contact deleted",
-    });
+    res.status(200).json({ success: true, contact });
   } catch (error) {
     sendServerError(res, error);
   }
 };
+
+const MAX_NOTE = 2000;
+
+export const addContactNote = async (req, res) => {
+  try {
+    const text = typeof req.body?.text === "string" ? req.body.text.trim() : "";
+    if (!text || text.length > MAX_NOTE) {
+      return res.status(400).json({ success: false, message: `Write a note of up to ${MAX_NOTE} characters.` });
+    }
+    const contact = await Contact.findByIdAndUpdate(
+      req.params.id,
+      { $push: { notes: { text, by: req.admin.email, at: new Date() } } },
+      { new: true, runValidators: true },
+    );
+    if (!contact) {
+      return res.status(404).json({ success: false, message: "Contact not found" });
+    }
+    res.status(201).json({ success: true, contact });
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
+// Body: { date: "2026-12-25" } to set, { date: null } to clear
+export const setContactFollowUp = async (req, res) => {
+  try {
+    const { date } = req.body ?? {};
+    const followUpAt = date === null ? null : istDay(date);
+    if (date !== null && !followUpAt) {
+      return res.status(400).json({ success: false, message: "Pick a valid date." });
+    }
+    const contact = await Contact.findByIdAndUpdate(req.params.id, { followUpAt }, { new: true });
+    if (!contact) {
+      return res.status(404).json({ success: false, message: "Contact not found" });
+    }
+    res.status(200).json({ success: true, contact });
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
+const setTrashed = (deletedAt, message) => async (req, res) => {
+  try {
+    const contact = await Contact.findByIdAndUpdate(req.params.id, { deletedAt: deletedAt() }, { new: true });
+    if (!contact) {
+      return res.status(404).json({ success: false, message: "Contact not found" });
+    }
+    res.status(200).json({ success: true, message });
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
+// Delete moves a lead to Trash; nothing is erased.
+export const deleteContact = setTrashed(() => new Date(), "Moved to Trash");
+export const restoreContact = setTrashed(() => null, "Restored");
