@@ -14,7 +14,7 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || "New enquiry", {
       body: data.body || "Open the app to see it.",
-      icon: "/admin-icon-192.png",
+      icon: "/admin-icon-192.png?v=2",
       tag: data.tag,
       data: { url: data.url || "/admin/enquiries" },
     }),
