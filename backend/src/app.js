@@ -28,7 +28,14 @@ app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { poli
 app.set("trust proxy", resolveTrustProxy());
 
 app.use(cors( {
-    origin : ['http://localhost:5173', 'https://www.parasmanicopper.com', "https://parasmanicopper.com"]
+    // ALLOWED_ORIGINS (comma-separated) is for test copies only: set it on
+    // Vercel's Preview environment, never on Production.
+    origin : [
+        'http://localhost:5173',
+        'https://www.parasmanicopper.com',
+        "https://parasmanicopper.com",
+        ...(process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean),
+    ]
 }));
 
 // Bounded so an oversized body cannot be used to exhaust memory.
