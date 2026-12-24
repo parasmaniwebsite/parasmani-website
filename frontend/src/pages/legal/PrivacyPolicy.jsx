@@ -98,6 +98,7 @@ const SECTIONS = [
     heading: "Cookies",
     body: [
       "Our Website may use cookies — small text files stored on your device — to improve your browsing experience and gather basic analytics. You may configure your browser to refuse cookies; however, this may affect certain functionality of the Website.",
+      "We use Google Analytics to understand how visitors find and use our Website, such as the pages viewed, the approximate location, the device type, and whether an enquiry, call or WhatsApp button was used. We do not send Google your name, phone number, email address or message, and we do not use this data for advertising.",
     ],
   },
   {
