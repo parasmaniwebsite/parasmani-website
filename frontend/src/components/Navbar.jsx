@@ -33,6 +33,7 @@ const NAV_LINKS = [
       { label: "Straight Copper Tube", href: "/straight-copper-tubes" },
       { label: "Pancake Copper Coil", href: "/pancake-copper-coil" },
       { label: "Copper Fittings", href: "/copper-fittings" },
+      { label: "VRF Copper Tubes", href: "/vrf-copper-tubes" },
     ],
   },
   {

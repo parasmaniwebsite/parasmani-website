@@ -25,6 +25,7 @@ import { REGION_PAGES } from "../pages/regions/regionPages.js";
 import { faqs as straightTubeFaqs } from "../pages/products/straightCopperTube/faqData";
 import { faqs as pancakeCoilFaqs } from "../pages/products/pancake/faqData";
 import { faqs as copperFittingsFaqs } from "../pages/products/copperFittings/faqData";
+import { FAQ_DATA as vrfFaqs } from "../pages/products/vrfCopperTubes/faqData";
 import { FAQ_DATA as weightFaqs } from "../pages/weightCalculator/faqData";
 import { FAQ_DATA as sizeChartFaqs } from "../pages/sizeChart/faqData";
 import { FAQ_DATA as standardsFaqs } from "../pages/standards/faqData";
@@ -38,6 +39,7 @@ export const faqsByRoute = {
   "/straight-copper-tubes": straightTubeFaqs,
   "/pancake-copper-coil": pancakeCoilFaqs,
   "/copper-fittings": copperFittingsFaqs,
+  "/vrf-copper-tubes": vrfFaqs,
   "/weight-calculator": weightFaqs,
   "/copper-tube-size-chart": sizeChartFaqs,
   "/copper-tube-standards": standardsFaqs,

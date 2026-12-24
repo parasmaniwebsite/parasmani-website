@@ -79,6 +79,7 @@ export const PAGES = [
   page("/straight-copper-tubes", "products/StraightCopperTube.jsx", () => import("./pages/products/StraightCopperTube.jsx")),
   page("/pancake-copper-coil", "products/PancakeCoil.jsx", () => import("./pages/products/PancakeCoil.jsx")),
   page("/copper-fittings", "products/CopperFittings.jsx", () => import("./pages/products/CopperFittings.jsx")),
+  page("/vrf-copper-tubes", "products/VrfCopperTubes.jsx", () => import("./pages/products/VrfCopperTubes.jsx")),
   page("/hvac-refrigeration", "industries/HvacRefrigiration.jsx", () => import("./pages/industries/HvacRefrigiration.jsx")),
   page("/medical-gas", "industries/MedicalGas.jsx", () => import("./pages/industries/MedicalGas.jsx")),
   page("/household-fuel-gas", "industries/HouseHoldAndFuelGas.jsx", () => import("./pages/industries/HouseHoldAndFuelGas.jsx")),

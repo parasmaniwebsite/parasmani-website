@@ -220,6 +220,34 @@ const COUNTRY_CODES = [
   { code: "263", label: "+263", iso: "ZW" }
 ];
 
+const PRODUCT_OPTIONS = [
+  "Straight copper tubes",
+  "Pancake copper coils",
+  "Copper fittings",
+  "VRF tubes (PTP K-Series)",
+  "Medical gas tubes",
+  "More than one product",
+];
+
+const DETAIL_FIELD =
+  "w-full border-b border-gray-400/80 bg-transparent pb-2 text-[14px] text-slate-800 placeholder-gray-500 outline-none focus:border-[#19234D]";
+
+const NO_DETAILS = { product: "", size: "", quantity: "", city: "" };
+
+/* The optional order details travel inside the message, so the team sees them
+   in the enquiry, the alert email and the export without any backend change. */
+const withDetails = (message, details) => {
+  const lines = [
+    ["Product", details.product],
+    ["Size", details.size],
+    ["Quantity", details.quantity],
+    ["Delivery city", details.city],
+  ]
+    .filter(([, value]) => value.trim())
+    .map(([label, value]) => `${label}: ${value.trim()}`);
+  return lines.length ? `${message.trim()}\n\n${lines.join("\n")}` : message.trim();
+};
+
 /**
  * Shared enquiry form — used inline on the Contact page and inside EnquiryModal.
  * Posts to /api/contact, which is what the admin Contacts table reads.
@@ -233,6 +261,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     email: "",
     message: "",
   });
+  const [details, setDetails] = useState(NO_DETAILS);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   // Set when sending fails, so the visitor can still reach us on WhatsApp.
@@ -265,6 +294,11 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
     setError("");
     setWhatsappFallback("");
+  };
+
+  const handleDetailChange = (e) => {
+    const { name, value } = e.target;
+    setDetails((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleCountrySelect = (code) => {
@@ -302,7 +336,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
         countryCode: formData.countryCode,
         contactNumber: formData.contactNumber.trim(),
         email: formData.email.trim() || undefined,
-        message: formData.message.trim(),
+        message: withDetails(formData.message, details),
         ...leadSource(),
         // Hidden "website" field: people never see it, bots fill it in.
         website: honeypotRef.current?.value || undefined,
@@ -311,11 +345,12 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
       if (!honeypotRef.current?.value) track("generate_lead", { form: "enquiry" });
       setSuccess("Thank you! Your enquiry has been submitted successfully.");
       setFormData({ fullName: "", countryCode: "91", contactNumber: "", email: "", message: "" });
+      setDetails(NO_DETAILS);
       setTimeout(() => setSuccess(""), 5000);
       onSuccess?.();
     } catch (err) {
       setError(err.response?.data?.message || "Your enquiry could not be sent. Please try again.");
-      const text = `Hi Parasmani, I am ${formData.fullName.trim()}. ${formData.message.trim()}`;
+      const text = `Hi Parasmani, I am ${formData.fullName.trim()}. ${withDetails(formData.message, details)}`;
       setWhatsappFallback(`${WHATSAPP_URL.split("?")[0]}?text=${encodeURIComponent(text)}`);
     } finally {
       setLoading(false);
@@ -498,6 +533,55 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             {(formData.message || "").length} / 300 characters
           </div>
         </div>
+
+        {/* Optional: a visitor who skips this sends the same short form as before. */}
+        <details className="font-albert">
+          <summary className="cursor-pointer py-1 text-[14px] text-[#19234D]">Add order details (optional)</summary>
+          <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            <select
+              name="product"
+              aria-label="Product"
+              value={details.product}
+              onChange={handleDetailChange}
+              className={`${DETAIL_FIELD} ${details.product ? "" : "text-slate-500"}`}
+            >
+              <option value="">Product</option>
+              {PRODUCT_OPTIONS.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+            <input
+              type="text"
+              name="size"
+              placeholder="Size, for example 5/8 inch x 1.0 mm"
+              aria-label="Size, for example 5/8 inch x 1.0 mm"
+              value={details.size}
+              onChange={handleDetailChange}
+              maxLength={120}
+              className={DETAIL_FIELD}
+            />
+            <input
+              type="text"
+              name="quantity"
+              placeholder="Quantity (kg, metres or pieces)"
+              aria-label="Quantity (kg, metres or pieces)"
+              value={details.quantity}
+              onChange={handleDetailChange}
+              maxLength={80}
+              className={DETAIL_FIELD}
+            />
+            <input
+              type="text"
+              name="city"
+              placeholder="Delivery city"
+              aria-label="Delivery city"
+              value={details.city}
+              onChange={handleDetailChange}
+              maxLength={80}
+              className={DETAIL_FIELD}
+            />
+          </div>
+        </details>
 
         {/* Action Button Layer */}
         <div className="pt-4">

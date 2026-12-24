@@ -22,7 +22,7 @@ import { blogMetaDescription } from "../src/seo/blogDescription.js";
 const API_URL = "https://api.parasmanicopper.com/api/blog";
 
 const SECTIONS = [
-  ["Products", ["/products", "/straight-copper-tubes", "/pancake-copper-coil", "/copper-fittings"]],
+  ["Products", ["/products", "/straight-copper-tubes", "/pancake-copper-coil", "/copper-fittings", "/vrf-copper-tubes"]],
   [
     "Industries and applications",
     ["/industry", "/hvac-refrigeration", "/medical-gas", "/household-fuel-gas", "/plumbing-water-supply", "/industrial-process-application"],

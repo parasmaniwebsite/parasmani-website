@@ -14,6 +14,7 @@
 const RULES = [
   { path: "/medical-gas", pattern: /\bmedical[- ]gas\b/i },
   { path: "/pancake-copper-coil", pattern: /\bpancake (?:copper )?coils?\b/i },
+  { path: "/vrf-copper-tubes", pattern: /\b(?:PTP K-Series|VR[FV] (?:copper|piping|systems?|networks?|projects?))\b/ },
   { path: "/copper-fittings", pattern: /\bcopper fittings?\b/i },
   { path: "/straight-copper-tubes", pattern: /\b(?:IS 10773|straight copper tubes?)\b/i },
   { path: "/certifications", pattern: /\bBIS\b/ },
