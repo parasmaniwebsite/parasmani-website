@@ -37,43 +37,44 @@ import lt from "../assets/brands/lt.webp"
 import himalaya from "../assets/brands/himalaya.webp"
 
 const BrandsServed = () => {
+  // name is what each logo reads, and becomes its alt text.
   const logos = [
-    metroLogo,
-    appleLogo,
-    phonepeLogo,
-    narayanaLogo,
-    adaniLogo,
-    metroCashLogo,
-    rahejaLogo,
-    dellLogo,
-    metroCash,
-    narayna,
-    starbucks,
-    deloitte,
-    decathelon,
-    worldtradercenter,
-    prestige,
-    wipro,
-    qualcom,
-    amazon,
-    ongc,
-    hindustan,
-    ibm,
-    indianrailways,
-    hydrabad,
-    mahindra,
-    infosys,
-    mercedes,
-    hp,
-    ccd,
-    mcd,
-    gsk,
-    flipkart,
-    cocacola,
-    drReddy,
-    itc,
-    lt,
-    himalaya
+    { src: metroLogo, name: "Namma Metro" },
+    { src: appleLogo, name: "Apple" },
+    { src: phonepeLogo, name: "PhonePe" },
+    { src: narayanaLogo, name: "Narayana Hrudayalaya Hospitals" },
+    { src: adaniLogo, name: "Adani" },
+    { src: metroCashLogo, name: "METRO Cash & Carry" },
+    { src: rahejaLogo, name: "Raheja" },
+    { src: dellLogo, name: "Dell" },
+    { src: metroCash, name: "METRO Cash & Carry" },
+    { src: narayna, name: "Narayana Hrudayalaya Hospitals" },
+    { src: starbucks, name: "Starbucks Coffee" },
+    { src: deloitte, name: "Deloitte" },
+    { src: decathelon, name: "Decathlon" },
+    { src: worldtradercenter, name: "World Trade Center Bengaluru" },
+    { src: prestige, name: "Prestige" },
+    { src: wipro, name: "Wipro" },
+    { src: qualcom, name: "Qualcomm" },
+    { src: amazon, name: "Amazon" },
+    { src: ongc, name: "ONGC" },
+    { src: hindustan, name: "Hindustan Unilever Limited" },
+    { src: ibm, name: "IBM" },
+    { src: indianrailways, name: "Indian Railways" },
+    { src: hydrabad, name: "Hyderabad Metro Rail" },
+    { src: mahindra, name: "Mahindra" },
+    { src: infosys, name: "Infosys" },
+    { src: mercedes, name: "Mercedes-Benz" },
+    { src: hp, name: "HP" },
+    { src: ccd, name: "Café Coffee Day" },
+    { src: mcd, name: "McDonald's" },
+    { src: gsk, name: "GSK" },
+    { src: flipkart, name: "Flipkart" },
+    { src: cocacola, name: "Coca-Cola" },
+    { src: drReddy, name: "Dr. Reddy's" },
+    { src: itc, name: "ITC Limited" },
+    { src: lt, name: "Larsen & Toubro" },
+    { src: himalaya, name: "Himalaya" },
   ];
 
   // Production Tip: If the screen is ultra-wide, 2 sets might show a gap.
@@ -104,8 +105,8 @@ const BrandsServed = () => {
               className="w-[180px] shrink-0 flex items-center justify-center opacity-100 transition-all duration-500 cursor-pointer"
             >
               <img
-                src={logo}
-                alt="Partner Brand Logo"
+                src={logo.src}
+                alt={logo.name}
                 loading="lazy"
                 className="max-w-full max-h-[65px] object-contain select-none"
               />

@@ -101,10 +101,12 @@ const SITE_CONTENT_DEFAULTS = {
     },
   ],
   "certificates": [
+    // Slots 1 and 2 are two separate certificates for the same standard, one
+    // under each accreditation body (their numbers end in NB and UK).
     {
       id: 1,
       type: "ISO Certificate",
-      title: "ISO 9001:2015",
+      title: "ISO 9001:2015 (NABCB accredited)",
       issuer: "Certificate of Registration",
       imgUrl: certificates_isoCertificate1,
       isAvailable: true,
@@ -112,7 +114,7 @@ const SITE_CONTENT_DEFAULTS = {
     {
       id: 2,
       type: "ISO Certificate",
-      title: "ISO 9001:2015",
+      title: "ISO 9001:2015 (UKAS accredited)",
       issuer: "Certificate of Registration",
       imgUrl: certificates_isoCertificate2,
       isAvailable: true,
@@ -139,7 +141,8 @@ const SITE_CONTENT_DEFAULTS = {
         "https://ik.imagekit.io/parasmani/site-content/1796756684072-ISO-14001-2015_zpnPuagUR.webp",
       isAvailable: true,
     },
-    // "Coming Soon" slots to fill the grid
+    // Empty slots: hidden on the page until the admin adds an image and ticks
+    // "Show". Keep them, the count must match the backend.
     { id: 5, type: "Certification", title: "Coming Soon", isAvailable: false },
     { id: 6, type: "Certification", title: "Coming Soon", isAvailable: false },
   ],

@@ -77,15 +77,11 @@ const CertificatesAndApprovals = () => {
   const [activeTab, setActiveTab] = useState("Certificates");
     const navigate = useNavigate()
 
-  // Six cards, editable from Admin → Site Content. A card only shows as a
-  // certificate once it has an image; otherwise it stays "Coming Soon".
-  const certificatesData = useSiteContent("certificates", "imgUrl").map(
-    (cert, index) => ({
-      ...cert,
-      id: cert.id ?? index + 1,
-      isAvailable: Boolean(cert.isAvailable && cert.imgUrl),
-    }),
-  );
+  // Six slots, editable from Admin → Site Content. Only slots that are ticked
+  // as shown and have an image appear here; empty ones are left out.
+  const certificatesData = useSiteContent("certificates", "imgUrl")
+    .map((cert, index) => ({ ...cert, id: cert.id ?? index + 1 }))
+    .filter((cert) => cert.isAvailable && cert.imgUrl);
 
   const approvalsLogos = APPROVAL_BRANDS.map((brand) => ({
     name: brand.name,
@@ -178,72 +174,49 @@ const CertificatesAndApprovals = () => {
         {/* VIEW 1: CERTIFICATES LAYOUT TAB */}
         {activeTab === "Certificates" && (
           <div className="w-full flex flex-col gap-12 md:gap-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full max-w-6xl mx-auto items-start justify-center">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-6xl mx-auto items-start justify-center ${
+              certificatesData.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3 md:gap-12"
+            }`}>
             {certificatesData.map((cert) => (
               <div key={cert.id} className="flex flex-col items-center w-full max-w-sm mx-auto">
-                <span className={`font-albert text-xs sm:text-sm font-medium mb-4 md:mb-6 block text-center uppercase tracking-wider ${
-                  cert.isAvailable ? "text-gray-400" : "text-gray-300"
-                }`}>
+                <span className="font-albert text-xs sm:text-sm font-medium mb-4 md:mb-6 block text-center uppercase tracking-wider text-gray-400">
                   {cert.type}
                 </span>
                 
-                {/* Active and Unreleased Conditional Render Blocks */}
-                {cert.isAvailable ? (
-                  <div className="relative group w-full aspect-[3/4] bg-white rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 overflow-hidden flex items-center justify-center">
-                    
-                    {/* Tiny structural background pattern gradient block so the glass overlay has colors/edges to refract */}
-                    <div className="absolute inset-0 bg-gradient-to-tr from-gray-50/50 via-transparent to-gray-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="relative group w-full aspect-[3/4] bg-white rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 overflow-hidden flex items-center justify-center">
+                  
+                  {/* Tiny structural background pattern gradient block so the glass overlay has colors/edges to refract */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-gray-50/50 via-transparent to-gray-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                    <img
-                      src={cert.imgUrl}
-                      alt={cert.title}
-                      className="w-full h-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.01]"
-                    />
+                  <img
+                    src={cert.imgUrl}
+                    alt={cert.title}
+                    className="w-full h-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                  />
 
-                    {/* Premium High-Visibility Glassmorphism Download Button */}
-                    <button
-                      onClick={() => handleIndividualDownload(cert.imgUrl, cert.title)}
-                      className="absolute bottom-5 right-5 w-12 h-12 rounded-full bg-[#1A254C]/75 backdrop-blur-xl border border-white/40 text-white flex items-center justify-center opacity-0 scale-75 translate-y-4 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 hover:bg-[#1A254C]/90 hover:border-white/60 hover:shadow-[0_12px_24px_-4px_rgba(26,37,76,0.4)] transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) focus:outline-none z-10 shadow-[0_8px_32px_0_rgba(0,0,0,0.15),inset_0_1px_1px_0_rgba(255,255,255,0.2)]"
-                      aria-label={`Download ${cert.title}`}
+                  {/* Premium High-Visibility Glassmorphism Download Button */}
+                  <button
+                    onClick={() => handleIndividualDownload(cert.imgUrl, cert.title)}
+                    className="absolute bottom-5 right-5 w-12 h-12 rounded-full bg-[#1A254C]/75 backdrop-blur-xl border border-white/40 text-white flex items-center justify-center opacity-0 scale-75 translate-y-4 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 hover:bg-[#1A254C]/90 hover:border-white/60 hover:shadow-[0_12px_24px_-4px_rgba(26,37,76,0.4)] transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) focus:outline-none z-10 shadow-[0_8px_32px_0_rgba(0,0,0,0.15),inset_0_1px_1px_0_rgba(255,255,255,0.2)]"
+                    aria-label={`Download ${cert.title}`}
+                  >
+                    <svg
+                      className="w-4 h-4 transform group-hover:translate-y-0.5 transition-transform duration-300 ease-out"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      viewBox="0 0 24 24"
                     >
-                      <svg
-                        className="w-4 h-4 transform group-hover:translate-y-0.5 transition-transform duration-300 ease-out"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                ) : (
-                  /* Coming Soon Card Layout Structure */
-                  <div className="w-full aspect-[3/4] bg-[#F9F8F6] rounded-2xl border border-dashed border-gray-200 flex flex-col items-center justify-center p-6 select-none group relative overflow-hidden transition-all duration-300 hover:border-gray-300">
-                    <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform duration-300">
-                      <svg 
-                        className="w-5 h-5 text-gray-400" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        strokeWidth="1.5" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <span className="font-albert text-xs font-medium text-gray-400 tracking-wide uppercase">
-                      Coming Soon
-                    </span>
-                  </div>
-                )}
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"
+                      />
+                    </svg>
+                  </button>
+                </div>
                 
-                <h3 className={`font-albert text-sm mt-4 tracking-tight text-center ${
-                  cert.isAvailable ? "font-semibold text-[#18234D]" : "font-normal text-gray-400 italic"
-                }`}>
+                <h3 className="font-albert text-sm mt-4 tracking-tight text-center font-semibold text-[#18234D]">
                   {cert.title}
                 </h3>
               </div>

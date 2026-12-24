@@ -63,7 +63,7 @@ const showValue = (field, value) => {
   if (field === "image") {
     return <img src={value} alt="" className="h-12 w-16 rounded border border-gray-200 object-cover" />;
   }
-  if (field === "isAvailable") return value ? "Shown" : "Coming Soon";
+  if (field === "isAvailable") return value ? "Shown" : "Hidden";
   return <span className="line-clamp-2 break-words">{String(value)}</span>;
 };
 
@@ -119,7 +119,7 @@ const ItemEditor = ({ section, index, item, draft, onChange, onError }) => {
           {image ? (
             <img src={image} alt="" className="h-full w-full object-contain" />
           ) : (
-            <span className="px-3 text-center text-xs text-gray-400">No image (shows “Coming Soon”)</span>
+            <span className="px-3 text-center text-xs text-gray-400">No image (card is hidden)</span>
           )}
         </div>
         <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#18234D]/20 px-3 py-2 text-sm font-medium text-[#18234D] hover:bg-[#18234D]/5">
@@ -146,7 +146,7 @@ const ItemEditor = ({ section, index, item, draft, onChange, onError }) => {
         {isCert && (
           <label className="flex items-center gap-2 text-sm text-gray-700">
             <input type="checkbox" checked={shown} onChange={(e) => onChange({ shown: e.target.checked })} />
-            Show this certificate (unticked shows “Coming Soon”)
+            Show this certificate (unticked hides the card)
           </label>
         )}
 
