@@ -591,9 +591,9 @@ const CopperEstimator = () => {
     }, [result, isVrf, vrfMode, form.btype, form.city, lead.brand, lead.name, lead.phone]);
 
     const generatePDF = async () => {
+        if (!result) return;
         // Large, and only needed by visitors who save the PDF.
         const { jsPDF } = await import("jspdf");
-        if (!result) return;
         const r = result;
         const doc = new jsPDF();
         const refID = makeRefID(outdoor);

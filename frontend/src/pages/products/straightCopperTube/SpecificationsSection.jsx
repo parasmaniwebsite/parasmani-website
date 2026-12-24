@@ -472,6 +472,7 @@ export default function SpecificationsSection() {
               {/* Functional Range input driving full values smoothly */}
               <input 
                 type="range" 
+                aria-label="Preview size"
                 min="0" 
                 max="100" 
                 step="any"

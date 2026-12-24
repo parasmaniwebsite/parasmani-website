@@ -21,7 +21,7 @@ The backend runs separately (`cd ../backend && npm run dev`, on :9000) and needs
 
 There is **no test setup** — no test runner, no test script, no test files. Don't advertise a testing workflow that doesn't exist; verify changes by building and exercising the page.
 
-`npm run lint` reports ~96 pre-existing errors, almost all `no-unused-vars` (unused `React` imports and dead asset imports). That is the baseline, not something you broke. Compare against it before and after a change rather than trying to reach zero.
+`npm run lint` reports ~89 pre-existing errors, almost all `no-unused-vars` (unused `React` imports and dead asset imports). That is the baseline, not something you broke. Compare against it before and after a change rather than trying to reach zero.
 
 ## Environment
 
@@ -35,7 +35,7 @@ VITE_BACKEND_URI=http://localhost:9000
 
 ## Architecture
 
-**Routing** is a single flat `<Routes>` block in `src/App.jsx` — no lazy loading, no nested layouts. `App.jsx` checks `location.pathname.startsWith("/admin")` to hide the `Navbar`/`Footer` chrome on admin screens. Adding a page means adding an import and a `<Route>` there.
+**Routing** is a single flat `<Routes>` block in `src/App.jsx`, no nested layouts. Public pages come from the list in `src/pages.jsx`, each with its own dynamic import so a visitor downloads only the page they open. `main.jsx` loads the current page's code before React's first render (otherwise the prerendered page would blank for a moment), and pointing at or touching a link preloads the page behind it. `App.jsx` checks `location.pathname.startsWith("/admin")` to hide the `Navbar`/`Footer` chrome on admin screens. Adding a public page means adding an entry to `src/pages.jsx`; its `file` must match the import path, or the build fails. Heavy libraries that only some visitors need (`jspdf`, `three`) are imported on demand: never import them at the top of a page.
 
 **API access** goes through the axios instance in `src/utils/serviceAPI.js`, which sets `baseURL` from the env var and attaches `Authorization: Bearer <token>` from `localStorage` on every request. Use this instance rather than calling axios or fetch directly.
 
@@ -82,6 +82,8 @@ The one deliberate exception is the PDF export template in `pages/WeightCalculat
 ## Images
 
 Images in `src/assets` are WebP, at most 1920px wide (certificates kept at higher quality so their text stays sharp). The originals were PNG/JPEG of up to 8 MB each; they are still in git history. When adding a PNG or JPEG, run `node scripts/optimize-images.mjs` (dry run) and then `--write`: it converts new files, rewrites their imports and deletes the originals. It keeps a file as-is when the WebP would be larger (two small brand logos are PNG for that reason).
+
+The largest photos also have smaller copies for phones (`hero-1200.webp` next to `hero.webp`), offered through `srcSet`. They are listed in `scripts/phone-images.mjs`: after replacing one of those photos, run `node scripts/phone-images.mjs`, or phones keep showing the old one. Below-the-fold images take `loading="lazy"`; the main image at the top takes `fetchPriority="high"` and never `lazy`.
 
 ## Admin-editable content
 

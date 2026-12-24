@@ -367,6 +367,7 @@ export default function SpecificationsSection() {
                                         {/* Range Slider input mapped directly to index landmarks */}
                                         <input
                                             type="range"
+                                            aria-label="Outer diameter"
                                             min="0"
                                             max={odSteps.length - 1}
                                             step="1"
@@ -450,6 +451,7 @@ export default function SpecificationsSection() {
                                         {/* Range Slider input driving full values smoothly */}
                                         <input
                                             type="range"
+                                            aria-label="Coil length"
                                             min={LENGTH_MIN}
                                             max={LENGTH_MAX}
                                             step="0.01"
@@ -514,6 +516,7 @@ export default function SpecificationsSection() {
                                         {/* Range Slider input driving full values smoothly */}
                                         <input
                                             type="range"
+                                            aria-label="Wall thickness"
                                             min="0"
                                             max="100"
                                             step="any"
