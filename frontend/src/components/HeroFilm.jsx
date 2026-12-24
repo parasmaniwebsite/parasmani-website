@@ -34,11 +34,11 @@ const slowConnection = () => {
 
 const slowPage = () => performance.getEntriesByType("navigation")[0]?.loadEventEnd > PAGE_BY;
 
-const Still = ({ frame }) => (
+const Still = ({ film, frame }) => (
   <picture>
-    <source srcSet={`${FILM}-mobile-${frame}.webp`} media={UPRIGHT} />
+    <source srcSet={`${film}-mobile-${frame}.webp`} media={UPRIGHT} />
     <img
-      src={`${FILM}-${frame}.webp`}
+      src={`${film}-${frame}.webp`}
       alt={frame === "end" ? "Parasmani logo" : "Parasmani straight copper tube with yellow end caps"}
       fetchPriority="high"
       className={`${FIT} max-h-full max-w-full`}
@@ -46,11 +46,15 @@ const Still = ({ frame }) => (
   </picture>
 );
 
-const HeroFilm = () => {
+/* film: where the film's files are. always: play even if one has played since
+   the page loaded, or the connection is slow. Both are for
+   scripts/home-video/review, where the films to choose from are shown in this
+   same layout. */
+const HeroFilm = ({ film = FILM, always = false }) => {
   const video = useRef(null);
   // wait: first frame shown as a picture. film: film on top of it.
   // end: the logo as a picture.
-  const [phase, setPhase] = useState(played ? "end" : "wait");
+  const [phase, setPhase] = useState(played && !always ? "end" : "wait");
   const [cut, setCut] = useState("");
   // Hidden until it runs; the picture under it is the same first frame.
   const [running, setRunning] = useState(false);
@@ -61,7 +65,7 @@ const HeroFilm = () => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const begin = () => {
       played = true;
-      if (calm || slowConnection() || slowPage()) {
+      if (calm || (!always && (slowConnection() || slowPage()))) {
         setPhase("end");
         return;
       }
@@ -74,7 +78,7 @@ const HeroFilm = () => {
     };
     const late = setTimeout(
       () => {
-        if (document.readyState === "complete") return;
+        if (always || document.readyState === "complete") return;
         played = true;
         setPhase("end");
       },
@@ -87,7 +91,7 @@ const HeroFilm = () => {
       clearTimeout(late);
       window.removeEventListener("load", soon);
     };
-  }, [phase]);
+  }, [phase, always]);
 
   // Play it once enough has arrived to run without stopping.
   useEffect(() => {
@@ -104,7 +108,7 @@ const HeroFilm = () => {
       if (v.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
         // Refused outright in iPhone Low Power Mode, for one.
         if (!v.ended) v.play().catch((e) => e.name === "NotAllowedError" && end());
-      } else timer = setTimeout(end, FILM_BY);
+      } else timer = setTimeout(end, always ? 60000 : FILM_BY);
     };
     v.addEventListener("canplaythrough", start);
     document.addEventListener("visibilitychange", start);
@@ -118,16 +122,16 @@ const HeroFilm = () => {
       v.removeAttribute("src"); // stops the download
       v.load();
     };
-  }, [phase]);
+  }, [phase, always]);
 
   return (
     <div className="relative flex h-[calc(100svh-65px)] min-h-[420px] w-full flex-col overflow-clip bg-white max-sm:pb-[56px]">
       <div className="relative min-h-[90px] flex-1">
-        <Still frame={phase === "end" ? "end" : "start"} />
+        <Still film={film} frame={phase === "end" ? "end" : "start"} />
         {phase === "film" && (
           <video
             ref={video}
-            src={`${FILM}${cut}.mp4`}
+            src={`${film}${cut}.mp4`}
             muted
             playsInline
             preload="auto"

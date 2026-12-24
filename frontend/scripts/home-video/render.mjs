@@ -1,10 +1,12 @@
 /**
- * Renders the home page hero video from the 3D models.
+ * Renders a home page film from the 3D models.
  *
- *   node scripts/home-video/render.mjs stills <outDir> <wide|tall> [t,t,t]
- *   node scripts/home-video/render.mjs video  <outDir> <wide|tall>
+ *   node scripts/home-video/render.mjs stills <outDir> <film> <wide|tall> [t,t,t]
+ *   node scripts/home-video/render.mjs video  <outDir> <film> <wide|tall>
  *
- * wide is the desktop video, tall the phone one. Needs Google Chrome (set
+ * film is wall, orbit or line (films/). wide is the desktop video, tall the
+ * phone one. SCALE=0.4 makes small, quick stills; CRF sets the video quality.
+ * Needs Google Chrome (set
  * CHROME to its path if it is not found) and ffmpeg (set FFMPEG, or have it on
  * PATH). Copy the results to public/videos to use them.
  */
@@ -16,14 +18,19 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const [mode = "stills", outArg = "home-video-out", frame = "wide", times = "0,1,2,3,4,5,6,7,8"] = process.argv.slice(2);
+const [mode = "stills", outArg = "home-video-out", film = "wall", frame = "wide", times = "0,1,2,3,4,5,6,7,8"] = process.argv.slice(2);
 const out = path.resolve(outArg);
 mkdirSync(out, { recursive: true });
 const FORMATS = {
-  wide: { w: 2080, h: 800, crf: 24, file: "copper-product-range.mp4" },
-  tall: { w: 1080, h: 940, crf: 25, file: "copper-product-range-mobile.mp4" },
+  wide: { w: 2080, h: 800, file: `${film}.mp4` },
+  tall: { w: 1080, h: 940, file: `${film}-mobile.mp4` },
 };
-const { w, h, crf, file } = FORMATS[frame];
+const SCALE = Number(process.env.SCALE || 1);
+// As sharp as each film can be within about 1.7 MB (wide) and 1.4 MB (tall).
+const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 } };
+const { file } = FORMATS[frame];
+const [w, h] = [FORMATS[frame].w, FORMATS[frame].h].map((n) => 2 * Math.round((n * SCALE) / 2));
+const crf = process.env.CRF || CRF[film][frame];
 const FPS = 60;
 const SAMPLES = Number(process.env.SAMPLES || 12);
 const chrome =
@@ -65,7 +72,7 @@ const receiver = {
         if (!enc.stdin.write(data)) await new Promise((r) => enc.stdin.once("drain", r));
         if (frames % 60 === 0) console.log(`${frames} frames`);
       } else if (req.url.startsWith("/__still")) {
-        writeFileSync(path.join(out, `still-${Number(req.url.split("t=")[1]).toFixed(2).padStart(5, "0")}.png`), data);
+        writeFileSync(path.join(out, `still-${Number(req.url.split("t=")[1]).toFixed(Number(process.env.DIGITS || 2)).padStart(5, "0")}.png`), data);
       } else if (req.url === "/__done") finish(data.toString());
       res.end("ok");
       return undefined;
@@ -78,8 +85,8 @@ const { port } = server.httpServer.address();
 const profile = mkdtempSync(path.join(tmpdir(), "home-video-"));
 const size =
   mode === "video"
-    ? `mode=render&w=${w}&h=${h}&fps=${FPS}&n=${SAMPLES}`
-    : `mode=sheet&w=${w}&h=${h}&n=${SAMPLES}&t=${times}`;
+    ? `film=${film}&mode=render&w=${w}&h=${h}&fps=${FPS}&n=${SAMPLES}`
+    : `film=${film}&mode=sheet&w=${w}&h=${h}&n=${SAMPLES}&t=${times}`;
 const browser = spawn(chrome, ["--headless=new", "--no-first-run", "--enable-gpu", `--user-data-dir=${profile}`, `http://127.0.0.1:${port}/scripts/home-video/index.html?${size}`], { stdio: "ignore" });
 const error = await done;
 browser.kill();

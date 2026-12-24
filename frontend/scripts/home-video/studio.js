@@ -1,23 +1,14 @@
 /**
- * The home page film: the site's own 3D models.
+ * What the home page film options share: the studio (light, camera, frame
+ * averaging), a copper tube that follows any line, and the full logo.
  *
- *   straight tube swings round -> winds up into a coil -> fittings come out
- *   through the coil -> they fly back in and the full logo comes out, and stays
- *
- * It plays once above the page's heading (src/components/HeroFilm.jsx) and
- * stops on its last frame, the logo. Two rules keep it looking right at every
- * screen size: nothing ever touches the edge of the frame, so nothing is cut
+ * The films themselves are in films/. Two rules keep them looking right at
+ * every screen size: nothing touches the edge of the frame, so nothing is cut
  * off, and the background is pure white, so the frame itself is invisible.
- *
- * render(t, dt) is a pure function of time. Every frame averages several
- * draws a moment apart, for smooth edges and a trace of motion blur.
- *
- * Each act has its own camera. The real camera never moves: an act's objects
- * hang in a stage that is given the inverse of that act's camera, so two acts
- * can overlap in one picture.
  */
 import * as THREE from "three";
 import {
+  BORE,
   COPPER_TUBE,
   FINISHES,
   applyFinish,
@@ -29,21 +20,18 @@ import {
   printCols,
   printMaterial,
 } from "../../src/components/product3d/copperScene.js";
-import { REST, buildFitting, centred, fittingMats } from "../../src/components/product3d/fittingsScene.js";
 import logoUrl from "./logo.png";
 
-export const DURATION = 8;
-
-const TAU = Math.PI * 2;
-const { lerp, clamp } = THREE.MathUtils;
-const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-const inOut = (x) => x * x * x * (x * (6 * x - 15) + 10);
-const out3 = (x) => 1 - (1 - x) ** 3;
-const in3 = (x) => x * x * x;
+export const TAU = Math.PI * 2;
+export const { lerp, clamp } = THREE.MathUtils;
+export const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+export const inOut = (x) => x * x * x * (x * (6 * x - 15) + 10);
+export const out3 = (x) => 1 - (1 - x) ** 3;
+export const in3 = (x) => x * x * x;
 
 /* Smooth curve through keys [time, ...values] (monotone in time, no stops at
    the keys). */
-const track = (keys) => (t) => {
+export const track = (keys) => (t) => {
   const n = keys.length;
   if (t <= keys[0][0]) return keys[0].slice(1);
   if (t >= keys[n - 1][0]) return keys[n - 1].slice(1);
@@ -60,27 +48,6 @@ const track = (keys) => (t) => {
     return (2 * u ** 3 - 3 * u * u + 1) * v + (u ** 3 - 2 * u * u + u) * m0 + (3 * u * u - 2 * u ** 3) * w + (u ** 3 - u * u) * m1;
   });
 };
-
-/* ---------- Timeline, seconds ---------- */
-const WIND = [1.9, 3.5];
-const LEAVE = [4.55, 5.45]; // the coil backs away
-const FIT = [4.6, 5.6]; // the fittings come out of its middle
-const BACK = [6.35, 6.95]; // and go back in
-const LOGO = [6.5, 7.45];
-const FLAT = [7.35, 7.8]; // copper turns into the printed logo
-
-/* ---------- Tube that winds into a coil ----------
-   Always an Archimedean spiral of some number of turns and length: with
-   almost no turns that is a straight tube. Turns are never closer than the
-   pitch, so the tube cannot cut through itself on the way. */
-const START = { len: 24, R: 1 };
-const END = { turns: 7, R: 0.26, r0: 2.4 };
-const PITCH = 2.05; // in tube radii
-END.len = TAU * END.turns * (END.r0 + (END.turns * END.R * PITCH) / 2);
-const SEGS = 1300;
-/* Where the print line sits along the tube. The first two are on the straight
-   tube; the coil is far longer, and the rest fade in on it as it winds. */
-const PRINTS = [0.27, 0.73, 0.045, 0.155, 0.385, 0.5, 0.615, 0.845, 0.95];
 
 const grid = (segs, radial) => {
   const geo = new THREE.BufferGeometry();
@@ -103,7 +70,25 @@ const grid = (segs, radial) => {
   return geo;
 };
 
-const buildWindingTube = (maxAniso) => {
+/* The ink is a little see-through. On the site that is mixed after the tone
+   curve; here it is mixed before it, where a bright reflection would shine
+   through and wash out part of a letter. So here the ink is solid, and its
+   dark grey is given as it must be for the tone curve to leave it that grey. */
+export const solidInk = (material) => {
+  material.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      "#include <map_fragment>",
+      "#include <map_fragment>\n diffuseColor.a = opacity * min(1.0, sampledDiffuseColor.a * 1.14); diffuseColor.rgb = vec3(0.06, 0.055, 0.05);",
+    );
+  };
+  return material;
+};
+
+/* ---------- A copper tube along any line ----------
+   set(path, options) lays it along path: { at(u), R, len }, where at gives a
+   point and direction { x, y, z, tx, ty, tz } for u from 0 to 1. The print
+   faces +Z. Ends are open and hollow, or closed with the yellow caps. */
+export const buildSweptTube = (maxAniso, { segs = 1300, prints: marks = [0.5], caps: capped = true, mats = null } = {}) => {
   const group = new THREE.Group();
   const add = (geo, mat) => {
     const m = new THREE.Mesh(geo, mat);
@@ -111,63 +96,42 @@ const buildWindingTube = (maxAniso) => {
     group.add(m);
     return m;
   };
-  const skin = add(grid(SEGS, 64), copperMaterial(true, maxAniso, COPPER_TUBE));
-  const caps = [buildCap(1), buildCap(1)];
-  group.add(...caps);
-
-  const pitch = 16;
-  const lineLen = printCols() * pitch;
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(lineLen * 1.04);
-  canvas.height = 11 * pitch;
-  const c = canvas.getContext("2d");
-  c.translate(lineLen * 0.02, 2 * pitch);
-  drawPrintLine(c, pitch);
-  const prints = PRINTS.map(() => {
-    const m = add(grid(240, 12), printMaterial(canvas, maxAniso));
-    m.renderOrder = 2;
-    m.material.transparent = true;
-    return m;
+  const m = mats || tubeMats(maxAniso);
+  const skin = add(grid(segs, 64), m.skin);
+  const caps = capped ? [buildCap(1), buildCap(1)] : [];
+  if (capped) group.add(...caps);
+  const bores = capped ? [] : [add(grid(24, 64), m.bore), add(grid(24, 64), m.bore)];
+  const rims = capped ? [] : [0, 1].map(() => add(new THREE.RingGeometry(WALL, 1, 96, 1), m.rim));
+  const prints = marks.map(() => {
+    const p = add(grid(segs > 10 ? 240 : 2, 12), solidInk(m.print.clone()));
+    p.renderOrder = 2;
+    return p;
   });
 
-  const shape = (k) => {
-    const turns = Math.max(0.001, END.turns * k ** 1.1);
-    const len = Math.exp(lerp(Math.log(START.len), Math.log(END.len), k * k));
-    const R = Math.exp(lerp(Math.log(START.R), Math.log(END.R), Math.min(1, k * 1.4)));
-    const p = R * PITCH;
-    const m = len / (TAU * turns);
-    const a0 = -Math.PI * turns;
-    const at = (u) => {
-      const a = lerp(a0, -a0, u);
-      const r = m + (p * a) / TAU;
-      const x = r * Math.sin(a);
-      const y = m - r * Math.cos(a);
-      const dr = p / TAU;
-      const tx = r * Math.cos(a) + dr * Math.sin(a);
-      const ty = r * Math.sin(a) - dr * Math.cos(a);
-      const l = Math.hypot(tx, ty);
-      return { x, y, tx: tx / l, ty: ty / l };
-    };
-    return { at, R, len };
-  };
-
+  const F = new THREE.Vector3();
+  const U = new THREE.Vector3();
+  const T = new THREE.Vector3();
   // Surface at radius r round the line from u0 to u1.
-  const fill = (geo, s, u0, u1, r, v0, v1, roll) => {
-    const { segs, radial } = geo.userData;
+  const fill = (geo, path, u0, u1, r, v0, v1, roll) => {
+    const { segs: n, radial } = geo.userData;
     const pos = geo.attributes.position.array;
     const nor = geo.attributes.normal.array;
     let k = 0;
-    for (let i = 0; i <= segs; i += 1) {
-      const q = s.at(lerp(u0, u1, i / segs));
+    for (let i = 0; i <= n; i += 1) {
+      const q = path.at(lerp(u0, u1, i / n));
+      T.set(q.tx, q.ty, q.tz || 0);
+      F.set(0, 0, 1).addScaledVector(T, -T.z).normalize();
+      U.crossVectors(F, T);
       for (let j = 0; j <= radial; j += 1) {
         const a = lerp(v0, v1, j / radial) * TAU + roll; // 0 faces +Z, then up
         const up = Math.sin(a);
-        nor[k] = -q.ty * up;
-        nor[k + 1] = q.tx * up;
-        nor[k + 2] = Math.cos(a);
+        const out = Math.cos(a);
+        nor[k] = U.x * up + F.x * out;
+        nor[k + 1] = U.y * up + F.y * out;
+        nor[k + 2] = U.z * up + F.z * out;
         pos[k] = q.x + nor[k] * r;
         pos[k + 1] = q.y + nor[k + 1] * r;
-        pos[k + 2] = nor[k + 2] * r;
+        pos[k + 2] = (q.z || 0) + nor[k + 2] * r;
         k += 3;
       }
     }
@@ -177,34 +141,93 @@ const buildWindingTube = (maxAniso) => {
 
   const end = new THREE.Vector3();
   const dir = new THREE.Vector3();
-  const set = (k, roll) => {
-    const s = shape(k);
-    fill(skin.geometry, s, 0, 1, s.R, -0.5, 0.5, roll);
-    caps.forEach((cap, i) => {
-      const q = s.at(i);
-      placeCap(cap, end.set(q.x, q.y, 0), dir.set(q.tx, q.ty, 0).multiplyScalar(i ? 1 : -1));
-      cap.scale.setScalar(s.R);
+  const front = new THREE.Vector3(0, 0, 1);
+  /* letters: height of the print as a share of the way round. mid: where
+     round the tube it sits. show(i): how strongly print i shows. */
+  const set = (path, { roll = 0, letters = 0.125, mid = 0, show = () => 1 } = {}) => {
+    const { R, len } = path;
+    fill(skin.geometry, path, 0, 1, R, -0.5, 0.5, roll);
+    [0, 1].forEach((i) => {
+      const q = path.at(i);
+      end.set(q.x, q.y, q.z || 0);
+      dir.set(q.tx, q.ty, q.tz || 0).multiplyScalar(i ? 1 : -1);
+      if (capped) {
+        placeCap(caps[i], end, dir);
+        caps[i].scale.setScalar(R);
+      } else {
+        rims[i].position.copy(end);
+        rims[i].quaternion.setFromUnitVectors(front, dir);
+        rims[i].scale.setScalar(R);
+        const deep = Math.min(0.5, (12 * R) / len);
+        fill(bores[i].geometry, path, i ? 1 - deep : 0, i ? 1 : deep, R * WALL, -0.5, 0.5, 0);
+      }
     });
-    // Print canvas height as a share of the way round: bigger on the coil,
-    // where the tube is thin.
-    const letters = lerp(0.125, 0.29, k);
-    const share = (letters * TAU * s.R * canvas.width) / canvas.height / s.len;
-    const mid = lerp(0.055, 0, k);
-    prints.forEach((m, i) => {
-      const u = PRINTS[i];
-      m.material.opacity = i < 2 ? 1 : seg(k, 0.75, 1);
-      m.visible = m.material.opacity > 0;
-      if (m.visible) fill(m.geometry, s, u - share / 2, u + share / 2, s.R * 1.004, mid - letters / 2, mid + letters / 2, roll);
+    const share = (letters * TAU * R * m.printRatio) / len;
+    prints.forEach((p, i) => {
+      p.material.opacity = show(i);
+      p.visible = p.material.opacity > 0;
+      if (p.visible) fill(p.geometry, path, marks[i] - share / 2, marks[i] + share / 2, R * 1.004, mid - letters / 2, mid + letters / 2, roll);
     });
-    const line = [];
-    for (let i = 0; i <= 160; i += 1) {
-      const q = s.at(i / 160);
-      line.push(new THREE.Vector3(q.x, q.y, 0));
-    }
-    return { line, R: s.R * 1.35 }; // with room for the caps
   };
-  return { group, set };
+  // The line as points, for the camera to frame.
+  const points = (path, n = 160) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const q = path.at(i / n);
+      return new THREE.Vector3(q.x, q.y, q.z || 0);
+    });
+  return { group, set, points };
 };
+
+const WALL = 0.86; // bore, as a share of the outside
+export const tubeMats = (maxAniso) => {
+  const pitch = 16;
+  const lineLen = printCols() * pitch;
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(lineLen * 1.04);
+  canvas.height = 11 * pitch;
+  const c = canvas.getContext("2d");
+  c.translate(lineLen * 0.02, 2 * pitch);
+  drawPrintLine(c, pitch);
+  const rim = copperMaterial(false, maxAniso, COPPER_TUBE);
+  return {
+    skin: copperMaterial(true, maxAniso, COPPER_TUBE),
+    rim,
+    bore: new THREE.MeshStandardMaterial({ color: BORE, metalness: 1, roughness: 0.55, envMapIntensity: 0.32, side: THREE.BackSide }),
+    print: printMaterial(canvas, maxAniso),
+    printRatio: canvas.width / canvas.height,
+  };
+};
+
+/* Straight along X. */
+export const straight = (len, R) => ({ R, len, at: (u) => ({ x: (u - 0.5) * len, y: 0, tx: 1, ty: 0 }) });
+
+/* A straight tube that winds into a flat coil as k goes from 0 to 1.
+   Always an Archimedean spiral of some number of turns and length: with
+   almost no turns that is a straight tube. Turns are never closer than the
+   pitch, so the tube cannot cut through itself on the way. */
+const PITCH = 2.05; // in tube radii
+export const winding = (k, { len: len0, R: R0 = 1, turns: turns1 = 7, R1 = 0.26, r0 = 2.4 }) => {
+  const len1 = TAU * turns1 * (r0 + (turns1 * R1 * PITCH) / 2);
+  const turns = Math.max(0.001, turns1 * k ** 1.1);
+  const len = Math.exp(lerp(Math.log(len0), Math.log(len1), k * k));
+  const R = Math.exp(lerp(Math.log(R0), Math.log(R1), Math.min(1, k * 1.4)));
+  const p = R * PITCH;
+  const m = len / (TAU * turns);
+  const a0 = -Math.PI * turns;
+  const at = (u) => {
+    const a = lerp(a0, -a0, u);
+    const r = m + (p * a) / TAU;
+    const dr = p / TAU;
+    const tx = r * Math.cos(a) + dr * Math.sin(a);
+    const ty = r * Math.sin(a) - dr * Math.cos(a);
+    const l = Math.hypot(tx, ty);
+    return { x: r * Math.sin(a), y: m - r * Math.cos(a), tx: tx / l, ty: ty / l };
+  };
+  return { at, R, len };
+};
+/* Where the print sits along it. The first two are on the straight tube; the
+   coil is far longer, and the rest fade in on it as it winds. */
+export const COIL_PRINTS = [0.27, 0.73, 0.045, 0.155, 0.385, 0.5, 0.615, 0.845, 0.95];
 
 /* ---------- Full logo, cut from the logo file ----------
    Its alpha is traced where it crosses one half, which gives outlines finer
@@ -280,7 +303,25 @@ const traceLogo = (img) => {
   return { loops, width: w, height: h };
 };
 
-const buildLogo = (img, maxAniso) => {
+/* A piece turning and growing into its place as e goes from 0 to 1. */
+export const arrive = ({ group }, e, turn) => {
+  group.visible = e > 0.02;
+  group.scale.setScalar(Math.max(e, 0.02));
+  group.rotation.y = (1 - e) * turn;
+};
+
+const hungFromMiddle = (mesh) => {
+  mesh.geometry.computeBoundingBox();
+  const at = mesh.geometry.boundingBox.getCenter(new THREE.Vector3());
+  const size = mesh.geometry.boundingBox.getSize(new THREE.Vector3());
+  mesh.geometry.translate(-at.x, -at.y, -at.z);
+  const wrap = new THREE.Group();
+  wrap.add(mesh);
+  wrap.position.copy(at);
+  return { wrap, size };
+};
+
+export const buildLogo = (img, maxAniso) => {
   const { loops, width, height } = traceLogo(img);
   const within = (p, poly) => {
     let hit = false;
@@ -301,23 +342,26 @@ const buildLogo = (img, maxAniso) => {
     });
     shapes.push(s);
   });
-  const geo = new THREE.ExtrudeGeometry(shapes, {
-    depth: 24,
-    bevelEnabled: true,
-    bevelThickness: 1.6,
-    bevelSize: 1.1,
-    bevelOffset: -1,
-    bevelSegments: 4,
-  });
   // One unit wide, its face at z = 0 and its middle at the origin.
-  geo.translate(0, 0, -25.6);
-  geo.scale(1 / width, 1 / width, 1 / width);
+  const extrude = (what) => {
+    const geo = new THREE.ExtrudeGeometry(what, {
+      depth: 24,
+      bevelEnabled: true,
+      bevelThickness: 1.6,
+      bevelSize: 1.1,
+      bevelOffset: -1,
+      bevelSegments: 4,
+    });
+    geo.translate(0, 0, -25.6);
+    geo.scale(1 / width, 1 / width, 1 / width);
+    return geo;
+  };
   const mat = copperMaterial(true, maxAniso, COPPER_TUBE);
   mat.map = null;
   mat.roughnessMap = null;
   mat.color.set(FINISHES.hard.color);
   mat.roughness = 0.2;
-  const solid = new THREE.Mesh(geo, mat);
+  const solid = new THREE.Mesh(extrude(shapes), mat);
   const tex = new THREE.Texture(img);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAniso;
@@ -339,21 +383,24 @@ const buildLogo = (img, maxAniso) => {
   flat.renderOrder = 5;
   const group = new THREE.Group();
   group.add(solid, flat);
-  return { group, solid, flat, ratio: height / width };
+  /* The same solid in its separate pieces, each hung from its own middle, so
+     they can be put together one by one. */
+  const pieces = () => {
+    const all = shapes.map((shape) => {
+      const mesh = new THREE.Mesh(extrude(shape), mat);
+      const { wrap, size } = hungFromMiddle(mesh);
+      return { group: wrap, at: wrap.position.clone(), size };
+    });
+    const mark = all.filter((p) => p.at.y > -0.1).sort((a, b) => b.size.y - a.size.y);
+    const letters = all.filter((p) => p.at.y <= -0.1).sort((a, b) => a.at.x - b.at.x);
+    // The mark's outline is its tallest piece.
+    return { outline: mark[0], inner: mark.slice(1), letters };
+  };
+  return { group, solid, flat, pieces, width, ratio: height / width };
 };
 
-/* Where each fitting hangs: three across, two down, each turned a little so
-   its name still reads. */
-const FITTINGS = [
-  { type: "elbow90", turn: [0.18, -0.3, 0.04] },
-  { type: "ubend", turn: [0.12, 0.28, 0] },
-  { type: "tee", turn: [0.2, -0.28, 0] },
-  { type: "reducer", turn: [0.22, 0.3, 0.1] },
-  { type: "coupling", turn: [0.28, -0.25, -0.12] },
-  { type: "elbow45", turn: [0.16, 0.3, 0] },
-];
-
-export async function createHomeVideo(width, height, { samples = 24 } = {}) {
+/* ---------- The studio ---------- */
+export async function createStudio(width, height, { samples = 24 } = {}) {
   const img = new Image();
   img.src = logoUrl;
   await img.decode();
@@ -370,8 +417,11 @@ export async function createHomeVideo(width, height, { samples = 24 } = {}) {
   const finish = FINISHES.hard;
   scene.environment = finishEnvironment(renderer, finish);
   scene.environmentIntensity = finish.envIntensity;
-  const camera = new THREE.PerspectiveCamera(30, width / height, 0.15, 120);
+  const camera = new THREE.PerspectiveCamera(30, width / height, 0.15, 400);
 
+  /* Each act has its own camera. The real one never moves: an act's objects
+     hang in a stage that is given the inverse of that act's camera, so two
+     acts can overlap in one picture. */
   const stage = () => {
     const g = new THREE.Group();
     g.matrixAutoUpdate = false;
@@ -387,12 +437,12 @@ export async function createHomeVideo(width, height, { samples = 24 } = {}) {
   };
 
   /* Turn the camera by yaw, pitch and roll, then put it at the one place from
-     which a tube along `line` exactly fills the frame, `margin` aside: each
-     side of the view must clear every point. */
+     which balls of radius R at `points` exactly fill the frame, `margin`
+     aside: each side of the view must clear every one. */
   const X = new THREE.Vector3();
   const Y = new THREE.Vector3();
   const Z = new THREE.Vector3();
-  const film = (g, line, R, [yaw, pitch, roll], margin, away = 1) => {
+  const film = (g, points, R, [yaw, pitch, roll], margin = 0.93, away = 1) => {
     eye.rotation.set(pitch, yaw, roll, "YXZ");
     eye.updateMatrix();
     eye.matrix.extractBasis(X, Y, Z);
@@ -401,7 +451,7 @@ export async function createHomeVideo(width, height, { samples = 24 } = {}) {
     const rx = R * Math.hypot(1, tx);
     const ry = R * Math.hypot(1, ty);
     const m = [-Infinity, -Infinity, -Infinity, -Infinity];
-    line.forEach((p) => {
+    points.forEach((p) => {
       const [x, y, z] = [p.dot(X), p.dot(Y), p.dot(Z)];
       m[0] = Math.max(m[0], x + tx * z + rx);
       m[1] = Math.max(m[1], -x + tx * z + rx);
@@ -413,107 +463,23 @@ export async function createHomeVideo(width, height, { samples = 24 } = {}) {
     hang(g);
   };
 
-  /* Act 1: tube and coil */
-  const tubeStage = stage();
-  const tube = buildWindingTube(maxAniso);
-  tubeStage.add(tube.group);
-  const lean = tall ? 0.5 : 0; // the frame is squarer: lay the tube across it
-  const look = track([
-    [0, -1.1, -0.1, 0.1 + lean],
-    [1, -0.86, -0.13, 0.08 + lean],
-    [2, -0.55, -0.1, 0.02 + lean * 0.8],
-    [2.7, 0, 0, 0],
-    [3.5, 0.22, -0.42, 0],
-    [4.3, -0.2, -0.24, 0],
-    [4.9, 0, 0, 0],
-    [5.5, 0, 0, 0],
-  ]);
+  /* Swing the studio lights round the products, as orbiting the site's 3D
+     viewer does: at some angles a tube seen straight on mirrors the pale
+     front wall, at others the deeper copper. */
+  const light = (x, y) => scene.environmentRotation.set(x, y, 0);
 
-  /* Act 2: fittings, each scaled to its own cell of the frame */
-  const fitStage = stage();
-  const mats = fittingMats(maxAniso);
+  /* A plain camera at DIST looking straight on, where the frame is W by H,
+     and the size of the finished logo in it: the same in every film. */
   const DIST = 11;
   const H = 2 * DIST * half;
   const W = H * (width / height);
-  const fits = FITTINGS.map((f, i) => {
-    const body = buildFitting(f.type, mats, maxAniso).group;
-    body.rotation.z = REST[f.type];
-    const turned = new THREE.Group();
-    turned.add(body);
-    const { wrap, size } = centred(turned);
-    const slot = new THREE.Group();
-    slot.add(wrap);
-    fitStage.add(slot);
-    const x = (i % 3) - 1;
-    const y = i < 3 ? 1 : -1;
-    const cellW = (Math.min(W, H * 2.1) * 0.94) / 3;
-    const cellH = (H * 0.92) / 2;
-    return {
-      ...f,
-      slot,
-      size: Math.min((cellW * 0.86) / size.x, (cellH * 0.86) / size.y),
-      x: x * cellW,
-      y: (y * cellH) / 2,
-    };
-  });
-
-  /* Act 3: the logo */
-  const logoStage = stage();
-  const logo = buildLogo(img, maxAniso);
-  logoStage.add(logo.group);
-  const logoW = Math.min(W * 0.9, (H * 0.86) / logo.ratio);
-  applyFinish(scene, finish);
-
-  const pose = (time) => {
-    const t = clamp(time, 0, DURATION);
-
-    tubeStage.visible = t < LEAVE[1];
-    if (tubeStage.visible) {
-      const k = inOut(seg(t, ...WIND));
-      const { line, R } = tube.set(k, lerp(0.35, 0, k));
-      const spin = -inOut(seg(t, WIND[0] + 0.3, LEAVE[1] + 0.4)) * 5.2;
-      tube.group.rotation.z = spin;
-      const turned = line.map((p) => p.applyAxisAngle(Z.set(0, 0, 1), spin));
-      const gone = in3(seg(t, ...LEAVE));
-      film(tubeStage, turned, R, look(t), 0.93, 1 + gone * 60);
-    }
-
-    fitStage.visible = t > FIT[0] && t < BACK[1] + 0.2;
-    if (fitStage.visible) {
-      eye.position.set(0, 0, DIST);
-      eye.rotation.set(0, 0, 0);
-      hang(fitStage);
-      fits.forEach((f, i) => {
-        const late = i * 0.03;
-        const come = 1 - out3(seg(t, FIT[0] + late, FIT[1] + late));
-        const go = in3(seg(t, BACK[0] + late, BACK[1] + late));
-        const far = come + go;
-        const s = t - 6;
-        f.slot.position.set(f.x, f.y, 0).multiplyScalar(1 - far * 0.6);
-        f.slot.position.z = -far * 150;
-        f.slot.scale.setScalar(f.size);
-        f.slot.rotation.set(f.turn[0] + come * 1.2, f.turn[1] * (1 - s * 0.5) + come * 2 - go * 2, f.turn[2]);
-        f.slot.visible = far < 0.995;
-      });
-    }
-
-    logoStage.visible = t > LOGO[0];
-    if (logoStage.visible) {
-      const come = 1 - out3(seg(t, ...LOGO));
-      eye.position.set(0, 0, DIST);
-      eye.rotation.set(0, 0, 0);
-      hang(logoStage);
-      logo.group.scale.setScalar(logoW);
-      logo.group.position.z = -come * 170;
-      logo.group.rotation.y = -come * 2.2;
-      const flat = inOut(seg(t, ...FLAT));
-      // Tipped a little in flight, where its face reflects deep copper.
-      logo.group.rotation.x = 0.3 * (1 - inOut(seg(t, 7.1, FLAT[1])));
-      logo.flat.visible = flat > 0;
-      logo.flat.material.opacity = flat;
-      logo.solid.visible = flat < 1;
-    }
+  const front = (g) => {
+    eye.position.set(0, 0, DIST);
+    eye.rotation.set(0, 0, 0);
+    hang(g);
   };
+  const logo = buildLogo(img, maxAniso);
+  const logoW = Math.min(W * 0.9, (H * 0.86) / logo.ratio);
 
   /* ---------- Averaging many draws ---------- */
   const type = THREE.HalfFloatType;
@@ -562,31 +528,35 @@ export async function createHomeVideo(width, height, { samples = 24 } = {}) {
     return r;
   };
 
-  const render = (time, dt = 0) => {
-    renderer.setRenderTarget(sum);
-    renderer.setClearColor(0x000000, 0);
-    renderer.clear();
-    for (let i = 0; i < samples; i += 1) {
-      pose(time + dt * ((i + 0.5) / samples - 0.5));
-      camera.updateProjectionMatrix();
-      const e = camera.projectionMatrix.elements;
-      e[8] += ((halton(i + 1, 2) - 0.5) * 2) / width;
-      e[9] += ((halton(i + 1, 3) - 0.5) * 2) / height;
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      renderer.setRenderTarget(one);
-      renderer.clear();
-      renderer.render(scene, camera);
+  const run = (pose) => {
+    applyFinish(scene, finish);
+    const render = (time, dt = 0) => {
       renderer.setRenderTarget(sum);
-      face.material = addMat;
-      addMat.uniforms.map.value = one.texture;
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+      for (let i = 0; i < samples; i += 1) {
+        pose(time + dt * ((i + 0.5) / samples - 0.5));
+        camera.updateProjectionMatrix();
+        const e = camera.projectionMatrix.elements;
+        e[8] += ((halton(i + 1, 2) - 0.5) * 2) / width;
+        e[9] += ((halton(i + 1, 3) - 0.5) * 2) / height;
+        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+        renderer.setRenderTarget(one);
+        renderer.clear();
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(sum);
+        face.material = addMat;
+        addMat.uniforms.map.value = one.texture;
+        renderer.render(quadScene, quadCam);
+      }
+      renderer.setRenderTarget(null);
+      face.material = showMat;
+      showMat.uniforms.map.value = sum.texture;
+      showMat.uniforms.w.value = samples;
       renderer.render(quadScene, quadCam);
-    }
-    renderer.setRenderTarget(null);
-    face.material = showMat;
-    showMat.uniforms.map.value = sum.texture;
-    showMat.uniforms.w.value = samples;
-    renderer.render(quadScene, quadCam);
+    };
+    return { canvas: renderer.domElement, render };
   };
 
-  return { canvas: renderer.domElement, render };
+  return { tall, W, H, DIST, maxAniso, stage, film, front, light, eye, hang, logo, logoW, run };
 }

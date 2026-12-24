@@ -1,7 +1,11 @@
 /* Page side of render.mjs: draws frames and posts them back as PNG. */
-import { createHomeVideo, DURATION } from "./scene.js";
+import { createStudio } from "./studio.js";
+import * as wall from "./films/wall.js";
+import * as orbit from "./films/orbit.js";
+import * as line from "./films/line.js";
 
 const q = new URLSearchParams(location.search);
+const { makeFilm, DURATION } = { wall, orbit, line }[q.get("film")];
 const num = (k, d) => Number(q.get(k) || d);
 const FPS = num("fps", 60);
 const SHUTTER = 0.2 / FPS; // short, so moving products stay sharp
@@ -12,7 +16,7 @@ const post = async (canvas, path) => {
 };
 
 try {
-  const video = await createHomeVideo(num("w", 1280), num("h", 492), { samples: num("n", 16) });
+  const video = makeFilm(await createStudio(num("w", 1280), num("h", 492), { samples: num("n", 16) }));
   document.body.append(video.canvas);
   if (q.get("mode") === "render") {
     const frames = Math.round(DURATION * FPS);
