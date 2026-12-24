@@ -373,8 +373,6 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             required
             minLength={2}
             maxLength={70}
-            pattern="^[A-Za-z\s\.\']+$"
-            title="Name should only contain letters, spaces, or periods."
             className="w-full bg-transparent outline-none text-[14px] text-slate-800 placeholder-gray-400 font-albert pr-8"
           />
           <img
@@ -465,7 +463,6 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             autoComplete="email"
             value={formData.email}
             onChange={handleChange}
-            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
             title="Please enter a valid email address."
             className="w-full bg-transparent outline-none text-[14px] text-slate-800 placeholder-gray-400 font-albert pr-8"
           />

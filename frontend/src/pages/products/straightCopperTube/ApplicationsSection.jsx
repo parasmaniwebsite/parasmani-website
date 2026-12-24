@@ -2,39 +2,49 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 import img1 from "../../../assets/products/sct/applicationImg1.webp";
+import img1Small from "../../../assets/products/sct/applicationImg1-800.webp";
 import img2 from "../../../assets/products/sct/applicationImg2.webp";
+import img2Small from "../../../assets/products/sct/applicationImg2-800.webp";
 import img3 from "../../../assets/products/sct/applicationImg3.webp";
+import img3Small from "../../../assets/products/sct/applicationImg3-800.webp";
 import img4 from "../../../assets/products/sct/applicationImg4.webp";
+import img4Small from "../../../assets/products/sct/applicationImg4-800.webp";
 import img5 from "../../../assets/products/sct/applicationImg5-jpg.webp";
+import img5Small from "../../../assets/products/sct/applicationImg5-jpg-800.webp";
 
 const industries = [
   {
     title: "HVAC & Refrigeration",
     image: img1,
+    srcSet: `${img1Small} 800w, ${img1} 1672w`,
     codes: ["JIS H 3300", "IS 10773"],
     path: "/hvac-refrigeration",
   },
   {
     title: "Medical Gas",
     image: img2,
+    srcSet: `${img2Small} 800w, ${img2} 1408w`,
     codes: ["EN 13348", "ASTM B819"],
     path: "/medical-gas",
   },
   {
     title: "Plumbing & Water Supply",
     image: img3,
+    srcSet: `${img3Small} 800w, ${img3} 1408w`,
     codes: ["EN 1057", "BS 2871"],
     path: "/plumbing-water-supply",
   },
   {
     title: "Household & Fuel Gas",
     image: img4,
+    srcSet: `${img4Small} 800w, ${img4} 1408w`,
     codes: ["EN 1057", "ASTM B837"],
     path: "/household-fuel-gas",
   },
   {
     title: "Process Piping",
     image: img5,
+    srcSet: `${img5Small} 800w, ${img5} 1024w`,
     codes: ["EN 12735", "ASTM B280"],
     path: "/industrial-process-application",
   },
@@ -74,6 +84,9 @@ export default function ApplicationsSection() {
               {/* Card Image Background */}
               <img
                 src={item.image}
+                srcSet={item.srcSet}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                loading="lazy"
                 alt={item.title}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
               />

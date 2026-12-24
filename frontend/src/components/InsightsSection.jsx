@@ -130,9 +130,9 @@ const InsightsSection = ({
   // Safe image path parser
   const getImageUrl = (img) => {
     if (!img) return "https://via.placeholder.com/600x400?text=No+Image";
-    return img.startsWith("http://") || img.startsWith("https://")
-      ? img
-      : `${backendURL}/uploads/${img}`;
+    if (!/^https?:\/\//.test(img)) return `${backendURL}/uploads/${img}`;
+    // The image host resizes on request; the cards are never wider than 800px.
+    return img.includes("ik.imagekit.io") && !img.includes("?") ? `${img}?tr=w-800` : img;
   };
 
   return (

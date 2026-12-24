@@ -29,6 +29,8 @@ const BlogDetail = () => {
   const [blog, setBlog] = useState(seed);
   const [loading, setLoading] = useState(!seed);
   const [error, setError] = useState("");
+  // The server said there is no such post, as opposed to a failed request.
+  const [missing, setMissing] = useState(false);
   // Slug of the post on screen, so a refresh of that same post never drops
   // back to the skeleton or an error.
   const shownSlug = useRef(seed ? slug : null);
@@ -40,6 +42,7 @@ const BlogDetail = () => {
       try {
         if (!keepSeedOnError) setLoading(true);
         setError("");
+        setMissing(false);
 
         // Dynamic endpoint parameter parsing
         const response = await api.get(`/api/blog/${slug}`);
@@ -54,6 +57,7 @@ const BlogDetail = () => {
         console.error("Error fetching blog details:", err);
         // The embedded copy is still a good page; don't swap it for an error.
         if (keepSeedOnError) return;
+        setMissing(err.response?.status === 404);
         setError(
           err.response?.data?.message ||
             "The article you are looking for could not be retrieved.",
@@ -104,6 +108,15 @@ const BlogDetail = () => {
   if (error || !blog) {
     return (
       <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center p-6 text-center">
+        {/* These addresses are served with a 200 so that posts published since
+            the last deploy open. Keep the ones that don't exist out of search
+            results; a failed request must not do that to a real post. */}
+        {missing && (
+          <>
+            <title>Article not found | Parasmani</title>
+            <meta name="robots" content="noindex, follow" />
+          </>
+        )}
         <div className="bg-white p-8 rounded-3xl border border-gray-200 max-w-md shadow-sm">
           <p className="text-red-500 font-medium mb-4">
             {error || "Article not found"}

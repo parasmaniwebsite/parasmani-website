@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 
 import img1 from "../../../assets/products/pancake/applicationsImg1.webp";
 import img4 from "../../../assets/products/sct/applicationImg4.webp";
+import img4Small from "../../../assets/products/sct/applicationImg4-800.webp";
 import img6 from "../../../assets/products/pancake/applicationsImg3.webp";
+import img6Small from "../../../assets/products/pancake/applicationsImg3-800.webp";
 import img5 from "../../../assets/products/sct/applicationImg5-png.webp";
 const industries = [
     {
@@ -20,12 +22,14 @@ const industries = [
     {
         title: "Plumbing & Water Supply",
         image: img6,
+        srcSet: `${img6Small} 800w, ${img6} 1408w`,
         codes: ["EN 1057", "BS 2871"],
         path: "/plumbing-water-supply",
     },
     {
         title: "Household & Fuel Gas",
         image: img4,
+        srcSet: `${img4Small} 800w, ${img4} 1408w`,
         codes: ["EN 1057", "ASTM B837"],
         path: "/household-fuel-gas",
     },
@@ -64,6 +68,9 @@ export default function PancakeApplicationSection() {
                             {/* Card Image Background */}
                             <img
                                 src={item.image}
+                                srcSet={item.srcSet}
+                                sizes="(min-width: 640px) 50vw, 100vw"
+                                loading="lazy"
                                 alt={item.title}
                                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                             />

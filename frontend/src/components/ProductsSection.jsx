@@ -2,11 +2,14 @@ import React, { useState } from "react";
 import { GoArrowRight } from "react-icons/go";
 import straightTubes from "../assets/homePage/straight-tubes.webp";
 import copperPipes2 from "../assets/homePage/SCT-BLUE-Photoroom.webp";
+import copperPipes2Small from "../assets/homePage/SCT-BLUE-Photoroom-800.webp";
 // import copperPipes2 from "../assets/homePage/sct-outline-3.webp";
 import pancakeCoils from "../assets/homePage/pancake-coils.webp";
 import copperFittings from "../assets/homePage/copper-fittings.webp";
 import copperFittings2 from "../assets/homePage/CF-BLUE-Photoroom.webp";
+import copperFittings2Small from "../assets/homePage/CF-BLUE-Photoroom-800.webp";
 import copperCoil2 from "../assets/homePage/PC-BLUE-Photoroom.webp";
+import copperCoil2Small from "../assets/homePage/PC-BLUE-Photoroom-800.webp";
 import { useNavigate } from "react-router-dom";
 import AskAISection from "./AskAISection";
 
@@ -58,6 +61,7 @@ const ProductsSection = () => {
             <div className="relative z-10 w-full flex-1 flex items-center justify-center mb-6 overflow-hidden">
               <img
                 src={straightTubes}
+                loading="lazy"
                 alt="Straight Copper Tubes"
                 className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
                   hoveredIdx === 0
@@ -67,6 +71,9 @@ const ProductsSection = () => {
               />
               <img
                 src={copperPipes2}
+                srcSet={`${copperPipes2Small} 800w, ${copperPipes2} 1640w`}
+                sizes="440px"
+                loading="lazy"
                 alt="Straight Copper Tubes Alternate"
                 className={`w-[120%] h-[170%] max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out pt-20 ${
                   hoveredIdx === 0
@@ -100,6 +107,7 @@ const ProductsSection = () => {
             <div className="relative z-10 w-full flex-1 flex items-center justify-center mb-6 overflow-hidden">
               <img
                 src={pancakeCoils}
+                loading="lazy"
                 alt="Pancake Copper Coils"
                 className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
                   hoveredIdx === 1
@@ -109,6 +117,9 @@ const ProductsSection = () => {
               />
               <img
                 src={copperCoil2}
+                srcSet={`${copperCoil2Small} 800w, ${copperCoil2} 1640w`}
+                sizes="440px"
+                loading="lazy"
                 alt="Pancake Copper Coils Alternate"
                 className={`w-full h-full mt-10 max-h-[640px] object-contain absolute transition-all duration-400 ease-in-out ${
                   hoveredIdx === 1
@@ -142,6 +153,7 @@ const ProductsSection = () => {
             <div className="relative z-10 w-full flex-1 flex items-center justify-center mb-6 overflow-hidden">
               <img
                 src={copperFittings}
+                loading="lazy"
                 alt="Copper Fittings"
                 className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
                   hoveredIdx === 2
@@ -151,6 +163,9 @@ const ProductsSection = () => {
               />
               <img
                 src={copperFittings2}
+                srcSet={`${copperFittings2Small} 800w, ${copperFittings2} 1644w`}
+                sizes="440px"
+                loading="lazy"
                 alt="Copper Fittings Alternate"
                 className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
                   hoveredIdx === 2

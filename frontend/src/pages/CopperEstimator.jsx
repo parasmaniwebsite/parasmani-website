@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { jsPDF } from "jspdf";
 import { FaWhatsapp } from "react-icons/fa";
 import api from "../utils/serviceAPI";
 import { leadSource } from "../utils/leadSource";
@@ -591,7 +590,9 @@ const CopperEstimator = () => {
         return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
     }, [result, isVrf, vrfMode, form.btype, form.city, lead.brand, lead.name, lead.phone]);
 
-    const generatePDF = () => {
+    const generatePDF = async () => {
+        // Large, and only needed by visitors who save the PDF.
+        const { jsPDF } = await import("jspdf");
         if (!result) return;
         const r = result;
         const doc = new jsPDF();

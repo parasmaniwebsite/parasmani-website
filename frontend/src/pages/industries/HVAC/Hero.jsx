@@ -3,7 +3,9 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 // Replace these with your actual image paths
 import blueprintImg from "../../../assets/industries/HVAC/hero.webp"; 
+import blueprintImg1200 from "../../../assets/industries/HVAC/hero-1200.webp";
 import realisticImg from "../../../assets/industries/HVAC/hero2img.webp"; 
+import realisticImg1200 from "../../../assets/industries/HVAC/hero2img-1200.webp";
 import { useNavigate } from "react-router-dom";
 
 export default function HVACSection() {
@@ -91,6 +93,9 @@ export default function HVACSection() {
           {/* Blueprint Render (Visible initially) */}
           <motion.img
             src={blueprintImg}
+            srcSet={`${blueprintImg1200} 1200w, ${blueprintImg} 1920w`}
+            sizes="(min-width: 768px) 58vw, 135vw"
+            fetchPriority="high"
             alt="HVAC Blueprint Render"
             style={{ opacity: blueprintOpacity }}
             className="absolute inset-0 w-full h-full object-contain pointer-events-none will-change-transform scale-135 mt-10 md:mt-0 md:scale-100"
@@ -99,6 +104,9 @@ export default function HVACSection() {
           {/* Realistic Render (Fades in on scroll) */}
           <motion.img
             src={realisticImg}
+            srcSet={`${realisticImg1200} 1200w, ${realisticImg} 1920w`}
+            sizes="(min-width: 768px) 58vw, 135vw"
+            fetchPriority="low"
             alt="HVAC Realistic Render"
             style={{ opacity: realisticOpacity }}
             className="absolute inset-0 w-full h-full object-contain pointer-events-none will-change-transform scale-135 mt-10 md:mt-0 md:scale-100"

@@ -20,22 +20,29 @@ import { REGION_BY_PATH, REGION_PAGES } from "./regionPages";
  *                              (tea garden, Namsai, Arunachal Pradesh)
  */
 import mumbai from "../../assets/regions/mumbai-sea-link.webp";
+import mumbai800 from "../../assets/regions/mumbai-sea-link-800.webp";
 import ahmedabad from "../../assets/regions/ahmedabad-atal-bridge.webp";
+import ahmedabad800 from "../../assets/regions/ahmedabad-atal-bridge-800.webp";
 import delhi from "../../assets/regions/delhi-india-gate.webp";
+import delhi800 from "../../assets/regions/delhi-india-gate-800.webp";
 import kolkata from "../../assets/regions/kolkata-howrah-bridge.webp";
+import kolkata800 from "../../assets/regions/kolkata-howrah-bridge-800.webp";
 import bengaluru from "../../assets/regions/bengaluru-vidhana-soudha.webp";
+import bengaluru800 from "../../assets/regions/bengaluru-vidhana-soudha-800.webp";
 import getStartedImg from "../../assets/products/sct/getStartedImg.webp";
 import exportPort from "../../assets/regions/export-container-port.webp";
+import exportPort800 from "../../assets/regions/export-container-port-800.webp";
 import northeastTea from "../../assets/regions/northeast-tea-garden.webp";
+import northeastTea800 from "../../assets/regions/northeast-tea-garden-800.webp";
 
 const HERO = {
-  maharashtra: { src: mumbai, alt: "Bandra–Worli Sea Link and the Mumbai skyline", width: 1920, height: 1129 },
-  gujarat: { src: ahmedabad, alt: "Atal Bridge over the Sabarmati riverfront in Ahmedabad", width: 1920, height: 1440 },
-  north: { src: delhi, alt: "India Gate in New Delhi at dusk", width: 1920, height: 1280 },
-  east: { src: kolkata, alt: "Howrah Bridge over the Hooghly river in Kolkata", width: 1920, height: 1280 },
-  south: { src: bengaluru, alt: "Vidhana Soudha in Bengaluru", width: 1920, height: 1280 },
-  northeast: { src: northeastTea, alt: "Tea garden in Namsai, Arunachal Pradesh", width: 1600, height: 1067 },
-  export: { src: exportPort, alt: "Container port with cranes and stacked shipping containers", width: 1920, height: 1279 },
+  maharashtra: { src: mumbai, small: mumbai800, alt: "Bandra–Worli Sea Link and the Mumbai skyline", width: 1920, height: 1129 },
+  gujarat: { src: ahmedabad, small: ahmedabad800, alt: "Atal Bridge over the Sabarmati riverfront in Ahmedabad", width: 1920, height: 1440 },
+  north: { src: delhi, small: delhi800, alt: "India Gate in New Delhi at dusk", width: 1920, height: 1280 },
+  east: { src: kolkata, small: kolkata800, alt: "Howrah Bridge over the Hooghly river in Kolkata", width: 1920, height: 1280 },
+  south: { src: bengaluru, small: bengaluru800, alt: "Vidhana Soudha in Bengaluru", width: 1920, height: 1280 },
+  northeast: { src: northeastTea, small: northeastTea800, alt: "Tea garden in Namsai, Arunachal Pradesh", width: 1600, height: 1067 },
+  export: { src: exportPort, small: exportPort800, alt: "Container port with cranes and stacked shipping containers", width: 1920, height: 1279 },
 };
 
 /* The pan-India note under the city cards. A page can pass its own (Export
@@ -81,6 +88,8 @@ const RegionPage = ({ path }) => {
           <div className="absolute inset-0 z-10 block bg-gradient-to-t from-white via-transparent to-transparent md:hidden" />
           <img
             src={hero.src}
+            srcSet={`${hero.small} 800w, ${hero.src} ${hero.width}w`}
+            sizes="(min-width: 768px) 67vw, 100vw"
             alt={hero.alt}
             width={hero.width}
             height={hero.height}
