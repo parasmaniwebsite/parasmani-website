@@ -1,13 +1,12 @@
 /**
  * Renders the home page hero video from the 3D models.
  *
- *   node scripts/home-video/render.mjs stills <outDir> [t,t,t]
- *   node scripts/home-video/render.mjs video  <outDir>
+ *   node scripts/home-video/render.mjs stills <outDir> <wide|tall> [t,t,t]
+ *   node scripts/home-video/render.mjs video  <outDir> <wide|tall>
  *
- * Needs Google Chrome (set CHROME to its path if it is not found) and ffmpeg
- * (set FFMPEG, or have it on PATH). Writes copper-product-range.mp4,
- * copper-product-range-mobile.mp4 and copper-product-range-poster.jpg; copy
- * them to public/videos to use them.
+ * wide is the desktop video, tall the phone one. Needs Google Chrome (set
+ * CHROME to its path if it is not found) and ffmpeg (set FFMPEG, or have it on
+ * PATH). Copy the results to public/videos to use them.
  */
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
@@ -17,12 +16,16 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const [mode = "stills", outArg = "home-video-out", times = "0,1,2.6,3.2,3.8,5,6,6.4,7.5,8.5,9.5,10.4"] = process.argv.slice(2);
+const [mode = "stills", outArg = "home-video-out", frame = "wide", times = "0,1,2,3,4,5,6,7,8"] = process.argv.slice(2);
 const out = path.resolve(outArg);
 mkdirSync(out, { recursive: true });
-const W = 2880;
-const H = 1128;
+const FORMATS = {
+  wide: { w: 2080, h: 800, crf: 24, file: "copper-product-range.mp4" },
+  tall: { w: 1080, h: 940, crf: 25, file: "copper-product-range-mobile.mp4" },
+};
+const { w, h, crf, file } = FORMATS[frame];
 const FPS = 60;
+const SAMPLES = Number(process.env.SAMPLES || 12);
 const chrome =
   process.env.CHROME ||
   ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome"].find(existsSync);
@@ -30,14 +33,13 @@ const ffmpeg = process.env.FFMPEG || "ffmpeg";
 
 let enc = null;
 if (mode === "video") {
-  const x264 = ["-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", "-an"];
-  const toYuv = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p";
   enc = spawn(
     ffmpeg,
     ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "png", "-framerate", String(FPS), "-i", "-",
-      "-filter_complex", `[0:v]split=2[a][b];[a]${toYuv}[d];[b]scale=1600:626:flags=lanczos,${toYuv}[m]`,
-      "-map", "[d]", ...x264, "-crf", "21", path.join(out, "copper-product-range.mp4"),
-      "-map", "[m]", ...x264, "-crf", "25", path.join(out, "copper-product-range-mobile.mp4")],
+      "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+      "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-pix_fmt", "yuv420p",
+      "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+      "-movflags", "+faststart", "-an", path.join(out, file)],
     { stdio: ["pipe", "inherit", "inherit"] },
   );
 }
@@ -70,11 +72,14 @@ const receiver = {
     });
   },
 };
-const server = await createServer({ root, logLevel: "error", plugins: [receiver], server: { port: 5199, host: "127.0.0.1", hmr: false } });
+const server = await createServer({ root, logLevel: "error", plugins: [receiver], server: { port: frame === "wide" ? 5199 : 5198, host: "127.0.0.1", hmr: false } });
 await server.listen();
 const { port } = server.httpServer.address();
 const profile = mkdtempSync(path.join(tmpdir(), "home-video-"));
-const size = mode === "video" ? `mode=render&w=${W}&h=${H}&fps=${FPS}` : `mode=sheet&w=1440&h=564&t=${times}`;
+const size =
+  mode === "video"
+    ? `mode=render&w=${w}&h=${h}&fps=${FPS}&n=${SAMPLES}`
+    : `mode=sheet&w=${w}&h=${h}&n=${SAMPLES}&t=${times}`;
 const browser = spawn(chrome, ["--headless=new", "--no-first-run", "--enable-gpu", `--user-data-dir=${profile}`, `http://127.0.0.1:${port}/scripts/home-video/index.html?${size}`], { stdio: "ignore" });
 const error = await done;
 browser.kill();

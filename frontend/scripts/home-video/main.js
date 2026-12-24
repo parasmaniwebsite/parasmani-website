@@ -1,52 +1,32 @@
-/* Page side of render.mjs. ?mode=play previews in a browser; ?mode=sheet
-   posts a few stills; ?mode=render posts every frame in order. */
+/* Page side of render.mjs: draws frames and posts them back as PNG. */
 import { createHomeVideo, DURATION } from "./scene.js";
 
 const q = new URLSearchParams(location.search);
-const W = Number(q.get("w") || 1440);
-const H = Number(q.get("h") || 564);
-const FPS = Number(q.get("fps") || 60);
-const SS = Number(q.get("ss") || 2); // supersampling
+const num = (k, d) => Number(q.get(k) || d);
+const FPS = num("fps", 60);
+const SHUTTER = 0.2 / FPS; // short, so moving products stay sharp
 
-const video = await createHomeVideo(W * SS, H * SS);
-const out = document.createElement("canvas");
-out.width = W;
-out.height = H;
-const ctx = out.getContext("2d", { alpha: false });
-ctx.imageSmoothingQuality = "high";
-document.body.append(out);
-
-const draw = (t) => {
-  video.renderAt(t);
-  ctx.drawImage(video.canvas, 0, 0, W, H);
-};
-const post = async (path) => {
-  const blob = await new Promise((r) => out.toBlob(r, "image/png"));
+const post = async (canvas, path) => {
+  const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
   await fetch(path, { method: "POST", body: blob });
 };
 
 try {
+  const video = await createHomeVideo(num("w", 1280), num("h", 492), { samples: num("n", 16) });
+  document.body.append(video.canvas);
   if (q.get("mode") === "render") {
-    const n = Math.round(DURATION * FPS);
-    for (let i = 0; i < n; i += 1) {
-      draw(i / FPS);
-      await post("/__frame");
+    const frames = Math.round(DURATION * FPS);
+    for (let i = 0; i < frames; i += 1) {
+      video.render(i / FPS, SHUTTER);
+      await post(video.canvas, "/__frame");
     }
-    await fetch("/__done", { method: "POST" });
-  } else if (q.get("mode") === "sheet") {
-    for (const t of q.get("t").split(",")) {
-      draw(Number(t));
-      await post(`/__still?t=${t}`);
-    }
-    await fetch("/__done", { method: "POST" });
   } else {
-    const t0 = performance.now();
-    const loop = () => {
-      draw(((performance.now() - t0) / 1000) % DURATION);
-      requestAnimationFrame(loop);
-    };
-    loop();
+    for (const t of q.get("t").split(",")) {
+      video.render(Number(t), SHUTTER);
+      await post(video.canvas, `/__still?t=${t}`);
+    }
   }
+  await fetch("/__done", { method: "POST" });
 } catch (e) {
   await fetch("/__done", { method: "POST", body: String(e.stack || e) });
 }
