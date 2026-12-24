@@ -4,8 +4,10 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import { rememberReferrer } from "./utils/leadSource";
+import { startAnalytics } from "./utils/analytics";
 
 rememberReferrer();
+startAnalytics();
 
 // Pages built by scripts/prerender.js arrive with their own <title>, meta and
 // canonical tags marked data-prerender. React adds its own copies as soon as it

@@ -3,6 +3,7 @@ import { jsPDF } from "jspdf";
 import { FaWhatsapp } from "react-icons/fa";
 import api from "../utils/serviceAPI";
 import { leadSource } from "../utils/leadSource";
+import { track, whatsappLink } from "../utils/analytics";
 import heroImg from "../assets/tools/copperEstimator/estimator-hero.webp";
 
 /* ────────────────────────────────────────────────────────────
@@ -537,6 +538,7 @@ const CopperEstimator = () => {
                     })),
                 },
             });
+            track("generate_lead", { form: "project_estimator" });
         } catch (err) {
             console.error("Failed to submit estimator lead:", err);
         } finally {
@@ -1256,7 +1258,7 @@ const CopperEstimator = () => {
                                     <div className="mt-6 flex flex-wrap items-center gap-3">
                                         <a
                                             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-[22px] py-[13px] font-albert text-[0.76rem] font-semibold tracking-[0.04em] text-white transition-opacity hover:opacity-90"
-                                            href={whatsappHref}
+                                            {...whatsappLink(whatsappHref)}
                                             target="_blank"
                                             rel="noreferrer"
                                         >

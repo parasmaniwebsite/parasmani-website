@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { WHATSAPP_URL } from "./WhatsAppFloat.jsx";
 import { leadSource } from "../utils/leadSource";
+import { track, whatsappLink } from "../utils/analytics";
 import api from "../utils/serviceAPI";
 import icon1 from "../assets/contact/Icon1.webp";
 import icon2 from "../assets/contact/Icon2.webp";
@@ -306,6 +307,8 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
         // Hidden "website" field: people never see it, bots fill it in.
         website: honeypotRef.current?.value || undefined,
       });
+      // A filled honeypot is a bot, not a lead.
+      if (!honeypotRef.current?.value) track("generate_lead", { form: "enquiry" });
       setSuccess("Thank you! Your enquiry has been submitted successfully.");
       setFormData({ fullName: "", countryCode: "91", contactNumber: "", email: "", message: "" });
       setTimeout(() => setSuccess(""), 5000);
@@ -332,7 +335,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           <p>{error}</p>
           {whatsappFallback && (
             <a
-              href={whatsappFallback}
+              {...whatsappLink(whatsappFallback)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-block rounded-full bg-[#157A38] px-5 py-2.5 text-[14px] font-medium text-white"
