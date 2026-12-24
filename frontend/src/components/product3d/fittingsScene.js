@@ -167,8 +167,9 @@ const sweep = (path, s0, s1, rOf, radial, density = 30, floor = null) => {
 };
 
 /* Dot-matrix PARASMANI round a socket, centred `turn` of the way round
-   (0.25 faces +Z) at `s` along the line. */
-const printBand = (path, s, r, turn, maxAniso) => {
+   (0.25 faces +Z) at `s` along the line. flip turns it half round, for a
+   socket that stands upside down when the fitting is on show. */
+const printBand = (path, s, r, turn, maxAniso, flip = false) => {
   const circPx = 1024;
   const pitch = (circPx * 0.27) / textCols(PRINT);
   const bandPx = Math.ceil(pitch * 9);
@@ -177,6 +178,11 @@ const printBand = (path, s, r, turn, maxAniso) => {
   canvas.height = circPx;
   const ctx = canvas.getContext("2d");
   const len = textCols(PRINT) * pitch;
+  if (flip) {
+    ctx.translate(bandPx, circPx);
+    ctx.rotate(Math.PI);
+    turn = 1 - turn;
+  }
   [-circPx, 0, circPx].forEach((wrap) => {
     ctx.save();
     // Runs round the tube (canvas y), letter tops toward the line's end.
@@ -242,16 +248,16 @@ const socketsInner = (L) =>
 /* A fitting at tube radius 1, lying in the XY plane, prints facing +Z (and
    on the back). Returns { group, mouths }. */
 const TYPES = ["elbow90", "elbow45", "coupling", "reducer", "tee", "ubend"];
-const buildFitting = (type, mats, maxAniso) => {
+export const buildFitting = (type, mats, maxAniso) => {
   const group = new THREE.Group();
   const mouths = [];
   const add = (path, outer, inner, opts, prints) => {
     const p = piece(mats, path, outer, inner, opts);
     group.add(p.group);
     mouths.push(...p.mouths);
-    prints.forEach(([s, r]) => {
-      group.add(printBand(path, s, r, 0.25, maxAniso));
-      group.add(printBand(path, s, r, 0.75, maxAniso));
+    prints.forEach(([s, r, flip]) => {
+      group.add(printBand(path, s, r, 0.25, maxAniso, flip));
+      group.add(printBand(path, s, r, 0.75, maxAniso, flip));
     });
   };
   if (type === "elbow90" || type === "elbow45" || type === "ubend") {
@@ -261,7 +267,7 @@ const buildFitting = (type, mats, maxAniso) => {
         : new PlanarPath().line(D).arc(type === "elbow90" ? Math.PI / 2 : Math.PI / 4, 1.6).line(D);
     const L = path.length;
     add(path, socketsOuter(L), socketsInner(L), {}, [
-      [D * 0.5, RS],
+      [D * 0.5, RS, type === "ubend"],
       [L - D * 0.5, RS],
     ]);
   } else if (type === "coupling") {
@@ -311,8 +317,8 @@ const buildFitting = (type, mats, maxAniso) => {
       [L, r2],
     ]);
     add(path, outer, inner, {}, [
-      [D * 0.5, RS],
-      [L - D2 * 0.5, rs2],
+      [D * 0.5, RS, true],
+      [L - D2 * 0.5, rs2, true],
     ]);
   } else if (type === "tee") {
     // Run along X; the branch rises from the middle of the body.
@@ -347,7 +353,7 @@ const buildFitting = (type, mats, maxAniso) => {
 };
 
 /* Wraps an object so its bounding box centre sits at the origin. */
-const centred = (object) => {
+export const centred = (object) => {
   const box = new THREE.Box3().setFromObject(object);
   const c = box.getCenter(new THREE.Vector3());
   object.position.sub(c);
@@ -371,7 +377,7 @@ const WALL_REF_OD = 22.23; // the wall view is drawn to scale on this O.D.
    short socket it is seen at a steep angle, where a metal mirrors the bright
    room almost white, so its reflections are turned well down to keep it the
    deep copper of the straight tube's bore. */
-const fittingMats = (maxAniso) => {
+export const fittingMats = (maxAniso) => {
   const mats = {
     copper: copperMaterial(true, maxAniso, COPPER_TUBE),
     ring: copperMaterial(false, maxAniso, COPPER_TUBE),
@@ -392,7 +398,7 @@ const fittingMats = (maxAniso) => {
    sits in the middle, full size, and turns slowly; drag turns it any way,
    all the way round. The rest stand small at either side, upright. */
 export const FITTING_TYPES = TYPES;
-const REST = {
+export const REST = {
   // Upright, prints to the front, as on the hero photo.
   coupling: Math.PI / 2,
   elbow90: 0,

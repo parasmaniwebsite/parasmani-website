@@ -29,7 +29,9 @@ export const COPPER = "#EFB08F";
 // The straight (hard drawn) tube reads a touch richer in the photos.
 export const COPPER_TUBE = "#F7AC84";
 export const BORE = "#3A170B"; // inside of the tube: copper in shadow, very dark
-const CAP_YELLOW = "#F4C20D"; // yellow plastic end caps, as on the coil photo
+// Yellow plastic end caps, as on the coil photo. Set well below the yellow seen
+// on screen: the studio light is strong enough to wash a brighter one out.
+const CAP_YELLOW = "#CFA200";
 // Where round the coil tube the print band sits (0-1 of the canvas height);
 // about 0.13 (near the canvas top) is the face pointing up when the coil lies flat.
 const PRINT_V = 0.13;
@@ -185,10 +187,10 @@ const logoImage = () => {
 };
 
 /* Length of the whole print line (mark + gap + text) in dot columns. */
-const printCols = () => LOGO_COLS + LOGO_GAP + textCols(PRINT_TEXT);
+export const printCols = () => LOGO_COLS + LOGO_GAP + textCols(PRINT_TEXT);
 
 /* Draws the mark and then the text, top of the letters at the origin. */
-const drawPrintLine = (ctx, pitch) => {
+export const drawPrintLine = (ctx, pitch) => {
   ctx.save();
   ctx.globalAlpha = 0.88; // same as INK
   ctx.imageSmoothingEnabled = true;
@@ -206,11 +208,12 @@ export const printMaterial = (canvas, maxAniso) => {
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = maxAniso;
-  return new THREE.MeshStandardMaterial({
+  // Unlit: ink stays the same dark grey at every angle. A lit material picked
+  // up the studio's reflections and turned pale on the bright copper.
+  return new THREE.MeshBasicMaterial({
     map: tex,
     transparent: true,
-    metalness: 0,
-    roughness: 0.65,
+    toneMapped: false,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -2,
@@ -262,7 +265,7 @@ const capEmboss = () => {
 
 /* Pancake coil end cap: a soft PU plug cap, matte, wider at its open end and
    tapering to a rounded tip, as fitted on the coils. */
-const PU_YELLOW = "#C4951A"; // mustard PU, as on the coil photo
+const PU_YELLOW = "#A87F0C"; // mustard PU, as on the coil photo (see CAP_YELLOW)
 const buildPuCap = (tubeR) => {
   // Round body over the tube end, a shoulder curving in, and a small
   // rounded nipple at the tip.
@@ -638,7 +641,7 @@ export const FINISHES = {
   // Hard drawn straight tubes (hard, half-hard, quarter-hard all share it).
   hard: { color: "#D18A67", roughness: 0.3, studio: "soft", envIntensity: 1.9 },
   // Soft annealed pancake coils: same studio, 15% brighter reflections.
-  soft: { color: "#CE8968", roughness: 0.3, studio: "soft", envIntensity: 1.84 },
+  soft: { color: "#CC855F", roughness: 0.3, studio: "soft", envIntensity: 1.84 },
 };
 FINISHES.tube = FINISHES.hard;
 FINISHES.coil = FINISHES.soft;
@@ -809,7 +812,7 @@ export function mountCopperScene(
 
   // Base distance frames the model in a landscape box. In a narrow (phone)
   // box, back off in proportion so the model's width still fits.
-  const BASE_DISTANCE = (model === "coil" ? 4.9 : 6.6) * distanceScale;
+  const BASE_DISTANCE = (model === "coil" ? 5.9 : 6.6) * distanceScale;
   // How far to back off on narrow (portrait) boxes; the long tube needs more.
   const NARROW_FIT = model === "coil" ? 1.2 : 1.75;
   const resize = () => {
