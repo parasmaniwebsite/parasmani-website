@@ -35,6 +35,19 @@ const MAKE = [
   ["BS EN 13348", "Medical gas tube in Half Hard (R250) temper, internally cleaned and capped", <Link key="m" to="/medical-gas" className={LINK}>Medical Gas</Link>],
 ];
 
+// From the BIS guidelines for implementing IS 10773:2025 (Central Marks
+// Department-2, ref. CMD-2/16:10773, 13 March 2026). Only the changes listed there.
+const IS_10773_2025 = [
+  ["Tube types", "Inner groove (fin) tubes are now covered, along with seamless smooth tubes"],
+  ["Copper grades", "Three grades, Cu-OF, Cu-DLP and Cu-DHP, replace the earlier Grade 1 and Grade 2"],
+  ["Supply conditions", "Hard drawn is added to soft annealed, light annealed and light drawn"],
+  ["Tolerances", "The standard now has its own tables for wall thickness, outside diameter and length. Earlier it referred to IS 5493"],
+  ["Eddy current test", "Tubes too large for this test (OD above 50 mm) are tested by hydrostatic or pneumatic test"],
+  ["Pressure tests", "Hydrostatic and pneumatic tests are done on one sample from each lot, instead of every tube"],
+  ["Embrittlement test", "The hydrogen embrittlement test applies only to Cu-OF grade tubes"],
+  ["Marking", "The type of tube is added to the marking"],
+];
+
 export default function CopperTubeStandards() {
   return (
     <div style={{ background: "#ffffff", minHeight: "100vh", fontFamily: "var(--font-albert)" }}>
@@ -80,6 +93,31 @@ export default function CopperTubeStandards() {
       />
 
       <SpecTableSection
+        eyebrow="IS 10773 update"
+        title="What Changed in the 2025 Revision of IS 10773"
+        intro="IS 10773:2025 is the current edition and replaces IS 10773:1995. BIS guidelines of March 2026 set 28 May 2026 as the last date for licence holders to move to it. If your specification still quotes the 1995 edition, update it."
+        caption="Main changes in IS 10773:2025 compared with IS 10773:1995"
+        columns={["Item", "What changed in IS 10773:2025"]}
+        rows={IS_10773_2025}
+        minWidth={460}
+        footnote="A summary of the changes listed by BIS, not a replacement for the standard."
+      >
+        <p className="text-xs sm:text-[13px] text-[#646C88] mt-4 font-albert">
+          Source:{" "}
+          <a
+            href="https://www.services.bis.gov.in/php/BIS_2.0/bisconnect/knowyourstandards/Indian_standards/isdetails/NjU3MDU="
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            IS 10773:2025 on the BIS website
+          </a>{" "}
+          and BIS implementation guidelines dated 13 March 2026.
+        </p>
+      </SpecTableSection>
+
+      <SpecTableSection
+        tint
         eyebrow="Parasmani"
         title="What Parasmani Makes To"
         intro="Our plant in Umbergaon, Gujarat makes copper tube to these standards, backed by BIS and ISO certification and a batch-specific Mill Test Certificate on request."
