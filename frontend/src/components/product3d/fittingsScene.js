@@ -169,7 +169,7 @@ const sweep = (path, s0, s1, rOf, radial, density = 30, floor = null) => {
 /* Dot-matrix PARASMANI round a socket, centred `turn` of the way round
    (0.25 faces +Z) at `s` along the line. flip turns it half round, for a
    socket that stands upside down when the fitting is on show. */
-const printBand = (path, s, r, turn, maxAniso, flip = false) => {
+export const printBand = (path, s, r, turn, maxAniso, flip = false) => {
   const circPx = 1024;
   const pitch = (circPx * 0.27) / textCols(PRINT);
   const bandPx = Math.ceil(pitch * 9);
