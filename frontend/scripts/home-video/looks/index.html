@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Looks</title>
+<script>
+  // Say what went wrong at once, also when a module cannot be loaded.
+  const failed = (e) => fetch("/__done", { method: "POST", body: e.message || "The page could not load its modules" });
+  addEventListener("error", failed, true);
+</script>
+<script type="module" src="./main.js"></script>
