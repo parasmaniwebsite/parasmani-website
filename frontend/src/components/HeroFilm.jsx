@@ -4,11 +4,12 @@ import Hero from "./Hero";
 /* First screen: the heading and buttons, there from the first paint, with a
    short film playing above them that stops on the logo.
 
-   The film is decoration and never holds the page up. It is fetched only once
-   everything else has loaded; on slow or data-saving connections, or if it
-   does not arrive in time, the finished logo is shown instead. It plays when
-   the site is opened or refreshed, not when a visitor comes back to Home from
-   another page.
+   The film never holds the page up. It is asked for once the page has loaded,
+   or a few seconds in on a slower connection, and the browser starts it as
+   soon as it can run. A picture of its first frame is shown until then. With
+   data saving or reduced motion on, or if it does not arrive, the finished
+   logo is shown instead. It plays when the site is opened or refreshed, not
+   when a visitor comes back to Home from another page.
 
    Files are served from public/ at fixed paths rather than imported: an
    indexable video needs a stable URL that the sitemap can name. They are
@@ -17,8 +18,8 @@ import Hero from "./Hero";
    screens get their own, squarer cut. */
 const FILM = "/videos/copper-product-range";
 const UPRIGHT = "(max-aspect-ratio: 4/5)";
-const PAGE_BY = 6000; // ms: a page slower than this gets the logo, not the film
-const FILM_BY = 6000; // ms for the film to arrive once asked for
+const PAGE_BY = 3000; // ms to wait for the page to load before asking for the film
+const FILM_BY = 25000; // ms for the film to start once asked for
 
 /* Picture and film share one box. Everything happens in the upper 69% of the
    frame (65% in the upright cut), which fills the space above the copy; the
@@ -38,10 +39,8 @@ let played = false; // since this page load
 
 const slowConnection = () => {
   const c = navigator.connection;
-  return Boolean(c && (c.saveData || /2g|3g/.test(c.effectiveType || "")));
+  return Boolean(c && (c.saveData || /2g/.test(c.effectiveType || "")));
 };
-
-const slowPage = () => performance.getEntriesByType("navigation")[0]?.loadEventEnd > PAGE_BY;
 
 const Still = ({ film, frame, covered }) => (
   <picture>
@@ -64,16 +63,17 @@ const HeroFilm = ({ film = FILM, always = false }) => {
   // end: the logo as a picture.
   const [phase, setPhase] = useState(played && !always ? "end" : "wait");
   const [cut, setCut] = useState("");
-  // Hidden until it runs; the picture under it is the same first frame.
+  // All but clear until it runs; the picture under it is the same first frame.
+  // Not fully clear, in case a phone will not start a film it takes for hidden.
   const [running, setRunning] = useState(false);
 
-  // Fetch the film after the page itself has finished loading.
+  // Ask for the film after the page itself has loaded, or soon if that is slow.
   useEffect(() => {
     if (phase !== "wait") return undefined;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const begin = () => {
       played = true;
-      if (calm || (!always && (slowConnection() || slowPage()))) {
+      if (calm || (!always && slowConnection())) {
         setPhase("end");
         return;
       }
@@ -82,50 +82,48 @@ const HeroFilm = ({ film = FILM, always = false }) => {
     };
     let timer;
     const soon = () => {
+      clearTimeout(timer);
       timer = setTimeout(begin, 200);
     };
-    const late = setTimeout(
-      () => {
-        if (always || document.readyState === "complete") return;
-        played = true;
-        setPhase("end");
-      },
-      Math.max(0, PAGE_BY - performance.now()),
-    );
     if (document.readyState === "complete") soon();
-    else window.addEventListener("load", soon, { once: true });
+    else {
+      window.addEventListener("load", soon, { once: true });
+      timer = setTimeout(begin, Math.max(200, PAGE_BY - performance.now()));
+    }
     return () => {
       clearTimeout(timer);
-      clearTimeout(late);
       window.removeEventListener("load", soon);
     };
   }, [phase, always]);
 
-  // Play it once enough has arrived to run without stopping.
+  // The browser starts the film by itself (autoPlay). Do not wait for
+  // canplaythrough first: iPhones load next to nothing until a film plays, so
+  // it never comes. In Low Power Mode they hold the film back until the
+  // visitor touches the page.
   useEffect(() => {
     if (phase !== "film") return undefined;
     const v = video.current;
-    let live = true;
     let timer;
-    const end = () => live && setPhase("end");
-    const start = () => {
+    const started = () => v.currentTime > 0;
+    const watch = () => {
       clearTimeout(timer);
       // In a background tab the browser holds the film back; it starts when
       // the tab is opened.
       if (document.hidden) return;
-      if (v.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
-        // Refused outright in iPhone Low Power Mode, for one.
-        if (!v.ended) v.play().catch((e) => e.name === "NotAllowedError" && end());
-      } else timer = setTimeout(end, always ? 60000 : FILM_BY);
+      timer = setTimeout(() => started() || setPhase("end"), always ? 60000 : FILM_BY);
     };
-    v.addEventListener("canplaythrough", start);
-    document.addEventListener("visibilitychange", start);
-    start();
+    const touched = () => {
+      if (v.paused && !started()) v.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", watch);
+    document.addEventListener("touchend", touched);
+    document.addEventListener("click", touched);
+    watch();
     return () => {
-      live = false;
       clearTimeout(timer);
-      v.removeEventListener("canplaythrough", start);
-      document.removeEventListener("visibilitychange", start);
+      document.removeEventListener("visibilitychange", watch);
+      document.removeEventListener("touchend", touched);
+      document.removeEventListener("click", touched);
       v.pause();
       v.removeAttribute("src"); // stops the download
       v.load();
@@ -143,13 +141,14 @@ const HeroFilm = ({ film = FILM, always = false }) => {
           <video
             ref={video}
             src={`${film}${cut}.mp4`}
+            autoPlay
             muted
             playsInline
             preload="auto"
             aria-hidden="true"
             onPlaying={() => setRunning(true)}
             onError={() => setPhase("end")}
-            className={`${MOVING} ${running ? "" : "opacity-0"}`}
+            className={`${MOVING} ${running ? "" : "opacity-[0.01]"}`}
           />
         )}
       </div>
