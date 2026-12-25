@@ -54,7 +54,7 @@ const Hero = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative overflow-hidden bg-white px-4 pt-[25px] pb-[22px] text-center font-sans md:px-6 md:pt-[22px]">
+    <section className="relative overflow-hidden px-4 pt-[25px] pb-[22px] text-center font-sans md:px-6 md:pt-[22px]">
       <div className="mx-auto max-w-[1440px]">
         {/* Text Section */}
         <div className="mx-auto flex w-full max-w-[864px] flex-col items-center">
@@ -65,12 +65,12 @@ const Hero = () => {
             Copper Tube Manufacturer in India · Expertise since 1989
           </h1>
 
-          <p className="h1 mb-3 leading-[1.1] tracking-normal text-[#202020]">
+          <p className="h1 mb-3 leading-[1.1] tracking-normal text-[#202020] max-[379px]:text-[6.8vw]">
             Tubes You Can Rely On
           </p>
 
           {/* tightened on short viewports so the buttons stay above the fold */}
-          <p className="p1 max-w-[720px] font-albert font-extralight leading-[1.5] text-[#272727] mt-5 [@media(max-height:720px)]:mt-3 [@media(max-height:720px)]:text-[15px] [@media(max-height:720px)]:leading-[1.4]">
+          <p className="p1 max-w-[720px] max-sm:order-last max-sm:!mt-[88px] font-albert font-extralight leading-[1.5] text-[#272727] mt-5 [@media(max-height:720px)]:mt-3 [@media(max-height:720px)]:text-[15px] [@media(max-height:720px)]:leading-[1.4]">
             {/* Copper tubes manufactured to global standards, trusted by OEMs,
             contractors, and infrastructure developers across India and global
             markets. */}
