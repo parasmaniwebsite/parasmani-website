@@ -25,7 +25,7 @@ import { parseBlogContent } from "./blogMarks";
 import { autoLinkPieces, createAutoLinkState } from "./blogAutoLinks";
 
 const SAFE_HREF = /^(https?:\/\/|\/(?!\/))/i;
-const LINK_CLASS = "text-[#C68345] underline underline-offset-2 hover:text-[#19234D]";
+const LINK_CLASS = "text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]";
 
 /** Plain text with automatic internal links (see blogAutoLinks.js). */
 const renderPlain = (text, keyBase, auto) => {

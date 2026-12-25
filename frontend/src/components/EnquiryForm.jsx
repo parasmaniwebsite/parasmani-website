@@ -529,7 +529,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             className="absolute right-2 top-0.5 text-slate-400/80 text-sm w-4 h-4 object-contain"
           />
           {/* Micro character counter layout alignment */}
-          <div className="text-right text-[10px] text-slate-400 font-albert mt-0.5">
+          <div className="text-right text-[10px] text-slate-500 font-albert mt-0.5">
             {(formData.message || "").length} / 300 characters
           </div>
         </div>

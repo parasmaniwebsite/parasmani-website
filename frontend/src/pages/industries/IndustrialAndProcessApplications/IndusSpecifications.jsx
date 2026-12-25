@@ -10,7 +10,7 @@ const FeatureBlock = ({ label, value, description }) => {
       <span className="font-albert text-[14px] font-medium tracking-[0.1em] text-[#5C5C5C] uppercase">
         {label}
       </span>
-      <h3 className="font-obviously text-[24px] font-extralight leading-none text-[#C68344] tracking-tight">
+      <h3 className="font-obviously text-[24px] font-extralight leading-none text-[#9A5B2B] tracking-tight">
         {value}
       </h3>
       <p className="font-albert text-[14px] leading-4.4 text-[#5C5C5C]">

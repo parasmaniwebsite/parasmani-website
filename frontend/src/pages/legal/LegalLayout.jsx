@@ -147,7 +147,7 @@ const LegalLayout = ({
             <span className="rounded-full border border-[#C68344]/40 bg-[#C68344]/10 px-4 py-1.5 font-albert text-[12.5px] font-light tracking-wide text-[#8A5527]">
               {effective}
             </span>
-            <span className="font-albert text-[12.5px] font-light text-[#19234D]/55">
+            <span className="font-albert text-[12.5px] font-light text-[#19234D]/75">
               Parasmani Tubes Copper Pvt. Ltd.
             </span>
           </div>
@@ -160,7 +160,7 @@ const LegalLayout = ({
           {/* Table of contents */}
           <aside className="hidden lg:block lg:w-[260px] lg:shrink-0">
             <nav className="sticky top-28 max-h-[calc(100vh-9rem)] overflow-y-auto">
-              <p className="eyebrow-2 mb-4 font-albert uppercase tracking-[0.15em] text-[#19234D]/45">
+              <p className="eyebrow-2 mb-4 font-albert uppercase tracking-[0.15em] text-[#19234D]/75">
                 On this page
               </p>
               <ul className="flex flex-col border-l border-[#19234D]/12">
@@ -171,7 +171,7 @@ const LegalLayout = ({
                       className={`-ml-px block border-l-2 py-1.5 pl-4 font-albert text-[13.5px] font-light leading-snug transition-colors duration-200 ${
                         active === s.id
                           ? "border-[#C68344] text-[#18234D]"
-                          : "border-transparent text-[#19234D]/55 hover:text-[#C68344]"
+                          : "border-transparent text-[#19234D]/75 hover:text-[#C68344]"
                       }`}
                     >
                       {s.heading}
@@ -188,7 +188,7 @@ const LegalLayout = ({
               {sections.map((s, i) => (
                 <section key={s.id} id={s.id} className="scroll-mt-28">
                   <div className="mb-4 flex items-baseline gap-3">
-                    <span className="font-albert text-[13px] font-light tabular-nums text-[#C68344]">
+                    <span className="font-albert text-[13px] font-light tabular-nums text-[#9A5B2B]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h2 className="h2 tracking-tight text-[#18234D]">

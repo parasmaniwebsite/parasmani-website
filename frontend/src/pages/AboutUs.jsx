@@ -227,7 +227,7 @@ const AboutUs = () => {
                   <th className="bg-[#E8E9ED] px-6 md:px-8 py-[22px] font-normal min-w-[200px] w-[35%] rounded-tl-[20px]">
                     Factor
                   </th>
-                  <th className="bg-[#C68344] text-white px-6 md:px-8 py-[22px] font-normal min-w-[240px] w-[32%]">
+                  <th className="bg-[#A5642D] text-white px-6 md:px-8 py-[22px] font-normal min-w-[240px] w-[32%]">
                     Parasmani India
                   </th>
                   <th className="bg-[#E8E9ED] px-6 md:px-8 py-[22px] font-normal min-w-[240px] w-[33%] rounded-tr-[20px]">
@@ -240,10 +240,10 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#454545] font-medium">
                     Production planning
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B2763D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     10-15 Days Ideal Lead time
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#959AAD]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">
                     6–10 weeks lead time
                   </td>
                 </tr>
@@ -252,12 +252,12 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Pricing basis
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     <div className="flex items-center gap-2">
                       <span>BME or LME</span>
                     </div>
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">
                     <div className="flex items-center gap-2">
                       <span>LME only</span>
                       <span className="bg-[#9B9DA2]/20 text-[#6B7280] text-[11px] px-3 py-0.5 rounded-full font-medium tracking-wide">
@@ -271,10 +271,10 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Import duty / GST
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     No Import Duty, only GST as applicable
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">
                     Customs + GST
                   </td>
                 </tr>
@@ -283,10 +283,10 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Currency risk
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     None – INR
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">
                     USD/CNY exposure
                   </td>
                 </tr>
@@ -295,10 +295,10 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Port / logistics delays
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     Zero
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">
                     Unpredictable
                   </td>
                 </tr>
@@ -307,20 +307,20 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Quality documentation
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     Full MTC provided
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2]">Varies</td>
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">Varies</td>
                 </tr>
 
                 <tr>
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Cathode-grade input
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     Guaranteed
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666]">
                     Not always verifiable
                   </td>
                 </tr>
@@ -329,10 +329,10 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium rounded-bl-[20px]">
                     Site visits / audits
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#B27F4D] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
                     Open – always welcome
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9B9DA2] rounded-br-[20px]">
+                  <td className="px-6 md:px-8 py-5 text-[#666666] rounded-br-[20px]">
                     Impractical
                   </td>
                 </tr>
@@ -340,7 +340,7 @@ const AboutUs = () => {
             </table>
           </div>
 
-          <p className="font-albert text-[11px] text-[#717680] mt-10 max-w-4xl mx-auto leading-relaxed text-center">
+          <p className="font-albert text-[11px] text-[#666666] mt-10 max-w-4xl mx-auto leading-relaxed text-center">
             Disclaimer: Comparison reflects typical differences between domestic
             and international copper tube sourcing models. Actual commercial
             terms may vary by supplier and agreement structure.

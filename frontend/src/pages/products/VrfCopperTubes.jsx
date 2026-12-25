@@ -8,7 +8,7 @@ import SpecCTA from "../specPages/SpecCTA";
 import { FAQ_DATA } from "./vrfCopperTubes/faqData";
 import { GLANCE, HARD_SIZES, SOFT_SIZES, TEMPERS, TESTS, TOLERANCES } from "./vrfCopperTubes/vrfData";
 
-const LINK = "text-[#C68345] underline underline-offset-2 hover:text-[#19234D]";
+const LINK = "text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]";
 const NOTE = "text-xs sm:text-[13px] text-[#646C88] mt-4 font-albert";
 
 const MARKING = "PTP K-SERIES · IS 10773 : 2025 · Cu-DHP · HARD DRAWN · 12.70 mm × 0.80 mm · PT120875";

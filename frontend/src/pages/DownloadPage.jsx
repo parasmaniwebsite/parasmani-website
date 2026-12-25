@@ -285,7 +285,7 @@ const DownloadPage = () => {
                                     className={`px-4 sm:px-5 py-2 rounded-full transition-all duration-200 text-[13px] sm:text-[14px] font-medium whitespace-nowrap cursor-pointer
                     ${activeFilter === cat
                                             ? "bg-white text-[#141C3A] shadow-sm font-semibold"
-                                            : "text-[#141C3A]/60 hover:text-[#141C3A]"
+                                            : "text-[#141C3A]/75 hover:text-[#141C3A]"
                                         }`}
                                 >
                                     {cat}
@@ -375,7 +375,7 @@ const DownloadPage = () => {
                                                 Need a printed copy for your project documentation?
                                             </p>
                                         </div>
-                                        <button onClick={() => setEnquiryOpen(true)} className="b2 w-full sm:w-auto bg-[#C67D55] text-white px-5 py-2.5 sm:py-2 rounded-full font-medium hover:bg-[#B36A43] transition-colors whitespace-nowrap cursor-pointer shadow-sm shadow-[#C67D55]/10">
+                                        <button onClick={() => setEnquiryOpen(true)} className="b2 w-full sm:w-auto bg-[#A5642D] text-white px-5 py-2.5 sm:py-2 rounded-full font-medium hover:bg-[#8F5424] transition-colors whitespace-nowrap cursor-pointer shadow-sm shadow-[#C67D55]/10">
                                             Request Hard Copy of Submittal
                                         </button>
                                     </div>

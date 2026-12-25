@@ -233,7 +233,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright text notation */}
-          <p className="text-center font-albert text-[13px] font-light tracking-wide text-white/80 sm:order-none order-last">
+          <p className="text-center font-albert text-[13px] font-light tracking-wide text-white/90 sm:order-none order-last">
             © 2026 Parasmani Tubes Copper Pvt. Ltd. All rights reserved.
           </p>
 

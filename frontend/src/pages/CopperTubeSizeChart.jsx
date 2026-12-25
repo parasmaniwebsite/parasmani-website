@@ -46,7 +46,7 @@ export default function CopperTubeSizeChart() {
       >
         <p className="p2 font-albert text-[#4B5563] mt-6 max-w-[760px]">
           Need a weight for a full job? Use the{" "}
-          <Link to="/weight-calculator" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+          <Link to="/weight-calculator" className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]">
             copper pipe weight calculator
           </Link>
           .
@@ -66,7 +66,7 @@ export default function CopperTubeSizeChart() {
       >
         <p className="p2 font-albert text-[#4B5563] mt-6 max-w-[760px]">
           Check any other size with the{" "}
-          <Link to="/pressure-calculator" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+          <Link to="/pressure-calculator" className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]">
             copper tube pressure calculator
           </Link>
           .
@@ -87,16 +87,16 @@ export default function CopperTubeSizeChart() {
           For how to match a wall to a refrigerant, read our guide to{" "}
           <Link
             to="/blog/copper-tube-pressure-ratings-choosing-wall-thickness-for-r32-r410a-r454b-and-r290"
-            className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]"
+            className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]"
           >
             copper tube pressure ratings for R32, R410A, R454B and R290
           </Link>
           . Our{" "}
-          <Link to="/straight-copper-tubes" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+          <Link to="/straight-copper-tubes" className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]">
             straight copper tubes
           </Link>{" "}
           and{" "}
-          <Link to="/pancake-copper-coil" className="text-[#C68345] underline underline-offset-2 hover:text-[#19234D]">
+          <Link to="/pancake-copper-coil" className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]">
             pancake coils
           </Link>{" "}
           are made in these sizes.

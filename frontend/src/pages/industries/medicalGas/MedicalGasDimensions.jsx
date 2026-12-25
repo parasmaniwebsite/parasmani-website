@@ -53,7 +53,7 @@ const MedicalGasDimensions = () => {
             </span>
             <h2 className="h2 text-[#1F2937] leading-[1.15] tracking-tight">
               Standard range. <br />
-              <span className="text-[#C48A54]">6mm to 108mm.</span>
+              <span className="text-[#9A5B2B]">6mm to 108mm.</span>
             </h2>
           </div>
 
@@ -124,7 +124,7 @@ const MedicalGasDimensions = () => {
                 {tableData.map((row, idx) => (
                   <tr key={idx} className="hover:bg-gray-50/60 transition-colors duration-150">
                     {/* OD Metric Marker */}
-                    <td className="py-3 px-2 text-left pl-6 text-[16px] font-medium text-gray-400 whitespace-nowrap">
+                    <td className="py-3 px-2 text-left pl-6 text-[16px] font-medium text-gray-600 whitespace-nowrap">
                       {row.od}
                     </td>
 
@@ -137,7 +137,7 @@ const MedicalGasDimensions = () => {
                             ? 'text-gray-300'
                             : step === 'X'
                               ? 'text-[#272727] text-[17px] font-bold'
-                              : 'text-[#C48A54] text-[17px] font-bold'
+                              : 'text-[#9A5B2B] text-[17px] font-bold'
                         }`}
                       >
                         {step}
@@ -145,7 +145,7 @@ const MedicalGasDimensions = () => {
                     ))}
 
                     {/* Operational Application Field */}
-                    <td className="py-3 px-4 text-left pl-6 text-[14px] text-gray-400 font-normal whitespace-nowrap">
+                    <td className="py-3 px-4 text-left pl-6 text-[14px] text-gray-600 font-normal whitespace-nowrap">
                       {row.use}
                     </td>
                   </tr>

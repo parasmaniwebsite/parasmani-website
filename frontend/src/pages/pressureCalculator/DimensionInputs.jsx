@@ -75,7 +75,7 @@ const DimensionInputs = ({
           <UnitToggle options={['mm', 'in']} value={odUnit} onChange={setOdUnit} />
         </div>
         {odUnit === 'in' && (
-          <p className="mt-1 text-[11px] text-[#8A8A8A] font-albert">
+          <p className="mt-1 text-[11px] text-[#666666] font-albert">
             Type 7/8 · 5/16 · 1 1/8 · 1-1/8 — or a decimal like 1.125
           </p>
         )}
@@ -139,7 +139,7 @@ const DimensionInputs = ({
                 <div className="font-albert text-[13px] sm:text-[14px] font-normal text-[#454545] leading-tight mb-0.5">
                   {t.label}
                 </div>
-                <div className={`font-albert text-[11px] sm:text-[12px] ${active ? 'text-[#C68344] font-medium' : 'text-[#A3A3A3]'}`}>
+                <div className={`font-albert text-[11px] sm:text-[12px] ${active ? 'text-[#9A5B2B] font-medium' : 'text-[#666666]'}`}>
                   {t.spec}
                 </div>
               </button>

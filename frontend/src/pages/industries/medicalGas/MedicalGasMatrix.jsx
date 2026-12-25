@@ -71,7 +71,7 @@ export default function MedicalGasMatrix() {
               Why Temper Matters In MGPS
             </span>
             <h2 className="h2 text-[#1C1C1C] leading-[1.15] tracking-tight">
-              <span className="text-[#C68344]">Half Hard</span> is not optional in medical gas.
+              <span className="text-[#9A5B2B]">Half Hard</span> is not optional in medical gas.
             </h2>
           </div>
 

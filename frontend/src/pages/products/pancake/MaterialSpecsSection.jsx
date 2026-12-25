@@ -49,7 +49,7 @@ export default function MaterialSpecsSection() {
             Material
           </span>
 
-          <h2 className="h2 text-[#C68344] md:min-h-[80px] transition-all duration-300">
+          <h2 className="h2 text-[#9A5B2B] md:min-h-[80px] transition-all duration-300">
             {activeSpec.title}
           </h2>
         </div>

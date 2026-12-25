@@ -445,7 +445,7 @@ const QualityAndAssurance = () => {
 
           {/* Controls Footer */}
           <div className="w-full relative flex flex-col md:flex-row items-center justify-center min-h-[48px] gap-4">
-            <p className="font-albert text-[13px] text-[#707A94] text-center md:absolute md:left-1/2 md:-translate-x-1/2 max-w-[90%]">
+            <p className="font-albert text-[13px] text-[#666666] text-center md:absolute md:left-1/2 md:-translate-x-1/2 max-w-[90%]">
               Disclaimer: Select tests are conducted through NABL-approved third-party laboratories, as required.
             </p>
             <div className="flex gap-3 md:ml-auto self-center md:self-auto">

@@ -54,7 +54,7 @@ const ResultPanel = ({ results }) => {
       </div>
 
       <div className="mb-5 pb-5 border-b border-[#E6E6E6]">
-        <p className="text-[11px] font-semibold tracking-wide text-gray-400 mb-1 uppercase">
+        <p className="text-[11px] font-semibold tracking-wide text-gray-600 mb-1 uppercase">
           Bursting Pressure
         </p>
         <p className="font-obviously text-2xl sm:text-3xl font-medium text-[#272727] tracking-tight">
@@ -71,7 +71,7 @@ const ResultPanel = ({ results }) => {
           <p className="text-[11px] sm:text-[13px] md:text-[14px] font-normal tracking-wide text-[#454545] mb-1 leading-tight">
             SAFETY FACTOR
           </p>
-          <p className="text-[12px] sm:text-[14px] font-semibold text-[#888888]">
+          <p className="text-[12px] sm:text-[14px] font-semibold text-[#666666]">
             {isValid ? `${safetyFactor}×` : BLANK}
           </p>
         </div>
@@ -79,7 +79,7 @@ const ResultPanel = ({ results }) => {
           <p className="text-[11px] sm:text-[13px] md:text-[14px] font-normal tracking-wide text-[#454545] mb-1 leading-tight">
             T/OD RATIO
           </p>
-          <p className="text-[12px] sm:text-[14px] font-semibold text-[#888888]">
+          <p className="text-[12px] sm:text-[14px] font-semibold text-[#666666]">
             {isValid ? todRatio.toFixed(3) : BLANK}
           </p>
         </div>
@@ -87,7 +87,7 @@ const ResultPanel = ({ results }) => {
           <p className="text-[11px] sm:text-[13px] md:text-[14px] font-normal tracking-wide text-[#454545] mb-1 leading-tight">
             UTS
           </p>
-          <p className="text-[12px] sm:text-[14px] font-semibold text-[#888888]">
+          <p className="text-[12px] sm:text-[14px] font-semibold text-[#666666]">
             {isValid ? uts : BLANK}{" "}
             <span className="text-[10px] sm:text-[12px] font-normal">MPa</span>
           </p>
@@ -105,10 +105,10 @@ const ResultPanel = ({ results }) => {
             {/* P burst */}
             <div className="flex items-end gap-[4px]">
               <span className="text-[18px] sm:text-[20px] font-light">P</span>
-              <span className="text-[10px] mb-[2px] font-medium text-gray-500">burst</span>
+              <span className="text-[10px] mb-[2px] font-medium text-gray-600">burst</span>
             </div>
 
-            <span className="text-[16px] sm:text-[18px] text-gray-400">=</span>
+            <span className="text-[16px] sm:text-[18px] text-gray-600">=</span>
 
             {/* Fraction */}
             <div className="flex flex-col items-center leading-none px-1">
@@ -124,18 +124,18 @@ const ResultPanel = ({ results }) => {
             {/* P working */}
             <div className="flex items-end gap-[4px]">
               <span className="text-[18px] sm:text-[20px] font-light">P</span>
-              <span className="text-[10px] mb-[2px] font-medium text-gray-500">working</span>
+              <span className="text-[10px] mb-[2px] font-medium text-gray-600">working</span>
             </div>
 
-            <span className="text-[16px] sm:text-[18px] text-gray-400">=</span>
+            <span className="text-[16px] sm:text-[18px] text-gray-600">=</span>
 
             {/* P burst / SF */}
             <div className="flex items-end gap-[4px]">
               <span className="text-[18px] sm:text-[20px] font-light">P</span>
-              <span className="text-[10px] mb-[2px] font-medium text-gray-500">burst</span>
+              <span className="text-[10px] mb-[2px] font-medium text-gray-600">burst</span>
             </div>
 
-            <span className="text-[16px] sm:text-[18px] font-medium text-[#BC6C3D]">/ SF</span>
+            <span className="text-[16px] sm:text-[18px] font-medium text-[#9A5B2B]">/ SF</span>
           </div>
         </div>
       </div>

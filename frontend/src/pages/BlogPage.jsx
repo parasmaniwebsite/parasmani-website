@@ -143,7 +143,7 @@ const BlogPage = () => {
                   ${
                     activeFilter === cat
                       ? "bg-white text-[#141C3A] shadow-sm font-semibold"
-                      : "text-[#141C3A]/60 hover:text-[#141C3A]"
+                      : "text-[#141C3A]/75 hover:text-[#141C3A]"
                   }`}
                 >
                   {cat}
@@ -197,7 +197,7 @@ const BlogPage = () => {
                   {/* Content Container */}
                   <div className="p-7 flex flex-col flex-grow">
                     {/* Date */}
-                    <p className="text-[13px] font-albert text-[#94A3B8] font-normal mb-4">
+                    <p className="text-[13px] font-albert text-[#666666] font-normal mb-4">
                       {new Date(post.createdAt).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "long",

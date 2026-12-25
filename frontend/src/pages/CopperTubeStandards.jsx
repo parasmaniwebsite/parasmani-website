@@ -8,7 +8,7 @@ import { FAQ_DATA } from "./standards/faqData";
 const INTRO =
   "IS 10773, ASTM B280, EN 12735, EN 1057, EN 13348 and JIS H3300 side by side: what each covers, where it is used and what it guarantees.";
 
-const LINK = "text-[#C68345] underline underline-offset-2 hover:text-[#19234D]";
+const LINK = "text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]";
 
 // Facts from the IS 10773 and standards blog posts and the product and industry pages.
 const STANDARDS = [

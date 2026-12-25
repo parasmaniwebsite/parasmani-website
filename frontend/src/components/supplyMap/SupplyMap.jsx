@@ -212,7 +212,7 @@ const SupplyMap = () => {
               href="https://github.com/datameet/maps"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-albert text-[11px] text-[#9CA3AF] hover:underline"
+              className="font-albert text-[11px] text-[#666666] hover:underline"
             >
               Map data: DataMeet, CC BY 4.0
             </a>
@@ -243,7 +243,7 @@ const SupplyMap = () => {
                     />
                     <span
                       className={`font-albert text-[17px] tracking-wide transition-colors duration-200 ${
-                        isActive ? "text-[#C68344]" : "text-[#373737]"
+                        isActive ? "text-[#9A5B2B]" : "text-[#373737]"
                       }`}
                     >
                       {zone.label}
@@ -252,7 +252,7 @@ const SupplyMap = () => {
                   <GoArrowRight
                     size={20}
                     className={`transition-[color,transform] duration-200 ${
-                      isActive ? "translate-x-1 text-[#C68344]" : "text-[#373737]/50"
+                      isActive ? "translate-x-1 text-[#9A5B2B]" : "text-[#373737]/50"
                     }`}
                   />
                 </Link>

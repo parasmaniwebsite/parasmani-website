@@ -159,7 +159,7 @@ const CertificatesAndApprovals = () => {
                 className={`px-4 sm:px-7 py-2.5 sm:py-3 text-xs sm:text-sm font-medium font-albert rounded-full transition-all duration-300 whitespace-nowrap ${
                   activeTab === tab
                     ? "bg-white text-[#18234D] shadow-md font-semibold"
-                    : "text-gray-500 hover:text-gray-900"
+                    : "text-gray-600 hover:text-gray-900"
                 }`}
               >
                 {tab}
@@ -180,7 +180,7 @@ const CertificatesAndApprovals = () => {
             }`}>
             {certificatesData.map((cert) => (
               <div key={cert.id} className="flex flex-col items-center w-full max-w-sm mx-auto">
-                <span className="font-albert text-xs sm:text-sm font-medium mb-4 md:mb-6 block text-center uppercase tracking-wider text-gray-400">
+                <span className="font-albert text-xs sm:text-sm font-medium mb-4 md:mb-6 block text-center uppercase tracking-wider text-gray-600">
                   {cert.type}
                 </span>
                 
@@ -229,7 +229,7 @@ const CertificatesAndApprovals = () => {
               number and a pointer to BIS let visitors verify it themselves. */}
           <div className="w-full max-w-6xl mx-auto bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-7 sm:px-10 sm:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="text-center md:text-left">
-              <span className="font-albert text-xs sm:text-sm font-medium uppercase tracking-wider text-gray-500 block mb-3">
+              <span className="font-albert text-xs sm:text-sm font-medium uppercase tracking-wider text-gray-600 block mb-3">
                 BIS Licence · ISI Mark
               </span>
               <h3 className="font-albert text-lg sm:text-xl font-semibold text-[#18234D] tracking-tight">

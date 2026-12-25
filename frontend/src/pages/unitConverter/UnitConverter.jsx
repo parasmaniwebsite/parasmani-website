@@ -50,7 +50,7 @@ const Card = ({ title, subtitle, children }) => (
     <div className="bg-[#E8E9ED] text-[#272727] font-albert text-center py-2 px-4">
       <span className="text-[20px] sm:text-[24px] font-normal">{title}</span>
       {subtitle && (
-        <span className="block text-[12px] font-normal text-[#6B6B6B] -mt-0.5">
+        <span className="block text-[12px] font-normal text-[#5C5C5C] -mt-0.5">
           {subtitle}
         </span>
       )}
@@ -60,11 +60,11 @@ const Card = ({ title, subtitle, children }) => (
 );
 
 const Hint = ({ children }) => (
-  <p className="text-[12px] text-[#8A8A8A] font-albert mb-3">{children}</p>
+  <p className="text-[12px] text-[#666666] font-albert mb-3">{children}</p>
 );
 
 const Note = ({ children }) => (
-  <p className="text-[11px] text-[#A3A3A3] font-albert mt-3 leading-relaxed">
+  <p className="text-[11px] text-[#666666] font-albert mt-3 leading-relaxed">
     {children}
   </p>
 );
@@ -73,7 +73,7 @@ const Note = ({ children }) => (
 const Field = ({ tag, ...props }) => (
   <div className="relative">
     <input type="number" min="0" {...props} className={`${INPUT} pr-12`} />
-    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#A3A3A3] font-albert">
+    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#666666] font-albert">
       {tag}
     </span>
   </div>
@@ -285,7 +285,7 @@ const UnitConverter = () => {
               {coilResult && (
                 <span>
                   <span className="text-[18px] font-medium text-[#18234D]">{coilResult.count}</span>
-                  <span className="text-[#6B6B6B]">
+                  <span className="text-[#5C5C5C]">
                     {" "}
                     {coilResult.lbl}
                     {coilResult.count !== 1 ? "s" : ""} × {coilResult.label}
@@ -351,7 +351,7 @@ const UnitConverter = () => {
 
       {/* DISCLAIMER */}
       <div className="mt-8 mb-4 rounded-xl border border-gray-200 border-l-[3px] border-l-[#C68344] bg-[#F0EEE9] px-5 py-5">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#C68344] font-albert mb-1.5">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9A5B2B] font-albert mb-1.5">
           Note
         </p>
         <p className="text-[13px] font-light text-[#646C88] font-albert leading-relaxed">
