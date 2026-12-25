@@ -4,7 +4,7 @@
  *   node scripts/home-video/render.mjs stills <outDir> <film> <wide|tall> [t,t,t]
  *   node scripts/home-video/render.mjs video  <outDir> <film> <wide|tall>
  *
- * film is wall, orbit or line (films/). wide is the desktop video, tall the
+ * film is wall, orbit, line, calm or plant (films/). wide is the desktop video, tall the
  * phone one. SCALE=0.4 makes small, quick stills; CRF sets the video quality.
  * Needs Google Chrome (set
  * CHROME to its path if it is not found) and ffmpeg (set FFMPEG, or have it on
@@ -27,7 +27,7 @@ const FORMATS = {
 };
 const SCALE = Number(process.env.SCALE || 1);
 // As sharp as each film can be within about 1.7 MB (wide) and 1.4 MB (tall).
-const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 } };
+const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 } };
 const { file } = FORMATS[frame];
 const [w, h] = [FORMATS[frame].w, FORMATS[frame].h].map((n) => 2 * Math.round((n * SCALE) / 2));
 const crf = process.env.CRF || CRF[film][frame];

@@ -1,4 +1,4 @@
-/* Option A / B / C switcher over the real home page hero. Review only. */
+/* Switcher between the film options over the real home page hero. Review only. */
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
@@ -9,9 +9,8 @@ import WhatsAppFloat from "../../../src/components/WhatsAppFloat.jsx";
 import "./review.css";
 
 const OPTIONS = [
-  { key: "a", film: "/films/wall", name: "Copper wall" },
-  { key: "b", film: "/films/orbit", name: "Orbit" },
-  { key: "c", film: "/films/line", name: "One tube" },
+  { key: "d", film: "/films/plant", name: "Your plant" },
+  { key: "e", film: "/films/calm", name: "One calm tube" },
 ];
 
 // eslint-disable-next-line react-refresh/only-export-components -- a page, not a module

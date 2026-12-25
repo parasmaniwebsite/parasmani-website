@@ -489,9 +489,9 @@ export async function createStudio(width, height, { samples = 24 } = {}) {
   const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = (fragment, extra) =>
     new THREE.ShaderMaterial({
-      uniforms: { map: { value: null }, w: { value: 1 } },
+      uniforms: { map: { value: null }, w: { value: 1 }, k: { value: 1 } },
       vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-      fragmentShader: `uniform sampler2D map; uniform float w; varying vec2 q; void main() { ${fragment} }`,
+      fragmentShader: `uniform sampler2D map; uniform float w; uniform float k; varying vec2 q; void main() { ${fragment} }`,
       depthTest: false,
       depthWrite: false,
       ...extra,
@@ -508,7 +508,7 @@ export async function createStudio(width, height, { samples = 24 } = {}) {
       float n = 1.0 - 0.0576 / (p + 0.24 - 0.76);
       c = mix(vec3(n), c * n / p, 1.0 / (0.15 * (p - n) + 1.0));
     }
-    gl_FragColor = vec4(mix(vec3(1.0), c, s.a) * w, 1.0);`,
+    gl_FragColor = vec4(mix(vec3(1.0), c, s.a * k) * w, 1.0);`,
     { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor },
   );
   const showMat = quad(
@@ -517,6 +517,11 @@ export async function createStudio(width, height, { samples = 24 } = {}) {
   );
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), addMat);
   quadScene.add(face);
+
+  /* How strongly the products show: 0 is a white frame. */
+  const fade = (k) => {
+    addMat.uniforms.k.value = k;
+  };
 
   const halton = (i, b) => {
     let f = 1;
@@ -558,5 +563,5 @@ export async function createStudio(width, height, { samples = 24 } = {}) {
     return { canvas: renderer.domElement, render };
   };
 
-  return { tall, W, H, DIST, maxAniso, stage, film, front, light, eye, hang, logo, logoW, run };
+  return { tall, W, H, DIST, maxAniso, stage, film, front, light, fade, eye, hang, logo, logoW, run };
 }
