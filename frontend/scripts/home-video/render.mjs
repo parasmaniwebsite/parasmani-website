@@ -23,7 +23,7 @@ const out = path.resolve(outArg);
 mkdirSync(out, { recursive: true });
 const SIZES = {
   unroll: { wide: [1920, 1010], tall: [900, 1380] }, // fills the first screen
-  zoom: { wide: [1920, 1080], tall: [900, 1538] }, // so does this
+  zoom: { wide: [2520, 870], tall: [900, 1330] }, // so does this
   first: { wide: [2240, 878], tall: [1080, 760] },
 }[film] || { wide: [2080, 800], tall: [1080, 940] };
 const FORMATS = {

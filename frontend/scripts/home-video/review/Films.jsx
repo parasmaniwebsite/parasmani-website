@@ -1,14 +1,13 @@
-/* The two films still in the running, each in the layout it was made for.
-   First: small on white above the heading, over and over.
-   Zoom: fills the first screen; the heading comes in as it reaches the mark. */
+/* The two films still in the running, over the real home page copy, which shows
+   from the start in both.
+   First: the whole products, small, over and over.
+   Zoom: close up, once, stopping on the mark. */
 import { useEffect, useRef, useState } from "react";
 import Hero from "../../../src/components/Hero.jsx";
 
 const UPRIGHT = "(max-aspect-ratio: 4/5)";
 const SCREEN = "relative h-[calc(100svh-65px)] min-h-[420px] w-full overflow-clip bg-white";
-const TEXT_AT = 6.5; // s, when the zoomed film leaves room for the heading
-
-const Film = ({ name, fit, loop = false, onTime, onEnd }) => {
+const Film = ({ name, fit, loop = false }) => {
   const video = useRef(null);
   const [cut] = useState(() => (window.matchMedia(UPRIGHT).matches ? "-mobile" : ""));
   const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -18,10 +17,7 @@ const Film = ({ name, fit, loop = false, onTime, onEnd }) => {
     const stop = (e) => e.name === "NotAllowedError" && setStill(true);
     video.current?.play().catch(stop);
   }, []);
-  useEffect(() => {
-    if (still) onEnd?.();
-  }, [still, onEnd]);
-  const place = `absolute inset-0 h-full w-full ${fit}`;
+  const place = `absolute ${fit}`;
   return (
     <>
       <img src={`/films/${name}${cut}-${still ? "end" : "start"}.webp`} alt="Parasmani copper tubes, coils and fittings" fetchPriority="high" className={place} />
@@ -35,8 +31,6 @@ const Film = ({ name, fit, loop = false, onTime, onEnd }) => {
           preload="auto"
           aria-hidden="true"
           onPlaying={() => setRunning(true)}
-          onTimeUpdate={(e) => onTime?.(e.currentTarget.currentTime)}
-          onEnded={onEnd}
           onError={() => setStill(true)}
           className={`${place} ${running ? "" : "opacity-0"}`}
         />
@@ -48,7 +42,7 @@ const Film = ({ name, fit, loop = false, onTime, onEnd }) => {
 export const FirstFilm = () => (
   <div className={`${SCREEN} flex flex-col max-sm:pb-[56px]`}>
     <div className="relative min-h-[90px] flex-1">
-      <Film name="first" fit="object-contain" loop />
+      <Film name="first" fit="inset-0 h-full w-full object-contain" loop />
     </div>
     <div className="relative z-10 shrink-0">
       <Hero />
@@ -56,15 +50,21 @@ export const FirstFilm = () => (
   </div>
 );
 
-export const ZoomFilm = () => {
-  const [text, setText] = useState(false);
-  const [end] = useState(() => () => setText(true));
-  return (
-    <div className={SCREEN}>
-      <Film name="zoom" fit="object-cover object-[50%_30%]" onTime={(t) => t >= TEXT_AT && setText(true)} onEnd={end} />
-      <div className={`absolute inset-x-0 bottom-0 transition-opacity duration-700 max-sm:bg-white max-sm:pb-[56px] max-sm:[&_.p1]:hidden ${text ? "" : "pointer-events-none opacity-0"}`}>
-        <Hero />
-      </div>
+/* The film's own bottom part (31% on desktop, 35% on phones) is empty and runs on
+   under the copy, so nothing is cut off along a line above the heading.
+   Phones: full width, its busy part centred in the space above the copy. */
+const ABOVE_COPY =
+  "left-0 top-0 h-[calc(100%/0.69)] w-full max-w-none object-cover object-top " +
+  "[@media(max-aspect-ratio:4/5)]:top-1/2 [@media(max-aspect-ratio:4/5)]:h-auto [@media(max-aspect-ratio:4/5)]:-translate-y-[32.5%]";
+
+export const ZoomFilm = () => (
+  <div className={`${SCREEN} flex flex-col max-sm:pb-[56px]`}>
+    <div className="relative min-h-[90px] flex-1">
+      <Film name="zoom" fit={ABOVE_COPY} />
     </div>
-  );
-};
+    {/* No white behind the copy: the coil fades out softly under it. */}
+    <div className="relative z-10 shrink-0 max-sm:[&_.p1]:hidden [&_.bg-white]:bg-transparent">
+      <Hero />
+    </div>
+  </div>
+);

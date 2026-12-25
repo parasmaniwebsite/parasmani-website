@@ -4,9 +4,12 @@
  *   giant tube racing past -> winds up into a coil -> dive through the coil's
  *   centre -> fittings all round -> PT mark, which stays as the page's hero
  *
- * It plays once and stops on its last frame, where the page's heading and
- * buttons appear under the mark (review/Films.jsx), so the mark must end in
- * the upper part of the frame and the rest must be pure white.
+ * It plays once and stops on its last frame. The page's heading and buttons
+ * stand below it from the start (review/Films.jsx), over the bottom of the
+ * frame, so everything happens in the ZONE at the top of it. What has to pass
+ * the zone's edge on its way out fades as it does.
+ *
+ * The desktop frame is very wide: most screens show only the middle of it.
  *
  * render(t, dt) is a pure function of time. Every frame averages several
  * draws a moment apart, for smooth edges and a trace of motion blur. There is
@@ -33,6 +36,8 @@ import { REST, buildFitting, centred, fittingMats } from "../../../src/component
 import markUrl from "../../../src/assets/favicon.webp";
 
 export const DURATION = 8; // seconds of film
+/* The part of the frame's height above the heading. */
+const ZONE = { wide: 0.69, tall: 0.65 };
 export const flat = true; // draws itself, without the shared studio
 const SPEED = 1.3; // the timeline below runs this much faster on screen
 
@@ -114,6 +119,16 @@ const dress = (mat, k) => {
   mat.envMapIntensity = lerp(FINISHES.hard.envIntensity, FINISHES.soft.envIntensity, k);
   mat.envMapRotation.x = (k * Math.PI) / 2;
 };
+
+const fade = (object, shown) =>
+  object.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material.userData.ink ??= o.material.transparent; // the prints are see-through anyway
+    o.material.opacity = shown;
+    const clear = o.material.userData.ink || shown < 1;
+    if (clear !== o.material.transparent) o.material.needsUpdate = true; // three ignores opacity otherwise
+    o.material.transparent = clear;
+  });
 
 const buildWindingTube = (maxAniso) => {
   const group = new THREE.Group();
@@ -210,10 +225,11 @@ const buildWindingTube = (maxAniso) => {
 
   const end = new THREE.Vector3();
   const dir = new THREE.Vector3();
-  const set = (k, roll) => {
+  const set = (k, roll, shown = 1) => {
     const s = shape(k);
     fill(skin.geometry, s, 0, 1, s.R, -0.5, 0.5, roll);
     dress(skin.material, k);
+    [skin, ...caps, ...plugs].forEach((o) => fade(o, shown));
     [...caps, ...plugs].forEach((cap, n) => {
       const i = n % 2;
       cap.visible = n > 1 === k > 0.6;
@@ -227,7 +243,7 @@ const buildWindingTube = (maxAniso) => {
     prints.forEach((m, i) => {
       const on = i < 3 ? 1 : seg(k, 0.8, 1);
       m.visible = on > 0;
-      m.material.opacity = on;
+      m.material.opacity = on * shown;
       m.material.userData.gain.value = lerp(1, 3.2, k);
       if (on) fill(m.geometry, s, PRINTS[i] - share / 2, PRINTS[i] + share / 2, s.R * 1.003, off - letters / 2, off + letters / 2, roll);
     });
@@ -363,24 +379,20 @@ const buildMark = (img, maxAniso) => {
 /* Where each fitting hangs: wide frame, then tall frame. x, y, z, size,
    then its turn (x, y, z) and how fast it tumbles. */
 const FITTINGS = [
-  { type: "tee", wide: [1.75, 0.35, 0.8, 0.9], tall: [0.3, 0.2, 0.6, 0.72], turn: [0.42, -0.6, 0.12], spin: [0.1, 0.34, 0.05] },
-  { type: "elbow90", wide: [-6.6, 0.1, 1.2, 0.86], tall: [-2.6, 2.9, 0.4, 0.62], turn: [0.5, 0.62, -0.35], spin: [0.12, 0.3, -0.1] },
-  { type: "ubend", wide: [-3.0, 1.0, -2.6, 1.0], tall: [1.9, 3.5, -2.4, 0.74], turn: [0.35, 0.4, Math.PI + 0.12], spin: [0.1, -0.3, 0.06] },
-  { type: "reducer", wide: [-2.35, -1.65, 2.4, 0.6], tall: [-2.25, -2.6, 1.6, 0.58], turn: [1.05, 0.5, -0.7], spin: [0.22, 0.2, 0.18] },
-  { type: "elbow45", wide: [7.1, 0.75, 0.4, 0.9], tall: [2.5, -3.2, 0.2, 0.68], turn: [0.3, -0.5, 0.35], spin: [-0.1, 0.32, 0.12] },
-  { type: "coupling", wide: [4.7, -1.75, 2.2, 0.55], tall: [-3.1, 0.1, -1.4, 0.6], turn: [0.62, 0.3, 0.35], spin: [0.24, -0.2, 0.1] },
+  { type: "tee", wide: [1.75, 0.35, 0.8, 0.9], tall: [0.35, 0.1, 0.6, 0.72], turn: [0.42, -0.6, 0.12], spin: [0.1, 0.34, 0.05] },
+  { type: "elbow90", wide: [-6.6, 0.1, 1.2, 0.86], tall: [-2.5, 2.3, 0.2, 0.62], turn: [0.5, 0.62, -0.35], spin: [0.12, 0.3, -0.1] },
+  { type: "ubend", wide: [-3.0, 0.9, -2.6, 1.0], tall: [1.9, 2.7, -2.4, 0.74], turn: [0.35, 0.4, Math.PI + 0.12], spin: [0.1, -0.3, 0.06] },
+  { type: "reducer", wide: [-2.35, -1.6, 2.4, 0.6], tall: [-1.8, -2.2, 1.2, 0.56], turn: [1.05, 0.5, -0.7], spin: [0.22, 0.2, 0.18] },
+  { type: "elbow45", wide: [7.1, 0.75, 0.4, 0.9], tall: [2.5, -2.2, 0.2, 0.66], turn: [0.3, -0.5, 0.35], spin: [-0.1, 0.32, 0.12] },
+  { type: "coupling", wide: [4.7, -1.7, 2.2, 0.55], tall: [-3.2, 0.1, -1.0, 0.58], turn: [0.62, 0.3, 0.35], spin: [0.24, -0.2, 0.1] },
 ];
-
-/* Where the mark comes to rest: its centre from the top and its height, as
-   shares of the frame. The copy starts at about 60% (wide) or 42% (tall). */
-const RESTS = { wide: { y: 0.31, size: 0.4 }, tall: { y: 0.22, size: 0.27 } };
 
 export async function makeFilm(width, height, samples = 12) {
   const img = new Image();
   img.src = markUrl;
   await img.decode();
   const tall = width / height < 1.3;
-  const REST_AT = tall ? RESTS.tall : RESTS.wide;
+  const zone = tall ? ZONE.tall : ZONE.wide;
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(1);
@@ -393,7 +405,7 @@ export async function makeFilm(width, height, samples = 12) {
   const finish = FINISHES.hard;
   scene.environment = finishEnvironment(renderer, finish);
   scene.environmentIntensity = finish.envIntensity;
-  const camera = new THREE.PerspectiveCamera(tall ? 62 : 43, width / height, 0.15, 120);
+  const camera = new THREE.PerspectiveCamera(tall ? 50 : 40, width / height, 0.15, 120);
 
   const stage = () => {
     const g = new THREE.Group();
@@ -418,26 +430,27 @@ export async function makeFilm(width, height, samples = 12) {
   const cam1 = track(
     tall
       ? [
-          [0, -21.2, 1.7, 5.4, -16.2, -0.3, -0.6, -0.62],
-          [1.5, -13.0, 1.1, 5.6, -9.4, -0.1, 0, -0.8],
-          [2.9, -2.5, 0.6, 8, -0.6, 0, 0, -0.55],
-          [4.2, 0, 0.3, 15.8, 0, 0, 0, 0],
-          [4.6, 0, 0.1, 16.8, 0, 0, 0, 0],
-          [5.1, 0, 0, 19, 0, 0, 0, 0],
-          [7.4, 0, 0, 18, 0, 0, 0, 0],
+          [0, -18.6, 1.5, 8.5, -16.2, 0, 0, -0.3],
+          [1.5, -10.5, 1.0, 8.5, -8.0, 0, 0, -0.36],
+          [2.9, -1.5, 0.4, 10, -0.3, 0, 0, -0.2],
+          [4.2, 0, 0.2, 16.5, 0, 0, 0, 0],
+          [4.6, 0, 0, 18, 0, 0, 0, 0],
+          [5.1, 0, 0, 21.5, 0, 0, 0, 0],
+          [7.4, 0, 0, 21, 0, 0, 0, 0],
         ]
       : [
-          [0, -20.9, 1.35, 4.5, -14.6, -0.35, -0.6, -0.05],
-          [1.5, -12.6, 1.05, 4.4, -8.0, -0.25, 0, -0.13],
-          [2.9, -1.5, 0.5, 6.6, 0.4, -0.1, 0, -0.08],
-          [4.2, 0.1, 0.3, 13.5, 0.1, 0.1, 0, 0],
-          [4.6, 0, 0.1, 14.8, 0, 0, 0, 0],
-          [5.1, 0, 0, 17.5, 0, 0, 0, 0],
-          [7.4, 0, 0, 16.5, 0, 0, 0, 0],
+          [0, -17.8, 1.3, 7.2, -14.4, 0, 0, -0.05],
+          [1.5, -10.5, 1.0, 6.6, -7.2, 0, 0, -0.08],
+          [2.9, -1.2, 0.4, 7.6, 0.2, 0, 0, -0.04],
+          [4.2, 0, 0.2, 18.5, 0, 0, 0, 0],
+          [4.6, 0, 0, 21, 0, 0, 0, 0],
+          [5.1, 0, 0, 26, 0, 0, 0, 0],
+          [7.4, 0, 0, 25.5, 0, 0, 0, 0],
         ],
   );
 
   /* Act 2: fittings */
+  const D = tall ? 13.5 : 17.5; // how far off they are filmed from
   const fitStage = stage();
   const mats = fittingMats(maxAniso);
   const fits = FITTINGS.map((f) => {
@@ -455,17 +468,13 @@ export async function makeFilm(width, height, samples = 12) {
   /* Act 3: the mark */
   const markStage = stage();
   const mark = buildMark(img, maxAniso);
-  // Leans the mark's depth along our line of sight. It rests above the middle
-  // of the picture, where its lower edges would show and make it look tipped.
-  const lean = new THREE.Group();
-  lean.matrixAutoUpdate = false;
-  lean.add(mark);
-  markStage.add(lean);
+  markStage.add(mark);
 
   applyFinish(scene, finish);
   tube.skin.material.envMap = scene.environment;
   mark.material.envMap = scene.environment;
   mark.material.envMapIntensity = finish.envIntensity;
+  mark.material.envMapRotation.x = -0.6; // so its flat face shows deep copper, not the lights
 
   const pose = (time) => {
     const t = clamp(time, 0, DURATION) * SPEED;
@@ -473,9 +482,10 @@ export async function makeFilm(width, height, samples = 12) {
     tubeStage.visible = t < DIVE[1];
     if (tubeStage.visible) {
       const k = inOut(seg(t, ...WIND));
-      tube.set(k, (0.55 - 0.22 * (t + 1)) * (1 - k));
+      const near = in3(seg(t, ...DIVE)) * 30;
+      tube.set(k, (0.55 - 0.22 * (t + 1)) * (1 - k), 1 - inOut(seg(near, 3, 18)));
       tube.group.rotation.z = -inOut(seg(t, WIND[0], DIVE[1] + 1.2)) * 6.4;
-      tube.group.position.z = in3(seg(t, ...DIVE)) * 21;
+      tube.group.position.z = near;
       film(tubeStage, cam1(t));
     }
 
@@ -483,17 +493,18 @@ export async function makeFilm(width, height, samples = 12) {
     if (fitStage.visible) {
       const a = seg(t, FIT[0], FIT[0] + 1.5);
       const drift = (t - 8.1) * 0.34;
-      film(fitStage, [drift * 1.3, 0.35 - drift * 0.2, 11, drift * 0.35, 0, 0, drift * 0.03]);
+      fade(fitStage, 1 - inOut(seg(t, 9.1, 9.5)));
+      film(fitStage, [drift * 1.3, 0.35 - drift * 0.2, D, drift * 0.35, 0, 0, drift * 0.03]);
       fits.forEach((f, i) => {
         const [x, y, z, size] = f.place;
         const come = 1 - out3(seg(t, FIT[0] + i * 0.05, FIT[0] + 1.35 + i * 0.05));
         const go = in3(seg(t, 8.75 + i * 0.045, 9.5 + i * 0.045));
         const open = 1 - come * 0.75 + go * 0.9;
-        f.slot.position.set(x * open, y * open, z - come * 46 + go * (13 - z));
+        f.slot.position.set(x * open, y * open + go * 2, z - come * 46 + go * (D + 2 - z));
         f.slot.scale.setScalar(size * Math.min(1, a * 4));
         const s = t - 8;
         f.slot.rotation.set(f.turn[0] + f.spin[0] * s + come * 1.4, f.turn[1] + f.spin[1] * s + come * 2.4, f.turn[2] + f.spin[2] * s + go * 0.8);
-        f.slot.visible = f.slot.position.z < 11;
+        f.slot.visible = f.slot.position.z < D;
       });
     }
 
@@ -501,15 +512,8 @@ export async function makeFilm(width, height, samples = 12) {
     if (markStage.visible) {
       film(markStage, [0, 0, 11, 0, 0, 0, 0]);
       const come = 1 - out3(seg(t, ...MARK));
-      const frame = 22 * Math.tan((camera.fov * Math.PI) / 360); // its height at the mark
-      mark.scale.setScalar(frame * REST_AT.size);
-      const y = frame * (0.5 - REST_AT.y) * (1 - come);
-      const z = -come * 60;
-      lean.matrix.makeTranslation(0, y, z);
-      lean.matrix.elements[9] = -y / (11 - z);
-      lean.matrixWorldNeedsUpdate = true;
-      // The studio is turned so its flat face shows deep copper, not the lights.
-      mark.material.envMapRotation.x = -0.6 - Math.atan2(y, 11 - z);
+      mark.scale.setScalar(22 * Math.tan((camera.fov * Math.PI) / 360) * zone * (tall ? 0.72 : 0.8));
+      mark.position.z = -come * 60;
       mark.rotation.set(0, -come * 3.4, 0); // rests square to us
     }
   };
@@ -533,7 +537,7 @@ export async function makeFilm(width, height, samples = 12) {
   // white wherever there is no product.
   const addMat = quad(
     `vec4 s = texture2D(map, q);
-    vec3 c = s.rgb;
+    vec3 c = s.rgb / max(s.a, 1e-4);
     float x = min(c.r, min(c.g, c.b));
     c -= x < 0.08 ? x - 6.25 * x * x : 0.04;
     float p = max(c.r, max(c.g, c.b));
@@ -570,7 +574,7 @@ export async function makeFilm(width, height, samples = 12) {
       camera.updateProjectionMatrix();
       const e = camera.projectionMatrix.elements;
       e[8] += ((halton(i + 1, 2) - 0.5) * 2) / width;
-      e[9] += ((halton(i + 1, 3) - 0.5) * 2) / height;
+      e[9] += ((halton(i + 1, 3) - 0.5) * 2) / height - (1 - zone); // aimed at the middle of the zone
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       renderer.setRenderTarget(one);
       renderer.clear();
