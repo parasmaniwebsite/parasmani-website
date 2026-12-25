@@ -4,7 +4,7 @@
  *   node scripts/home-video/render.mjs stills <outDir> <film> <wide|tall> [t,t,t]
  *   node scripts/home-video/render.mjs video  <outDir> <film> <wide|tall>
  *
- * film is wall, orbit, line, calm, plant or unroll (films/). wide is the desktop video, tall the
+ * film is wall, orbit, line, calm, plant, unroll, first or zoom (films/). wide is the desktop video, tall the
  * phone one. SCALE=0.4 makes small, quick stills; CRF sets the video quality.
  * Needs Google Chrome (set
  * CHROME to its path if it is not found) and ffmpeg (set FFMPEG, or have it on
@@ -21,14 +21,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const [mode = "stills", outArg = "home-video-out", film = "wall", frame = "wide", times = "0,1,2,3,4,5,6,7,8"] = process.argv.slice(2);
 const out = path.resolve(outArg);
 mkdirSync(out, { recursive: true });
-const FULL = film === "unroll"; // fills the whole first screen, text over it
+const SIZES = {
+  unroll: { wide: [1920, 1010], tall: [900, 1380] }, // fills the first screen
+  zoom: { wide: [1920, 1080], tall: [900, 1538] }, // so does this
+  first: { wide: [2240, 878], tall: [1080, 760] },
+}[film] || { wide: [2080, 800], tall: [1080, 940] };
 const FORMATS = {
-  wide: { w: FULL ? 1920 : 2080, h: FULL ? 1010 : 800, file: `${film}.mp4` },
-  tall: { w: FULL ? 900 : 1080, h: FULL ? 1380 : 940, file: `${film}-mobile.mp4` },
+  wide: { w: SIZES.wide[0], h: SIZES.wide[1], file: `${film}.mp4` },
+  tall: { w: SIZES.tall[0], h: SIZES.tall[1], file: `${film}-mobile.mp4` },
 };
 const SCALE = Number(process.env.SCALE || 1);
 // As sharp as each film can be within about 1.7 MB (wide) and 1.4 MB (tall).
-const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 }, unroll: { wide: 23, tall: 24 } };
+const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 }, unroll: { wide: 23, tall: 24 }, first: { wide: 23, tall: 24 }, zoom: { wide: 25, tall: 26 } };
 const { file } = FORMATS[frame];
 const [w, h] = [FORMATS[frame].w, FORMATS[frame].h].map((n) => 2 * Math.round((n * SCALE) / 2));
 const crf = process.env.CRF || CRF[film][frame];

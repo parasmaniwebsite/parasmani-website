@@ -6,9 +6,11 @@ import * as line from "./films/line.js";
 import * as calm from "./films/calm.js";
 import * as plant from "./films/plant.js";
 import * as unroll from "./films/unroll.js";
+import * as first from "./films/first.js";
+import * as zoom from "./films/zoom.js";
 
 const q = new URLSearchParams(location.search);
-const { makeFilm, DURATION, flat, studio } = { wall, orbit, line, calm, plant, unroll }[q.get("film")];
+const { makeFilm, DURATION, flat, studio } = { wall, orbit, line, calm, plant, unroll, first, zoom }[q.get("film")];
 const num = (k, d) => Number(q.get(k) || d);
 const FPS = num("fps", 60);
 const SHUTTER = 0.2 / FPS; // short, so moving products stay sharp
@@ -20,7 +22,7 @@ const post = async (canvas, path) => {
 
 try {
   const size = [num("w", 1280), num("h", 492)];
-  const video = flat ? await makeFilm(...size) : makeFilm(await createStudio(...size, { samples: num("n", 16), ...studio?.(size[0] / size[1] < 1.3) }));
+  const video = flat ? await makeFilm(...size, num("n", 16)) : makeFilm(await createStudio(...size, { samples: num("n", 16), ...studio?.(size[0] / size[1] < 1.3) }));
   document.body.append(video.canvas);
   if (q.get("mode") === "render") {
     const frames = Math.round(DURATION * FPS);
