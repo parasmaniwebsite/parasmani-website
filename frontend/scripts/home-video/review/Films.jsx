@@ -52,10 +52,10 @@ export const FirstFilm = () => (
 
 /* The film's own bottom part (31% on desktop, 35% on phones) is empty and runs on
    under the copy, so nothing is cut off along a line above the heading.
-   Phones: full width, its busy part centred in the space above the copy. */
+   Phones: full width, its busy part centred between the menu bar and the heading. */
 const ABOVE_COPY =
   "left-0 top-0 h-[calc(100%/0.69)] w-full max-w-none object-cover object-top " +
-  "[@media(max-aspect-ratio:4/5)]:top-1/2 [@media(max-aspect-ratio:4/5)]:h-auto [@media(max-aspect-ratio:4/5)]:-translate-y-[32.5%]";
+  "[@media(max-aspect-ratio:4/5)]:top-1/2 [@media(max-aspect-ratio:4/5)]:h-auto [@media(max-aspect-ratio:4/5)]:-translate-y-[30.2%]";
 
 export const ZoomFilm = () => (
   <div className={`${SCREEN} flex flex-col max-sm:pb-[56px]`}>

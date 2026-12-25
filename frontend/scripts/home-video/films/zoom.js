@@ -512,7 +512,10 @@ export async function makeFilm(width, height, samples = 12) {
     if (markStage.visible) {
       film(markStage, [0, 0, 11, 0, 0, 0, 0]);
       const come = 1 - out3(seg(t, ...MARK));
-      mark.scale.setScalar(22 * Math.tan((camera.fov * Math.PI) / 360) * zone * (tall ? 0.72 : 0.8));
+      mark.scale.setScalar(22 * Math.tan((camera.fov * Math.PI) / 360) * zone * (tall ? 0.66 : 0.8));
+      // Phones: the leg of the P is left of the mark's middle, which shows right
+      // above the centred heading; this splits the difference.
+      mark.position.x = tall ? 0.025 * mark.scale.x : 0;
       mark.position.z = -come * 60;
       mark.rotation.set(0, -come * 3.4, 0); // rests square to us
     }
