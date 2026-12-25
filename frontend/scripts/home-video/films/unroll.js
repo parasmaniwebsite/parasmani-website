@@ -1,28 +1,32 @@
 /**
- * Film "Coil to logo", in a dark studio. One tube all the way through:
+ * Film "Coil to logo". One tube all the way through:
  *
- *   a soft coil seen from the front -> it rolls away to the right and leaves
- *   one long straight tube from edge to edge -> cutting wheels cut it into five
- *   -> each piece becomes a fitting -> the same five pieces bend into the
+ *   a soft coil with its yellow caps, seen from the front -> it rolls away to
+ *   the right and leaves one straight tube from edge to edge -> the camera backs
+ *   away until the whole tube shows, a yellow cap on each end -> cutting wheels
+ *   cut it into five, the caps come off -> each piece becomes a fitting -> the same five pieces bend into the
  *   outline of the PT mark, and the rest of the logo takes its place
  *
  * Units: tube radii.
  */
 import * as THREE from "three";
+import { FINISHES, buildCap, placeCap } from "../../../src/components/product3d/copperScene.js";
 import { printBand } from "../../../src/components/product3d/fittingsScene.js";
 import { TAU, arrive, buildSweptTube, clamp, inOut, lerp, out3, seg, solidInk, tubeMats } from "../studio.js";
 
-export const DURATION = 10.5;
-export const studio = (tall) => ({ dark: true, lift: tall ? 0.2 : 0.14 });
+export const DURATION = 11.6;
+export const studio = (tall) => ({ lift: tall ? 0.2 : 0.14 });
 
 const ROLL = [0.2, 3.7];
-const CUT = [4.35, 5.05]; // the wheels go down through the tube and up again
-const PART = [4.72, 5.5]; // the pieces draw apart
-const FORM = [5.2, 6.7]; // and become fittings
-const MERGE = [7.35, 8.85]; // the fittings become the outline of the mark
-const FILL = 8.6;
-const NAME = 8.85;
-const FLAT = [9.55, 10.05]; // copper turns into the printed logo
+const WHOLE = [3.75, 4.75]; // back until the whole tube shows, cap to cap
+const CUT = [5.35, 6.05]; // the wheels go down through the tube and up again
+const PART = [5.75, 6.5]; // the pieces draw apart
+const UNCAP = [5.85, 6.55]; // the caps come off
+const FORM = [6.2, 7.6]; // the pieces become fittings
+const MERGE = [8.4, 9.9]; // the fittings become the outline of the mark
+const FILL = 9.65;
+const NAME = 9.9;
+const FLAT = [10.6, 11.1]; // copper turns into the printed logo
 
 const HALF = Math.PI / 2;
 
@@ -60,10 +64,10 @@ const rolling = (laid) => {
   };
   return { at, R: 1, len: LENGTH };
 };
-/* Turns that touch shut the light out between them. */
+/* Turns that touch shut some light out between them. */
 const shade = (col, k, q, up, out) => {
   const shut = up > 0 ? q.inner : q.outer;
-  const f = shut ? lerp(1, 0.03 + 0.97 * inOut(clamp(out * 1.15, 0, 1)), shut) : 1;
+  const f = shut ? lerp(1, 0.55 + 0.45 * inOut(clamp(out * 1.15, 0, 1)), shut) : 1;
   col[k] = f;
   col[k + 1] = f ** 1.2;
   col[k + 2] = f ** 1.4;
@@ -110,7 +114,6 @@ const FITTINGS = [
   { ...headings([[2 * D + 0.24, 0]], 0), names: [[0.5, 0]], groove: true },
   { ...headings([[LEG, 0], [1.9 * Math.PI, -Math.PI], [LEG, 0]], HALF), names: [[0.5, 0]] },
 ];
-const PIECE = 14;
 
 /* The outline of the mark, measured off logo.png (its pixels, y down), along
    the middle of its line. Starts half way down the left of the stem. */
@@ -139,10 +142,15 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
   const mats = tubeMats(maxAniso);
   const names = Array.from({ length: Math.floor(LENGTH / GAP) }, (_, i) => ((i + 0.5) * GAP) / LENGTH);
   const roll = stage();
-  const coil = buildSweptTube(maxAniso, { segs: 1500, prints: names, printSegs: 60, caps: false, mats, shade });
+  const coil = buildSweptTube(maxAniso, { segs: 1500, prints: names, printSegs: 60, caps: ["pu", "pu"], mats, shade });
   roll.add(coil.group);
 
-  /* ---------- Pieces ---------- */
+  /* ---------- Pieces ----------
+     The middle one is long enough for the whole name, so no cut goes through
+     it. */
+  const CUTS = tall ? [3.7, 3.7, 11.4, 3.7, 3.7] : [5.6, 5.6, 12.4, 5.6, 5.6];
+  const TUBE = CUTS.reduce((a, b) => a + b, 0);
+  const starts = CUTS.map((_, i) => CUTS.slice(0, i).reduce((a, b) => a + b, 0) - TUBE / 2);
   const room = stage();
   const mark = outline();
   const all = walk(mark);
@@ -170,7 +178,7 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
   const pieces = FITTINGS.map((f, i) => {
     const group = new THREE.Group();
     room.add(group);
-    const tube = buildSweptTube(maxAniso, { segs: N, prints: i % 2 ? [] : [0.5], caps: false, mats });
+    const tube = buildSweptTube(maxAniso, { segs: N, prints: i === 2 ? [0.5] : [], caps: false, mats });
     group.add(tube.group);
     const to = part(TARGET[i]);
     // The shortest way round to it.
@@ -196,7 +204,7 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
     band(along, f.len, D * 0.5);
     band(along, f.len, f.len - D * 0.5);
     if (branch) band((s) => ({ x: 0, y: s, h: HALF }), 2.7, 2.7 - D * 0.5);
-    return { ...f, i, group, tube, to, branch, bands };
+    return { ...f, i, cut: CUTS[i], from: starts[i] + CUTS[i] / 2, group, tube, to, branch, bands };
   });
 
   const swell = (p, k) => (u) => {
@@ -208,7 +216,7 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
   };
   const h = new Float32Array(N + 1);
   const pose1 = (p, form, merge) => {
-    const len = merge > 0 ? Math.exp(lerp(Math.log(p.len), Math.log(p.to.len), merge)) : lerp(PIECE, p.len, form);
+    const len = merge > 0 ? Math.exp(lerp(Math.log(p.len), Math.log(p.to.len), merge)) : lerp(p.cut, p.len, form);
     for (let j = 0; j <= N; j += 1) h[j] = merge > 0 ? lerp(p.h[j], p.to.h[j], merge) : p.h[j] * form;
     const { pts } = walk({ h, len });
     const at = (u) => {
@@ -226,25 +234,33 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
 
   /* ---------- Cutting wheels ---------- */
   const steel = new THREE.MeshStandardMaterial({ color: "#b9bfc8", metalness: 1, roughness: 0.34 });
-  const wheelR = 5;
+  const wheelR = 3.6;
   const wheel = () => {
     const g = new THREE.Group();
     // Ground steel: fine rings, which spread the light into a fan.
-    const face = Array.from({ length: 121 }, (_, i) => [(i / 120) * 4.2, 0.16 + (i % 2) * 0.006]);
-    const edge = [[4.25, 0.15], [wheelR, 0.012]];
+    const face = Array.from({ length: 121 }, (_, i) => [(i / 120) * (wheelR - 0.7), 0.16 + (i % 2) * 0.006]);
+    const edge = [[wheelR - 0.66, 0.15], [wheelR, 0.012]];
     const side = [...face, ...edge];
     const pts = [...side, ...side.map(([r, z]) => [r, -z]).reverse()].map(([r, z]) => new THREE.Vector2(r, z));
     const disc = new THREE.Mesh(new THREE.LatheGeometry(pts, 128), steel);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.9, 48), steel);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.9, 48), steel);
     g.add(disc, hub);
     g.rotation.z = HALF; // stands across the tube
     return g;
   };
-  const wheels = [-1.5, -0.5, 0.5, 1.5].map((k) => {
+  const wheels = starts.slice(1).map((x) => {
     const g = wheel();
-    g.position.x = k * PIECE;
+    g.position.x = x;
     room.add(g);
     return g;
+  });
+
+  // The straight tube's own caps, with the PT mark on top.
+  const ends = [-1, 1].map((side) => {
+    const cap = buildCap(1);
+    placeCap(cap, new THREE.Vector3(), new THREE.Vector3(side, 0, 0));
+    room.add(cap);
+    return { cap, side };
   });
 
   /* ---------- Rest of the logo ---------- */
@@ -268,15 +284,22 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
   };
   const COIL_W = tall ? 56 : 140;
   const NAME_W = tall ? 13.2 : 19;
+  const TUBE_W = TUBE + (tall ? 3.4 : 7);
   const FIT_W = tall ? 22.5 : 43;
   const MARK_W = tall ? 84 : 205; // the mark alone, before the name comes
   const MARK_Y = (LOGO.h / 2 - 198) / PX;
   const LOGO_W = size / (tall ? 0.8 : 0.45);
   const ease = (a, b, k) => Math.exp(lerp(Math.log(a), Math.log(b), k));
 
+  // The site's own coppers: soft for the coil, hard for the tube it becomes.
+  const skin = coil.group.children[0].material;
+  const soft = new THREE.Color(FINISHES.soft.color);
+  const hard = new THREE.Color(FINISHES.hard.color);
+
   const pose = (t) => {
-    light(lerp(-0.12, 0.1, inOut(seg(t, 0, 7))), lerp(-0.25, 0.12, seg(t, 0, 8)));
-    const cut = t >= CUT[0];
+    skin.color.lerpColors(soft, hard, inOut(seg(t, 1.5, 3.5)));
+    light(-1.05, 0); // as the copper looks in the site's 3D views
+    const cut = t >= WHOLE[0];
     roll.visible = !cut;
     room.visible = cut;
     const turn = lerp(0.26, 0, inOut(seg(t, 0, 3.6)));
@@ -288,13 +311,13 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
       coil.set(path, { letters: lerp(0.2, 0.125, near) });
       const wide = ease(COIL_W, NAME_W, near);
       // Stays with the coil at first, then lets it go and settles on a name.
-      shoot(roll, lerp(laid, HERE, inOut(seg(t, 0.9, 3.7))), radiusAt(LENGTH - laid) * (1 - inOut(seg(t, 0.9, 3.1))), wide, turn + 0.26 * inOut(seg(t, 3.9, 4.7)), -turn * 0.35 - 0.0312 * inOut(seg(t, 3.9, 4.7)));
+      shoot(roll, lerp(laid, HERE, inOut(seg(t, 0.9, 3.7))), radiusAt(LENGTH - laid) * (1 - inOut(seg(t, 0.9, 3.1))), wide, turn, -turn * 0.35);
       return;
     }
     const paint = inOut(seg(t, ...FLAT));
     const pull = inOut(seg(t, MERGE[0] - 0.35, MERGE[1] - 0.25));
     // Drawn apart along the line first, then into their places.
-    const apart = 2.6 * inOut(seg(t, ...PART));
+    const apart = (tall ? 0.5 : 1.5) * inOut(seg(t, ...PART));
     pieces.forEach((p) => {
       const lag = p.i * 0.06;
       const form = inOut(seg(t, FORM[0] + lag, FORM[1] - 0.24 + lag));
@@ -302,10 +325,10 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
       p.group.visible = paint < 1;
       if (!p.group.visible) return;
       const { path, socket } = pose1(p, form, merge);
-      const gap = 0.12 * seg(t, CUT[0], PART[0]);
+      const gap = t > CUT[0] ? 0.12 * seg(t, CUT[0], PART[0]) : 0;
       p.tube.set(path, { letters: 0.125, show: () => 1 - seg(form, 0.02, 0.22) });
       const [sx, sy] = SLOTS[p.i];
-      const x0 = (p.i - 2) * (PIECE + gap + apart);
+      const x0 = p.from + (p.i - 2) * (gap + apart);
       p.group.position.set(lerp(lerp(x0, sx, form), p.to.mid.x, merge), lerp(sy * form, p.to.mid.y, merge), Math.sin(Math.PI * merge) * (6 + p.i * 5));
       const live = form * (1 - merge);
       p.group.rotation.set(0.2 * live, live * (0.42 * Math.sin((t - 5.2) * 0.9 + p.i * 0.9)), 0);
@@ -323,16 +346,23 @@ export function makeFilm({ tall, half, aspect, maxAniso, stage, hang, eye, light
       const k = seg(t, CUT[0], CUT[1]);
       const down = k < 0.5 ? inOut(k * 2) : 1 - inOut(k * 2 - 1);
       w.visible = k < 1 && k > 0;
-      w.position.y = lerp(tall ? 17 : 13, wheelR - 1.4, down);
-      w.position.x = (i - 1.5) * PIECE;
+      w.position.y = lerp(tall ? 20 : 13, wheelR - 1.4, down);
+      w.position.x = starts[i + 1] + (i - 1.5) * 0.12 * seg(t, CUT[0], PART[0]);
       w.rotation.x = t * 9;
     });
 
-    const away = inOut(seg(t, CUT[0] + 0.2, 5.8));
-    const back = inOut(seg(t, MERGE[1] - 0.3, 9.6));
+    ends.forEach(({ cap, side }) => {
+      const off = seg(t, ...UNCAP);
+      cap.visible = off < 1;
+      cap.position.set(side * (TUBE / 2 + 2 * apart + 22 * off * off * off), -5 * off * off * off, 0);
+    });
+
+    const show = inOut(seg(t, ...WHOLE));
+    const away = inOut(seg(t, PART[0], 7.1));
+    const back = inOut(seg(t, MERGE[1] - 0.3, 10.65));
     // A little from the side while it is cut, so the wheels and the cut ends show.
-    const side = 0.26 * inOut(seg(t, 3.9, 4.7)) * (1 - inOut(seg(t, 5.3, 6.6)));
-    shoot(room, 0, MARK_Y * pull * (1 - back), ease(ease(ease(NAME_W, FIT_W, away), MARK_W, pull), LOGO_W, back), side, -0.12 * side);
+    const side = 0.26 * inOut(seg(t, WHOLE[0], WHOLE[1])) * (1 - inOut(seg(t, PART[1], FORM[1])));
+    shoot(room, 0, MARK_Y * pull * (1 - back), ease(ease(ease(ease(NAME_W, TUBE_W, show), FIT_W, away), MARK_W, pull), LOGO_W, back), side, -0.12 * side);
 
     rest.visible = paint < 1;
     inner.forEach((p, i) => arrive(p, out3(seg(t, FILL + i * 0.06, FILL + i * 0.06 + 0.6)), -2.4));

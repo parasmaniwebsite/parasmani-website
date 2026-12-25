@@ -1,8 +1,9 @@
 /* The review page: the films to choose from, in the real home page layout.
    It has its own build and is never part of the site's.
+   Not port 4190: browsers refuse it.
 
      npx vite build   --config scripts/home-video/review/vite.config.js
-     npx vite preview --config scripts/home-video/review/vite.config.js --host 0.0.0.0 --port 4190
+     npx vite preview --config scripts/home-video/review/vite.config.js --host 0.0.0.0 --port 4200
 */
 import path from "node:path";
 import { fileURLToPath } from "node:url";

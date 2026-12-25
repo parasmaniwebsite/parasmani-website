@@ -102,7 +102,7 @@ export const buildSweptTube = (maxAniso, { segs = 1300, prints: marks = [0.5], p
     skin.material.vertexColors = true;
     skin.geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(skin.geometry.attributes.position.count * 3), 3));
   }
-  const caps = capped ? [buildCap(1), buildCap(1)] : [];
+  const caps = capped ? [0, 1].map((i) => buildCap(1, capped[i])) : []; // true: the flat ones
   if (capped) group.add(...caps);
   const bores = capped ? [] : [add(grid(24, 64), m.bore), add(grid(24, 64), m.bore)];
   const rims = capped ? [] : [0, 1].map(() => add(new THREE.RingGeometry(WALL, 1, 96, 1), m.rim));
@@ -417,33 +417,9 @@ export const buildLogo = (img, maxAniso) => {
 };
 
 /* ---------- The studio ---------- */
-/* The dark studio: black all round but for a few lamps, so the copper shows
-   long clean highlights with real dark between them. Only the light differs
-   from the site's 3D views; the copper is the same. */
-const darkRoom = (renderer) => {
-  const room = new THREE.Scene();
-  room.background = new THREE.Color(0.012, 0.014, 0.022);
-  const add = (w, h, pos, k, [r, g, b] = [1, 0.95, 0.9]) => {
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(r * k, g * k, b * k), side: THREE.DoubleSide }));
-    mesh.position.set(...pos);
-    mesh.lookAt(0, 0, 0);
-    room.add(mesh);
-  };
-  add(26, 1.5, [0, 8.4, 5.2], 15); // the key: a long strip above and in front
-  add(26, 4.6, [0, 0.6, 10], 1.4); // what the side facing us mirrors: the names read on it
-  add(26, 0.7, [0, 6, -8], 9, [1, 0.8, 0.62]); // edge light from behind
-  add(26, 1.1, [0, -8, 3.5], 1.6, [1, 0.55, 0.3]); // warm light from below
-  add(1.6, 9, [-11, 1, 3], 6); // both ends, for what is round
-  add(1.6, 9, [11, 2, 1], 3, [0.75, 0.86, 1]);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const { texture } = pmrem.fromScene(room, 0.012);
-  pmrem.dispose();
-  return texture;
-};
-
-/* dark: a dark room instead of white. lift: how far the middle of the picture
-   is moved up, as a share of its height, to leave room for the page's text. */
-export async function createStudio(width, height, { samples = 24, dark = false, lift = 0 } = {}) {
+/* lift: how far the middle of the picture is moved up, as a share of its
+   height, to leave room for the page's text. */
+export async function createStudio(width, height, { samples = 24, lift = 0 } = {}) {
   const img = new Image();
   img.src = logoUrl;
   await img.decode();
@@ -458,9 +434,9 @@ export async function createStudio(width, height, { samples = 24, dark = false, 
 
   const scene = new THREE.Scene();
   const finish = FINISHES.hard;
-  scene.environment = dark ? darkRoom(renderer) : finishEnvironment(renderer, finish);
-  scene.environmentIntensity = dark ? 1 : finish.envIntensity;
-  const camera = new THREE.PerspectiveCamera(30, width / height, 0.15, dark ? 1200 : 400);
+  scene.environment = finishEnvironment(renderer, finish);
+  scene.environmentIntensity = finish.envIntensity;
+  const camera = new THREE.PerspectiveCamera(30, width / height, 0.15, 1200);
 
   /* Each act has its own camera. The real one never moves: an act's objects
      hang in a stage that is given the inverse of that act's camera, so two
@@ -532,15 +508,15 @@ export async function createStudio(width, height, { samples = 24, dark = false, 
   const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const quad = (fragment, extra) =>
     new THREE.ShaderMaterial({
-      uniforms: { map: { value: null }, w: { value: 1 }, k: { value: 1 }, dark: { value: dark ? 1 : 0 }, shape: { value: new THREE.Vector3(width / height, lift, 0) } },
+      uniforms: { map: { value: null }, w: { value: 1 }, k: { value: 1 } },
       vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-      fragmentShader: `uniform sampler2D map; uniform float w; uniform float k; uniform float dark; uniform vec3 shape; varying vec2 q; void main() { ${fragment} }`,
+      fragmentShader: `uniform sampler2D map; uniform float w; uniform float k; varying vec2 q; void main() { ${fragment} }`,
       depthTest: false,
       depthWrite: false,
       ...extra,
     });
   // Each draw gets three's own Neutral tone curve, as on the site, and pure
-  // white wherever there is no product, or the dark backdrop.
+  // white wherever there is no product.
   const addMat = quad(
     `vec4 s = texture2D(map, q);
     vec3 c = s.rgb;
@@ -551,15 +527,11 @@ export async function createStudio(width, height, { samples = 24, dark = false, 
       float n = 1.0 - 0.0576 / (p + 0.24 - 0.76);
       c = mix(vec3(n), c * n / p, 1.0 / (0.15 * (p - n) + 1.0));
     }
-    vec2 far = (q - vec2(0.5, 0.52 + shape.y)) * vec2(min(shape.x, 1.4), 1.0);
-    float glow = exp(-dot(far, far) * 5.0);
-    vec3 back = mix(vec3(1.0), mix(vec3(0.0016, 0.002, 0.0042), vec3(0.012, 0.0155, 0.031), glow), dark);
-    gl_FragColor = vec4(mix(back, c, s.a * k) * w, 1.0);`,
+    gl_FragColor = vec4(mix(vec3(1.0), c, s.a * k) * w, 1.0);`,
     { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor },
   );
   const showMat = quad(
-    // The dark backdrop gets a very fine grain, or its soft glow would show steps.
-    "vec3 c = clamp(texture2D(map, q).rgb / w, 0.0, 1.0); float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5; gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)) + dark * n * 0.012, 1.0);",
+    "vec3 c = clamp(texture2D(map, q).rgb / w, 0.0, 1.0); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)), 1.0);",
     { blending: THREE.NoBlending },
   );
   const face = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), addMat);

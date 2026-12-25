@@ -5,15 +5,12 @@ import { MemoryRouter } from "react-router-dom";
 import Navbar from "../../../src/components/Navbar.jsx";
 import ProductsSection from "../../../src/components/ProductsSection.jsx";
 import WhatsAppFloat from "../../../src/components/WhatsAppFloat.jsx";
-import DarkHero from "./DarkHero.jsx";
+import { FirstFilm, ZoomFilm } from "./Films.jsx";
 import "./review.css";
 
 const OPTIONS = [
-  { key: "f", film: "/films/unroll", name: "Film: coil to logo" },
-  { key: "1", look: "/looks/wall-ends", name: "Tube pile" },
-  { key: "2", look: "/looks/made", name: "Being made" },
-  { key: "3", look: "/looks/installed", name: "Installed" },
-  { key: "4", look: "/looks/wall-along", name: "Copper wall" },
+  { key: "1", Film: FirstFilm, name: "First version" },
+  { key: "2", Film: ZoomFilm, name: "Zoomed in" },
 ];
 
 // eslint-disable-next-line react-refresh/only-export-components -- a page, not a module
@@ -32,7 +29,7 @@ const Review = () => {
     <>
       <Navbar />
       <div className="relative min-h-screen w-full overflow-x-clip">
-        <DarkHero key={run} film={chosen.film} look={chosen.look} />
+        <chosen.Film key={run} />
         <ProductsSection />
       </div>
       <WhatsAppFloat />
@@ -45,15 +42,13 @@ const Review = () => {
             onClick={() => show(o)}
             className={`h-[36px] min-w-[36px] rounded-full px-3 font-medium ${o === chosen ? "bg-white text-[#14204A]" : ""}`}
           >
-            {o.key.toUpperCase()}
-            {o === chosen && <span className="max-lg:hidden"> · {o.name}</span>}
+            {o.key}
+            <span> · {o.name}</span>
           </button>
         ))}
-        {chosen.film && (
-          <button type="button" onClick={() => show(chosen)} className="h-[36px] rounded-full px-3 font-medium">
-            Replay
-          </button>
-        )}
+        <button type="button" onClick={() => show(chosen)} className="h-[36px] rounded-full px-3 font-medium">
+          Replay
+        </button>
       </div>
     </>
   );
