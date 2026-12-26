@@ -1,8 +1,8 @@
 /**
  * Standards comparison FAQs, shown on the page and used for its FAQPage schema
  * (seo/faqSources.js). Facts match the IS 10773 and standards blog posts and
- * the product and industry pages. Only faq-7 names an edition year (from the BIS
- * record for IS 10773:2025), so it is the one to update at the next revision.
+ * the product and industry pages. No edition years, so nothing here goes stale
+ * when a standard is revised.
  */
 export const FAQ_DATA = [
   {
@@ -40,11 +40,5 @@ export const FAQ_DATA = [
     question: "Which copper tube standard should I specify for an Indian project?",
     answer:
       "Match the standard to the job: IS 10773 with the ISI mark for AC and refrigeration, BS EN 13348 for medical gas, and EN 1057 for plumbing, water and gas. If the drawings quote a foreign standard such as ASTM B280 or EN 12735 for an AC line, ask for tube that meets it and also carries a BIS licence to IS 10773.",
-  },
-  {
-    id: "faq-7",
-    question: "Which edition of IS 10773 is current?",
-    answer:
-      "IS 10773:2025, the second revision. It replaces IS 10773:1995, which BIS lists as withdrawn. The new edition adds inner groove tubes, hard drawn supply, new copper grade names and its own tolerance tables. Quote IS 10773:2025 in new specifications.",
   },
 ];
