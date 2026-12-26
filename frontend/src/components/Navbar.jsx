@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
-// 144px tall copy of logoVideo.mp4: three times the size it is shown at.
-import logoMain from "../assets/logoVideoSmall.mp4";
+import MovingLogo from "./MovingLogo";
 import EnquiryModal from "./EnquiryModal";
 
 const NAV_LINKS = [
@@ -116,9 +115,7 @@ const Navbar = () => {
       <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center px-5 md:px-10 min-[1440px]:px-[120px]">
         {/* Logo */}
         <NavLink to="/" onClick={closeMenu} aria-label="Parasmani home" className="flex shrink-0 items-center">
-          <video autoPlay muted loop playsInline aria-hidden="true" className="h-[48px] w-auto object-contain">
-            <source src={logoMain} type="video/mp4" />
-          </video>
+          <MovingLogo />
         </NavLink>
 
         {/* Desktop Menu */}

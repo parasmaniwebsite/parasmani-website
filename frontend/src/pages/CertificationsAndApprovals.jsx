@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { jsPDF } from "jspdf";
 
 import approvalDownload from "../assets/about/approval NIDJ.webp";
 
@@ -104,7 +103,9 @@ const CertificatesAndApprovals = () => {
     img.src = imgUrl;
     img.crossOrigin = "anonymous"; 
 
-    img.onload = () => {
+    img.onload = async () => {
+      // Large, and only needed by visitors who save the PDF.
+      const { jsPDF } = await import("jspdf");
       const canvas = document.createElement("canvas");
       canvas.width = img.width;
       canvas.height = img.height;

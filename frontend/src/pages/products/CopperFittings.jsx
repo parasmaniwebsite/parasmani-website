@@ -112,6 +112,7 @@ const CopperFittings = () => {
             <div className="relative w-full max-w-[520px] sm:max-w-[650px] lg:max-w-[800px] flex items-center justify-center lg:justify-end ml-auto">
               <img
                 src={heroImg}
+                fetchPriority="high"
                 alt="Polished Premium Wrought Copper Fittings Array"
                 className="w-full max-h-[300px] sm:max-h-[350px] lg:max-h-[480px] object-contain lg:object-right transition-transform duration-500 hover:scale-[1.02]"
               />
@@ -159,6 +160,7 @@ const CopperFittings = () => {
           <div className="bg-white rounded-2xl max-w-4xl mx-auto overflow-hidden mb-6 border border-gray-100 flex items-center justify-center relative h-[160px] sm:h-[220px] md:h-[280px] shadow-sm">
             <img
               src={packingSteps[activeStep].bigImage}
+              loading="lazy"
               alt={packingSteps[activeStep].label}
               className="w-full h-full object-cover transition-all duration-300"
             />
@@ -263,6 +265,7 @@ const CopperFittings = () => {
                 <div className="bg-[#FAF5F0] h-[270px] w-full flex items-center justify-center pt-36 overflow-hidden select-none">
                   <img
                     src={item.image}
+                    loading="lazy"
                     alt={item.alt}
                     className="max-h-[280%] max-w-full object-contain"
                   />
@@ -442,6 +445,7 @@ const CopperFittings = () => {
           <div className="block lg:hidden w-screen -mx-6 mt-8 select-none pointer-events-none overflow-hidden">
             <img
               src={bottomImg}
+              loading="lazy"
               alt="Hands in blue protective gloves presenting a clean laser-etched straight copper line tube"
               className="w-full h-auto min-h-[220px] object-cover object-center"
             />
@@ -455,6 +459,7 @@ const CopperFittings = () => {
         <div className="hidden lg:flex absolute bottom-0 right-0 lg:w-[45%] h-full justify-end items-end select-none pointer-events-none z-0">
           <img
             src={bottomImg}
+            loading="lazy"
             alt="Hands in blue protective gloves presenting a clean laser-etched straight copper line tube"
             className="h-full w-auto max-w-[640px] xl:max-w-[720px] object-contain object-bottom object-right"
           />

@@ -83,6 +83,8 @@ The one deliberate exception is the PDF export template in `pages/WeightCalculat
 
 Images in `src/assets` are WebP, at most 1920px wide (certificates kept at higher quality so their text stays sharp). The originals were PNG/JPEG of up to 8 MB each; they are still in git history. When adding a PNG or JPEG, run `node scripts/optimize-images.mjs` (dry run) and then `--write`: it converts new files, rewrites their imports and deletes the originals. It keeps a file as-is when the WebP would be larger (two small brand logos are PNG for that reason).
 
+Never put a `<video>` on a page without a picture under it: phones hold videos back (iPhones always do in Low Power Mode) and draw a play button over them. The menu logo is a moving WebP for this reason (`MovingLogo.jsx`), and `HeroFilm.jsx` and `DeferredVideo.jsx` keep their video clear until it is really running. To remake the menu logo from `logoVideo.mp4`, first lift the near-white background to pure white, or a grey box shows around it.
+
 ## Admin-editable content
 
 The packaging steps (straight tube, pancake coil, fittings) and the six certificate cards are edited from Admin → Site Content. Their built-in text and images live in `src/content/siteContentDefaults.js`; the backend (`/api/content`) stores only the admin's overrides plus a dated change history, and `useSiteContent` merges them. Item counts are fixed and must match `SECTIONS` in `backend/src/controllers/siteContentController.js`. If the API is down the pages show the built-in content.

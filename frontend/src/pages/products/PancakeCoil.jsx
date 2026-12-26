@@ -101,6 +101,7 @@ const PancakeCoil = () => {
                         <div className="relative w-full max-w-[520px] sm:max-w-[650px] lg:max-w-[800px] flex items-center justify-center lg:justify-end ml-auto">
                             <img
                                 src={heroImg}
+                                fetchPriority="high"
                                 alt="Polished pristine copper coils"
                                 className="w-full max-h-[300px] sm:max-h-[350px] lg:max-h-[480px] object-contain lg:object-right transition-transform duration-500 hover:scale-[1.02]"
                             />
@@ -141,6 +142,7 @@ const PancakeCoil = () => {
                         <img
                             key={activeStep}
                             src={packingSteps[activeStep].bigImage}
+                            loading="lazy"
                             alt={packingSteps[activeStep].label}
                             className="w-full h-full object-cover object-center transition-all duration-300 animate-[fadeIn_0.2s_ease-out]"
                         />
@@ -252,6 +254,7 @@ const PancakeCoil = () => {
                                 <div className="bg-[#FAF5F0] h-[270px] w-full flex items-center justify-center pt-36 overflow-hidden select-none">
                                     <img
                                         src={item.image}
+                                        loading="lazy"
                                         alt={item.alt}
                                         className="max-h-[280%] max-w-full object-contain"
                                     />
@@ -430,6 +433,7 @@ const PancakeCoil = () => {
                     <div className="block lg:hidden w-full mt-8 select-none pointer-events-none">
                         <img
                             src={bottomImg}
+                            loading="lazy"
                             alt="Hands in blue protective gloves presenting a clean laser-etched straight copper line tube"
                             className="w-full max-w-[400px] ml-auto -mr-6 md:-mr-12 lg:mr-0 h-auto object-contain translate-x-[30%]"
                         />
@@ -443,6 +447,7 @@ const PancakeCoil = () => {
                 <div className="hidden lg:flex absolute bottom-0 right-0 lg:w-[45%] h-full justify-end items-end select-none pointer-events-none z-0">
                     <img
                         src={bottomImg}
+                        loading="lazy"
                         alt="Hands in blue protective gloves presenting a clean laser-etched straight copper line tube"
                         className="h-full  w-auto max-w-[640px] xl:max-w-[720px] object-contain object-bottom object-right translate-x-[30%]"
                     />

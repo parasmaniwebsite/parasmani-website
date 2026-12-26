@@ -101,6 +101,26 @@ const fixAssetUrls = (route, html) => {
   });
 };
 
+/* Preload tags for the page's own code and the files that code imports, so the
+   browser fetches them alongside the main script instead of after it. */
+let manifest;
+let pageFor;
+
+const preloadTags = (route) => {
+  const { file } = pageFor(route);
+  if (!manifest[file]) fail(`${route}: ${file} is not in the build manifest; check src/pages.jsx`);
+  const files = new Set();
+  const add = (key) => {
+    const chunk = manifest[key];
+    // The entry is already a <script> on every page.
+    if (chunk.isEntry || files.has(chunk.file)) return;
+    files.add(chunk.file);
+    (chunk.imports ?? []).forEach(add);
+  };
+  add(file);
+  return [...files].map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`);
+};
+
 /* Builds one page from the template. The template's own <title> and its
    data-default description are replaced, since every page brings its own. */
 const buildPage = (route, template, rendered, data) => {
@@ -112,7 +132,7 @@ const buildPage = (route, template, rendered, data) => {
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, markPrerendered(title))
     .replace(/<meta\s+data-default\s+name="description"[\s\S]*?\/>\s*/, "")
-    .replace("</head>", `${rest.map(markPrerendered).join("\n    ")}\n  </head>`)
+    .replace("</head>", `${[...preloadTags(route), ...rest.map(markPrerendered)].join("\n    ")}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 
   if (data) {
@@ -152,7 +172,13 @@ const fetchBlogs = async () => {
 const main = async () => {
   const template = loadTemplate();
   if (!fs.existsSync(SSR_ENTRY)) fail("dist-ssr/entry-server.js missing; run the SSR build first");
-  const { render, pageMeta } = await import(pathToFileURL(SSR_ENTRY).href);
+  const ssr = await import(pathToFileURL(SSR_ENTRY).href);
+  const { render, pageMeta } = ssr;
+  await ssr.preloadAllPages();
+  pageFor = ssr.pageFor;
+  const manifestDir = path.join(DIST, ".vite");
+  manifest = JSON.parse(fs.readFileSync(path.join(manifestDir, "manifest.json"), "utf8"));
+  fs.rmSync(manifestDir, { recursive: true });
 
   // Untouched shell first, before index.html is overwritten with the homepage.
   fs.writeFileSync(path.join(DIST, "app-shell.html"), template, "utf8");

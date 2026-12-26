@@ -13,6 +13,8 @@ import ISI from "../../assets/about/qualityAssurance/ISI.webp";
 
 // Provided Asset Imports
 import heroImg from "../../assets/products/sct/sct-hero-image.webp";
+import heroImg800 from "../../assets/products/sct/sct-hero-image-800.webp";
+import heroImg1200 from "../../assets/products/sct/sct-hero-image-1200.webp";
 import chooseRightForm1 from "../../assets/products/sct/chooseRightForm.webp";
 import chooseRightForm2 from "../../assets/products/sct/chooseRightForm2.webp";
 import chooseRightForm3 from "../../assets/products/sct/chooseRightForm3.webp";
@@ -146,6 +148,11 @@ const StraightCopperTube = () => {
                     <div className="relative lg:absolute right-0 w-full lg:w-1/2 h-auto lg:h-full mt-8 lg:mt-0 translate-x-1/6  md:translate-x-1/3 lg:col-span-6  -mx-6 md:-mx-12 lg:mx-0 flex items-center justify-end select-none">
                         <img
                             src={heroImg}
+                            srcSet={`${heroImg800} 800w, ${heroImg1200} 1200w, ${heroImg} 1920w`}
+                            sizes="(min-width: 1024px) 50vw, 100vw"
+                            width={1920}
+                            height={1360}
+                            fetchPriority="high"
                             alt="Polished pristine straight copper industrial pipelines"
                             className="w-full h-auto lg:h-full max-h-[420px] sm:max-h-[500px] lg:max-h-none object-contain object-right"
                         />
@@ -232,6 +239,7 @@ const StraightCopperTube = () => {
                         <div className="w-full max-w-[540px] aspect-[4/3] lg:aspect-square overflow-hidden rounded-3xl">
                             <img
                                 src={contentMap[selectedForm].image}
+                                loading="lazy"
                                 alt={`${contentMap[selectedForm].title} copper pipe`}
                                 className="w-full h-full object-cover transition-all duration-300"
                             />
@@ -259,6 +267,7 @@ const StraightCopperTube = () => {
                     <div className="bg-[#FAF4ED] rounded-3xl max-w-4xl mx-auto overflow-hidden mb-6 border border-gray-100 aspect-[2.2/1] md:aspect-[3.2/1] w-full flex items-center justify-center">
                         <img
                             src={packingSteps[activeStep].bigImage}
+                            loading="lazy"
                             alt={packingSteps[activeStep].label}
                             className="w-full h-full object-cover transition-all duration-300"
                         />
@@ -359,6 +368,7 @@ const StraightCopperTube = () => {
                                 <div className="bg-[#FAF5F0] h-[270px] w-full flex items-center justify-center pt-36 overflow-hidden select-none">
                                     <img
                                         src={item.image}
+                                        loading="lazy"
                                         alt={item.alt}
                                         className="max-h-[280%] max-w-full object-contain"
                                     />
@@ -505,6 +515,7 @@ const StraightCopperTube = () => {
                     <div className="block translate-x-2 lg:hidden w-screen -mx-6 mt-8 select-none pointer-events-none overflow-hidden">
                         <img
                             src={getStartedImg}
+                            loading="lazy"
                             alt="Hands presenting a clean straight copper line tube"
                             className="w-full h-auto min-h-[220px] translate-y-2  object-cover object-center"
                         />
@@ -514,6 +525,7 @@ const StraightCopperTube = () => {
                 <div className="hidden lg:flex absolute bottom-0 right-0 lg:w-[45%] h-full justify-end items-end select-none pointer-events-none z-0">
                     <img
                         src={getStartedImg}
+                        loading="lazy"
                         alt="Hands presenting a clean straight copper line tube"
                         className="h-full w-auto translate-y-2 max-w-[640px] xl:max-w-[720px] object-contain object-bottom object-right"
                     />

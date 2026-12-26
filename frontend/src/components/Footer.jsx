@@ -4,7 +4,7 @@ import { LuMapPin, LuMail } from "react-icons/lu";
 import { FiPhone } from "react-icons/fi";
 import logoWhite from "../assets/footer/logo_white.webp";
 import certIcons from "../assets/footer/certIcons.webp";
-import footerArt from "../assets/footer/footer_piping_art.webp";
+import footerArt from "../assets/footer/footer_piping_art-560.webp";
 
 import { FaFacebook } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa";
@@ -74,6 +74,9 @@ const Footer = () => {
           <div className="xl:col-span-3 flex flex-col gap-6 max-w-[350px]">
             <img
               src={logoWhite}
+              width={1818}
+              height={636}
+              loading="lazy"
               alt="PARASMANI Logo"
               className="h-auto w-[230px] object-contain"
             />
@@ -83,6 +86,9 @@ const Footer = () => {
             <div className="pt-2">
               <img
                 src={certIcons}
+                width={1125}
+                height={207}
+                loading="lazy"
                 alt="Certifications (ISI, ISO, Made in India)"
                 className="h-[44px] w-auto object-contain"
               />
@@ -182,6 +188,9 @@ const Footer = () => {
           <div className="xl:col-span-3 flex justify-center xl:justify-end pt-2">
             <img
               src={footerArt}
+              width={560}
+              height={380}
+              loading="lazy"
               alt="Engineering Technical Blueprint Artwork"
               className="w-full max-w-[280px] h-auto object-contain"
             />
