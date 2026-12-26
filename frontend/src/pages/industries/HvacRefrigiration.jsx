@@ -138,9 +138,9 @@ const HvacRefrigiration = () => {
                                 <span className="text-[14px] font-medium tracking-[0.01em] text-[#5C5C5C] uppercase block mb-1 transition-colors duration-200 group-hover:text-[#C68344]">
                                     Thermal Conductivity
                                 </span>
-                                <span className="text-[24px] font-normal leading-none  transition-colors duration-200 text-[#9A5B2B] font-obviously">
+                                <span className="text-[24px] font-normal leading-none  transition-colors duration-200 text-[#B65233] font-obviously">
                                     391{" "}
-                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#9A5B2B] font-albert">
+                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#B65233] font-albert">
                                         W/mk
                                     </span>
                                 </span>
@@ -150,9 +150,9 @@ const HvacRefrigiration = () => {
                                 <span className="text-[14px] font-medium tracking-[0.01em] text-[#5C5C5C] uppercase block mb-1 transition-colors duration-200 group-hover:text-[#C68344]">
                                     Copper Purity
                                 </span>
-                                <span className="text-[24px] font-normal leading-none  transition-colors duration-200 text-[#9A5B2B] font-obviously">
+                                <span className="text-[24px] font-normal leading-none  transition-colors duration-200 text-[#B65233] font-obviously">
                                     99.90{" "}
-                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#9A5B2B] font-albert">
+                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#B65233] font-albert">
                                         %
                                     </span>
                                 </span>
@@ -162,9 +162,9 @@ const HvacRefrigiration = () => {
                                 <span className="text-[14px] font-medium tracking-[0.01em] text-[#5C5C5C] uppercase block mb-1 transition-colors duration-200 group-hover:text-[#C68344]">
                                     Service Life
                                 </span>
-                                <span className="text-[24px] font-normal leading-none  transition-colors duration-200 text-[#9A5B2B] font-obviously">
+                                <span className="text-[24px] font-normal leading-none  transition-colors duration-200 text-[#B65233] font-obviously">
                                     50+{" "}
-                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#9A5B2B] font-albert">
+                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#B65233] font-albert">
                                         yrs
                                     </span>
                                 </span>
@@ -174,9 +174,9 @@ const HvacRefrigiration = () => {
                                 <span className="text-[14px] font-medium tracking-[0.01em] text-[#5C5C5C] uppercase block mb-1 transition-colors duration-200 group-hover:text-[#C68344]">
                                     Gas Permeability
                                 </span>
-                                <span className="text-[24px] font-normal leading-none text-[#535353] transition-colors duration-200 text-[#9A5B2B] font-obviously">
+                                <span className="text-[24px] font-normal leading-none text-[#535353] transition-colors duration-200 text-[#B65233] font-obviously">
                                     0{" "}
-                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#9A5B2B] font-albert">
+                                    <span className="text-[20px] font-normal ml-0.5 transition-colors duration-200 text-[#B65233] font-albert">
                                         %
                                     </span>
                                 </span>
@@ -193,10 +193,10 @@ const HvacRefrigiration = () => {
                             {/* Bar 1: Copper */}
                             <div className="group space-y-2 cursor-pointer">
                                 <div className="flex justify-between items-end text-sm font-albert">
-                                    <span className="font-medium  transition-colors duration-200 text-[#9A5B2B]">
+                                    <span className="font-medium  transition-colors duration-200 text-[#B65233]">
                                         Copper
                                     </span>
-                                    <span className=" font-medium transition-colors duration-200 text-[#9A5B2B]">
+                                    <span className=" font-medium transition-colors duration-200 text-[#B65233]">
                                         391 W/mK
                                     </span>
                                 </div>
@@ -551,7 +551,7 @@ const HvacRefrigiration = () => {
                         </button>
                         <button
                             onClick={() => navigate("/copper-estimator")}
-                            className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#A5642D] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#8F5424] sm:w-[222px]"
+                            className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#B65233] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#9C4529] sm:w-[222px]"
                         >
                             Estimate Copper
                         </button>

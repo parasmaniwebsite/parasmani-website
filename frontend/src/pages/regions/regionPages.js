@@ -548,7 +548,7 @@ export const REGION_PAGES = [
     glance: [
       MANUFACTURER,
       PRODUCTS,
-      ["Standards", "ASTM B280, ASTM B68, ASTM B819, EN 1057, EN 12735, EN 13348, JIS H 3300"],
+      ["Standards", "ASTM B280, ASTM B68, EN 1057, EN 12735, EN 13348, JIS H 3300"],
       ["Quality", "ISO 9001, ISO 14001 and ISO 45001 certified plant, mill test certificate with every batch"],
       ["Factory", "GIDC Umbergaon, Gujarat, India, close to Nhava Sheva (JNPT) and Hazira ports"],
       ["Export enquiries", "Middle East, Africa, UK and Europe, North America and Asia"],
@@ -589,7 +589,7 @@ export const REGION_PAGES = [
       { name: "GCC and Middle East", cities: ["United Arab Emirates", "Saudi Arabia", "Qatar", "Oman", "Kuwait", "Bahrain", "Jordan", "Iraq"], note: "ASTM B280, EN 1057, EN 13348" },
       { name: "Africa", cities: ["Kenya", "Tanzania", "Uganda", "Nigeria", "Ghana", "South Africa", "Egypt", "Ethiopia"], note: "EN 1057, ASTM B280" },
       { name: "UK and Europe", cities: ["United Kingdom", "Ireland", "Germany", "Netherlands", "Italy"], note: "EN 1057, EN 12735, EN 13348" },
-      { name: "North America", cities: ["United States", "Canada", "Mexico"], note: "ASTM B280, ASTM B68, ASTM B819" },
+      { name: "North America", cities: ["United States", "Canada", "Mexico"], note: "ASTM B280, ASTM B68" },
       { name: "South Asia", cities: ["Sri Lanka", "Bangladesh", "Nepal", "Bhutan", "Maldives"], note: "ASTM B280, JIS H 3300" },
       { name: "Southeast Asia", cities: ["Singapore", "Malaysia", "Vietnam", "Thailand", "Indonesia"], note: "JIS H 3300, ASTM B280" },
     ],
@@ -610,7 +610,7 @@ export const REGION_PAGES = [
         id: "ex-faq-2",
         question: "Which standards can your copper tubes be made to?",
         answer:
-          "Straight tubes are made to ASTM B280, ASTM B68, ASTM B819, EN 1057, EN 12735, EN 13348, JIS H 3300 and IS 10773. Tell us the standard your project specifies when you enquire.",
+          "Straight tubes are made to ASTM B280, ASTM B68, EN 1057, EN 12735, EN 13348, JIS H 3300 and IS 10773. Tell us the standard your project specifies when you enquire.",
       },
       {
         id: "ex-faq-3",

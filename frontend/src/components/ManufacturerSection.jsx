@@ -8,7 +8,7 @@ import SupplyMap from "./supplyMap/SupplyMap";
  * Google and AI tools plain text for "copper tube manufacturer in India".
  * Header styling follows the site's FAQ and section headers.
  */
-const LINK = "text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]";
+const LINK = "text-[#B65233] underline underline-offset-2 hover:text-[#19234D]";
 
 export default function ManufacturerSection() {
   return (

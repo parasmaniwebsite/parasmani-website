@@ -375,7 +375,7 @@ const DownloadPage = () => {
                                                 Need a printed copy for your project documentation?
                                             </p>
                                         </div>
-                                        <button onClick={() => setEnquiryOpen(true)} className="b2 w-full sm:w-auto bg-[#A5642D] text-white px-5 py-2.5 sm:py-2 rounded-full font-medium hover:bg-[#8F5424] transition-colors whitespace-nowrap cursor-pointer shadow-sm shadow-[#C67D55]/10">
+                                        <button onClick={() => setEnquiryOpen(true)} className="b2 w-full sm:w-auto bg-[#B65233] text-white px-5 py-2.5 sm:py-2 rounded-full font-medium hover:bg-[#9C4529] transition-colors whitespace-nowrap cursor-pointer shadow-sm shadow-[#C67D55]/10">
                                             Request Hard Copy of Submittal
                                         </button>
                                     </div>

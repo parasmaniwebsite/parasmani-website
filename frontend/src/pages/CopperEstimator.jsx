@@ -246,7 +246,7 @@ const SysCard = ({ opt, selected, onClick }) => (
         <div className="mb-1.5 font-obviously-demo text-[0.88rem] tracking-[-0.01em] text-[#19234D]">{opt.name}</div>
         <div className="font-albert text-[0.74rem] font-light leading-[1.6] text-[#272727]/75">{opt.desc}</div>
         {selected && (
-            <div className="absolute right-3.5 top-3.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#A5642D] text-[0.65rem] font-bold text-white">
+            <div className="absolute right-3.5 top-3.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#B65233] text-[0.65rem] font-bold text-white">
                 ✓
             </div>
         )}
@@ -270,7 +270,7 @@ const TypeGroup = ({ type, title, form, setField, sel, setSel }) => (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="flex flex-col gap-2">
                 <label className={labelCls}>
-                    Number of {capType(type)} Units <span className="text-[#9A5B2B]">*</span>
+                    Number of {capType(type)} Units <span className="text-[#B65233]">*</span>
                 </label>
                 <input
                     type="number"
@@ -335,7 +335,7 @@ const ResultCard = ({ full, result }) => (
                 <span className="font-obviously-demo text-[3.5rem] leading-none tracking-[-0.04em] text-[#19234D]">
                     {result ? inr(result.meters) : "—"}
                 </span>
-                <span className="font-albert text-[0.82rem] font-medium uppercase tracking-[0.14em] text-[#9A5B2B]">metres</span>
+                <span className="font-albert text-[0.82rem] font-medium uppercase tracking-[0.14em] text-[#B65233]">metres</span>
             </div>
             <p className="mb-5 font-albert text-[0.72rem] tracking-[0.04em] text-[#272727]/75">
                 {full
@@ -388,7 +388,7 @@ const ResultCard = ({ full, result }) => (
 
             {full && (
                 <div className="mt-5 rounded-[10px] border border-[#C68345]/28 bg-[#C68345]/[0.06] px-4.5 py-3.5 font-albert text-[0.76rem] font-light leading-[1.7] text-[#272727]/75">
-                    <strong className="text-[#9A5B2B]">Approximate estimate only.</strong> Actual copper requirement depends on
+                    <strong className="text-[#B65233]">Approximate estimate only.</strong> Actual copper requirement depends on
                     site-specific pipe routing, outdoor unit placement, and contractor layout. This estimate is for early project
                     budgeting purposes only. For an exact BOQ, contact our team.
                 </div>
@@ -829,7 +829,7 @@ const CopperEstimator = () => {
     const btnSecondary =
         "inline-flex items-center gap-2 rounded-full border border-[#272727]/10 px-6 py-[13px] font-albert text-[0.78rem] font-medium text-[#272727]/75 transition-colors hover:border-[#272727]/18 hover:text-[#19234D]";
 
-    const secLabel = "font-albert text-[0.6rem] font-medium uppercase tracking-[0.22em] text-[#9A5B2B]";
+    const secLabel = "font-albert text-[0.6rem] font-medium uppercase tracking-[0.22em] text-[#B65233]";
     const secTitle = "font-obviously-demo text-[1.8rem] leading-[1.1] tracking-[-0.02em] text-[#19234D] md:text-[2.4rem]";
     const secBody = "mt-2.5 max-w-[560px] font-albert text-[0.9rem] font-light leading-[1.8] text-[#272727]/75";
 
@@ -890,9 +890,9 @@ const CopperEstimator = () => {
                             <div key={s.n} className="relative flex items-center gap-2.5 py-2.5 pr-6">
                                 <div
                                     className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border text-[0.65rem] font-semibold transition-all ${active
-                                        ? "border-[#C68345] bg-[#A5642D] text-white"
+                                        ? "border-[#C68345] bg-[#B65233] text-white"
                                         : done
-                                            ? "border-[#C68345]/28 bg-[#C68345]/[0.18] text-[#9A5B2B]"
+                                            ? "border-[#C68345]/28 bg-[#C68345]/[0.18] text-[#B65233]"
                                             : "border-[#272727]/15 bg-[#272727]/[0.06] text-[#272727]/75"
                                         }`}
                                 >
@@ -919,7 +919,7 @@ const CopperEstimator = () => {
                         <h2 className={`${secTitle} mt-4`}>
                             Tell us about
                             <br />
-                            <em className="not-italic text-[#9A5B2B]">the system.</em>
+                            <em className="not-italic text-[#B65233]">the system.</em>
                         </h2>
                         <p className={secBody}>
                             Two quick questions — the outdoor system type and the indoor unit types on this project.
@@ -962,7 +962,7 @@ const CopperEstimator = () => {
                         <h2 className={`${secTitle} mt-4`}>
                             Tell us about
                             <br />
-                            <em className="not-italic text-[#9A5B2B]">the project.</em>
+                            <em className="not-italic text-[#B65233]">the project.</em>
                         </h2>
                         <p className={secBody}>Fill in the details for each unit type. We'll calculate and combine the totals.</p>
 
@@ -993,7 +993,7 @@ const CopperEstimator = () => {
                                         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                             <div className="flex flex-col gap-2">
                                                 <label className={labelCls}>
-                                                    Total Project Capacity (HP) <span className="text-[#9A5B2B]">*</span>
+                                                    Total Project Capacity (HP) <span className="text-[#B65233]">*</span>
                                                 </label>
                                                 <input
                                                     type="number"
@@ -1008,7 +1008,7 @@ const CopperEstimator = () => {
                                             </div>
                                             <div className="flex flex-col gap-2">
                                                 <label className={labelCls}>
-                                                    Number of Floors Served <span className="text-[#9A5B2B]">*</span>
+                                                    Number of Floors Served <span className="text-[#B65233]">*</span>
                                                 </label>
                                                 <input
                                                     type="number"
@@ -1023,7 +1023,7 @@ const CopperEstimator = () => {
                                         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                                             <div className="flex flex-col gap-2">
                                                 <label className={labelCls}>
-                                                    Total Indoor Units <span className="text-[#9A5B2B]">*</span>
+                                                    Total Indoor Units <span className="text-[#B65233]">*</span>
                                                 </label>
                                                 <input
                                                     type="number"
@@ -1038,7 +1038,7 @@ const CopperEstimator = () => {
                                             </div>
                                             <div className="flex flex-col gap-2">
                                                 <label className={labelCls}>
-                                                    Number of Floors Served <span className="text-[#9A5B2B]">*</span>
+                                                    Number of Floors Served <span className="text-[#B65233]">*</span>
                                                 </label>
                                                 <input
                                                     type="number"
@@ -1122,7 +1122,7 @@ const CopperEstimator = () => {
                         <h2 className={`${secTitle} mt-4`}>
                             Your Copper
                             <br />
-                            <em className="not-italic text-[#9A5B2B]">Estimate.</em>
+                            <em className="not-italic text-[#B65233]">Estimate.</em>
                         </h2>
                         <p className={secBody}>
                             Here's your approximate copper tube requirement based on typical installation parameters.
@@ -1156,7 +1156,7 @@ const CopperEstimator = () => {
                                         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                             <div className="flex flex-col gap-2">
                                                 <label className={labelCls}>
-                                                    Your Name <span className="text-[#9A5B2B]">*</span>
+                                                    Your Name <span className="text-[#B65233]">*</span>
                                                 </label>
                                                 <input
                                                     type="text"
@@ -1183,7 +1183,7 @@ const CopperEstimator = () => {
                                             </div>
                                             <div className="flex flex-col gap-2">
                                                 <label className={labelCls}>
-                                                    Phone Number <span className="text-[#9A5B2B]">*</span>
+                                                    Phone Number <span className="text-[#B65233]">*</span>
                                                 </label>
                                                 <input
                                                     type="tel"

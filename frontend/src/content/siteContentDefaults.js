@@ -24,8 +24,6 @@ import packagingFittings_packagingBigImg3 from "../assets/products/copperFitting
 import packagingFittings_packagingImg1 from "../assets/products/copperFitting/packagingImg1.svg";
 import packagingFittings_packagingImg2 from "../assets/products/copperFitting/packagingImg2.svg";
 import packagingFittings_packagingImg3 from "../assets/products/copperFitting/packagingImg3.svg";
-import certificates_isoCertificate1 from "../assets/certifications/isoCertificate1.webp";
-import certificates_isoCertificate2 from "../assets/certifications/isoCertificate2.webp";
 
 const SITE_CONTENT_DEFAULTS = {
   "packaging-sct": [
@@ -108,7 +106,8 @@ const SITE_CONTENT_DEFAULTS = {
       type: "ISO Certificate",
       title: "ISO 9001:2015 (NABCB accredited)",
       issuer: "Certificate of Registration",
-      imgUrl: certificates_isoCertificate1,
+      imgUrl:
+        "https://ik.imagekit.io/parasmani/site-content/1796756662590-ISO-9001-2015-NABCB_hjqqvpAsT.webp",
       isAvailable: true,
     },
     {
@@ -116,10 +115,11 @@ const SITE_CONTENT_DEFAULTS = {
       type: "ISO Certificate",
       title: "ISO 9001:2015 (UKAS accredited)",
       issuer: "Certificate of Registration",
-      imgUrl: certificates_isoCertificate2,
+      imgUrl:
+        "https://ik.imagekit.io/parasmani/site-content/1796756664714-ISO-9001-2015-UKAS_fOKQjDK0G.webp",
       isAvailable: true,
     },
-    // Slots 3 and 4 match what admin has uploaded (Admin → Site Content), so
+    // All four images match what admin has uploaded (Admin → Site Content), so
     // the prerendered page and the no-API fallback show them too. Images are
     // the admin uploads on ImageKit. (Slot 3 was the BIS letter, in the old
     // company's name; the licence is its own card below the grid instead.)

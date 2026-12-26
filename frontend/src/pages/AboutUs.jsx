@@ -227,7 +227,7 @@ const AboutUs = () => {
                   <th className="bg-[#E8E9ED] px-6 md:px-8 py-[22px] font-normal min-w-[200px] w-[35%] rounded-tl-[20px]">
                     Factor
                   </th>
-                  <th className="bg-[#A5642D] text-white px-6 md:px-8 py-[22px] font-normal min-w-[240px] w-[32%]">
+                  <th className="bg-[#B65233] text-white px-6 md:px-8 py-[22px] font-normal min-w-[240px] w-[32%]">
                     Parasmani India
                   </th>
                   <th className="bg-[#E8E9ED] px-6 md:px-8 py-[22px] font-normal min-w-[240px] w-[33%] rounded-tr-[20px]">
@@ -240,8 +240,8 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#454545] font-medium">
                     Production planning
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
-                    10-15 Days Ideal Lead time
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
+                    7 to 10 days for standard sizes, 15 working days for custom
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666]">
                     6–10 weeks lead time
@@ -252,7 +252,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Pricing basis
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     <div className="flex items-center gap-2">
                       <span>BME or LME</span>
                     </div>
@@ -271,7 +271,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Import duty / GST
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     No Import Duty, only GST as applicable
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666]">
@@ -283,7 +283,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Currency risk
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     None – INR
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666]">
@@ -295,7 +295,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Port / logistics delays
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     Zero
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666]">
@@ -307,7 +307,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Quality documentation
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     Full MTC provided
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666]">Varies</td>
@@ -317,7 +317,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium">
                     Cathode-grade input
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     Guaranteed
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666]">
@@ -329,7 +329,7 @@ const AboutUs = () => {
                   <td className="px-6 md:px-8 py-5 text-[#272727] font-medium rounded-bl-[20px]">
                     Site visits / audits
                   </td>
-                  <td className="px-6 md:px-8 py-5 text-[#9A5B2B] font-medium">
+                  <td className="px-6 md:px-8 py-5 text-[#B65233] font-medium">
                     Open – always welcome
                   </td>
                   <td className="px-6 md:px-8 py-5 text-[#666666] rounded-br-[20px]">

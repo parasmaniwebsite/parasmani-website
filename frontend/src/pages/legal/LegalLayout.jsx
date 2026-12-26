@@ -188,7 +188,7 @@ const LegalLayout = ({
               {sections.map((s, i) => (
                 <section key={s.id} id={s.id} className="scroll-mt-28">
                   <div className="mb-4 flex items-baseline gap-3">
-                    <span className="font-albert text-[13px] font-light tabular-nums text-[#9A5B2B]">
+                    <span className="font-albert text-[13px] font-light tabular-nums text-[#B65233]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h2 className="h2 tracking-tight text-[#18234D]">

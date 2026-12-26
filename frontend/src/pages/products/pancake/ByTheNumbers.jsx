@@ -103,7 +103,7 @@ export default function SpecificationsSection() {
                                 </button>
                             ) : (
                                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
-                                    <span className="text-md text-[#9A5B2B] font-normal block mb-1.5 text-[13.5px] sm:text-[15px] font-albert">
+                                    <span className="text-md text-[#B65233] font-normal block mb-1.5 text-[13.5px] sm:text-[15px] font-albert">
                                         OD: 4.76 mm - 22.23 mm
                                     </span>
                                     <p className="text-[12.5px] sm:text-[14px] text-[#454545] font-normal leading-relaxed">
@@ -126,7 +126,7 @@ export default function SpecificationsSection() {
                             ) : (
                                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                                     <div className="flex justify-between items-center mb-1.5">
-                                        <span className="text-md text-[#9A5B2B] font-normal text-[13.5px] sm:text-[15px]">
+                                        <span className="text-md text-[#B65233] font-normal text-[13.5px] sm:text-[15px]">
                                             {limits.wall.min.toFixed(2)} mm to {limits.wall.max.toFixed(2)} mm
                                         </span>
                                         <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -151,7 +151,7 @@ export default function SpecificationsSection() {
                             ) : (
                                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                                     <div className="flex justify-between items-center mb-1.5">
-                                        <span className="text-md text-[#9A5B2B] font-normal text-[13.5px] sm:text-[15px]">
+                                        <span className="text-md text-[#B65233] font-normal text-[13.5px] sm:text-[15px]">
                                             {specDetails.length.label}
                                         </span>
                                         <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -176,7 +176,7 @@ export default function SpecificationsSection() {
                             ) : (
                                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                                     <div className="flex justify-between items-center mb-1.5">
-                                        <span className="text-md text-[#9A5B2B] font-normal text-[13.5px] sm:text-[15px]">
+                                        <span className="text-md text-[#B65233] font-normal text-[13.5px] sm:text-[15px]">
                                             {specDetails.temper.label}
                                         </span>
                                         <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -190,7 +190,7 @@ export default function SpecificationsSection() {
 
                         <p className="text-[12.5px] sm:text-[14px] text-[#676767] font-normal leading-relaxed pt-2">
                             Compare sizes, wall thickness and weight in the{" "}
-                            <Link to="/copper-tube-size-chart" className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]">
+                            <Link to="/copper-tube-size-chart" className="text-[#B65233] underline underline-offset-2 hover:text-[#19234D]">
                                 copper tube size chart
                             </Link>
                             .
@@ -340,7 +340,7 @@ export default function SpecificationsSection() {
                                                 transform: 'translateX(-50%)'
                                             }}
                                         >
-                                            <div className="bg-[#A5642D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                                            <div className="bg-[#B65233] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
                                                 {odValue.toFixed(2)} mm
                                                 {/* Arrow Pin */}
                                                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
@@ -387,7 +387,7 @@ export default function SpecificationsSection() {
                                                 key={idx}
                                                 onClick={() => setOdIndex(idx)}
                                                 style={{ left: `${pct}%`, transform: `translateX(-${pct}%)` }}
-                                                className={`absolute top-0 transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${odIndex === idx ? 'text-[#9A5B2B] font-bold' : 'text-[#666666] font-normal'
+                                                className={`absolute top-0 transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${odIndex === idx ? 'text-[#B65233] font-bold' : 'text-[#666666] font-normal'
                                                     }`}
                                             >
                                                 {step.toFixed(2)}
@@ -412,7 +412,7 @@ export default function SpecificationsSection() {
                                                 transform: 'translateX(-50%)'
                                             }}
                                         >
-                                            <div className="bg-[#A5642D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                                            <div className="bg-[#B65233] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
                                                 {coilLength.toFixed(2)} m
                                                 {/* Arrow Pin */}
                                                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
@@ -489,7 +489,7 @@ export default function SpecificationsSection() {
                                                 transform: 'translateX(-50%)'
                                             }}
                                         >
-                                            <div className="bg-[#A5642D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                                            <div className="bg-[#B65233] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
                                                 {currentWall.toFixed(2)} mm
                                                 {/* Arrow Pin */}
                                                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />

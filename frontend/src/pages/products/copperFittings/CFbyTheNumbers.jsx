@@ -115,7 +115,7 @@ export default function CFbyTheNumbers() {
                 ) : (
                   <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                     <div className="flex justify-between items-center mb-1.5">
-                      <span className="text-md text-[#9A5B2B] font-normal text-[13.5px] sm:text-[15px] font-albert">
+                      <span className="text-md text-[#B65233] font-normal text-[13.5px] sm:text-[15px] font-albert">
                         {specDetails[key].label}
                       </span>
                       <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -171,7 +171,7 @@ export default function CFbyTheNumbers() {
                     className="absolute bottom-full mb-7 pointer-events-none z-30 flex flex-col items-center transition-[left] duration-200"
                     style={{ left: `${sizePct}%`, transform: 'translateX(-50%)' }}
                   >
-                    <div className="bg-[#A5642D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                    <div className="bg-[#B65233] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
                       {fmtMM(sizeValue)} mm
                       <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
                     </div>
@@ -204,7 +204,7 @@ export default function CFbyTheNumbers() {
                       type="button"
                       onClick={() => setSizeIndex(idx)}
                       style={{ left: `${pct}%`, transform: `translateX(-${pct}%)` }}
-                      className={`absolute top-0 transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${sizeIndex === idx ? 'text-[#9A5B2B] font-bold' : 'text-[#666666] font-normal'}`}
+                      className={`absolute top-0 transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${sizeIndex === idx ? 'text-[#B65233] font-bold' : 'text-[#666666] font-normal'}`}
                     >
                       {fmtMM(step)}
                     </button>
@@ -223,7 +223,7 @@ export default function CFbyTheNumbers() {
                     className="absolute bottom-full mb-7 pointer-events-none z-30 flex flex-col items-center"
                     style={{ left: `${wallPct}%`, transform: 'translateX(-50%)' }}
                   >
-                    <div className="bg-[#A5642D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                    <div className="bg-[#B65233] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
                       {currentWall.toFixed(2)} mm
                       <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />
                     </div>
@@ -296,7 +296,7 @@ export default function CFbyTheNumbers() {
                   aria-pressed={inserted}
                   className="min-w-[150px] flex flex-col items-center justify-center py-2 px-4 rounded-xl bg-white text-[#231F20] shadow-sm border border-[#C68344] transition-all duration-200"
                 >
-                  <span className="text-[14px] sm:text-[16px] font-normal px-3 py-1.5 sm:py-2 rounded-md mb-1 sm:mb-1.5 bg-[#A5642D] text-white tracking-wider whitespace-nowrap">
+                  <span className="text-[14px] sm:text-[16px] font-normal px-3 py-1.5 sm:py-2 rounded-md mb-1 sm:mb-1.5 bg-[#B65233] text-white tracking-wider whitespace-nowrap">
                     {inserted ? 'Take apart' : 'Insert'}
                   </span>
                   <span className="text-[11px] sm:text-[13px] font-medium sm:tracking-wide whitespace-nowrap">

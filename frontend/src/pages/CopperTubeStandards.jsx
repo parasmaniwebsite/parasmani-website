@@ -8,7 +8,7 @@ import { FAQ_DATA } from "./standards/faqData";
 const INTRO =
   "IS 10773, ASTM B280, EN 12735, EN 1057, EN 13348 and JIS H3300 side by side: what each covers, where it is used and what it guarantees.";
 
-const LINK = "text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]";
+const LINK = "text-[#B65233] underline underline-offset-2 hover:text-[#19234D]";
 
 // Facts from the IS 10773 and standards blog posts and the product and industry pages.
 const STANDARDS = [
@@ -32,7 +32,7 @@ const MAKE = [
   ["IS 10773", "AC and refrigeration tube, under BIS licence", <Link key="c" to="/certifications" className={LINK}>Certifications</Link>],
   ["ASTM B280", "Refrigeration-grade tube, internally cleaned, degreased and sealed with plastic end caps", <Link key="s" to="/straight-copper-tubes" className={LINK}>Straight copper tubes</Link>],
   ["EN 1057 / BS EN 1057", "Plumbing, water and gas tube", <Link key="p" to="/plumbing-water-supply" className={LINK}>Plumbing and Water Supply</Link>],
-  ["BS EN 13348", "Medical gas tube in Half Hard (R250) temper, internally cleaned and capped", <Link key="m" to="/medical-gas" className={LINK}>Medical Gas</Link>],
+  ["BS EN 13348", "Medical gas tube, Half Hard (R250) as standard and Hard (R290) on request, internally cleaned and capped", <Link key="m" to="/medical-gas" className={LINK}>Medical Gas</Link>],
 ];
 
 export default function CopperTubeStandards() {

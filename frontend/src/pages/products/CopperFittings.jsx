@@ -129,7 +129,7 @@ const CopperFittings = () => {
       <CFbyTheNumbers />
 
       {/* 4. BRAND ALLIANCES (WITH REWORDED BRAND NARRATIVE) */}
-      <AvailableBrands description="PTP K-Series fittings are our established, project-preferred joining solution for HVAC and VRF/VRV systems, trusted for dimensional precision, installation reliability, and broad application compatibility. PARASMANI fittings extend the same manufacturing standards across HVAC/R, plumbing, medical gas, and industrial piping systems, ensuring dependable connections throughout the product range." />
+      <AvailableBrands description="Parasmani fittings cover every use: HVAC/R, plumbing, medical gas and industrial piping. PTP K-Series fittings are for HVAC/R, including VRF and VRV systems. Both are made to the same standards, so choose the brand approved for your project." />
 
       {/* 5. COMPLIANCE STANDARDS PANEL */}
 
@@ -235,7 +235,7 @@ const CopperFittings = () => {
             </button>
             <button
               onClick={() => navigate("/weight-calculator")}
-              className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#A5642D] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#8F5424] sm:w-[222px]"
+              className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#B65233] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#9C4529] sm:w-[222px]"
             >
               Calculate Pressure
             </button>

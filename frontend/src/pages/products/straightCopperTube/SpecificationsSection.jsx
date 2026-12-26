@@ -150,7 +150,7 @@ export default function SpecificationsSection() {
 
               {activeTab === 'od' && (
                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
-                  <span className="text-md text-[#9A5B2B] font-normal block mb-1.5 text-[14px] font-albert">
+                  <span className="text-md text-[#B65233] font-normal block mb-1.5 text-[14px] font-albert">
                     OD: {limits.od.min} mm – {limits.od.max} mm
                   </span>
                   <p className="text-[14px] font-albert text-[#454545] font-normal leading-relaxed">
@@ -175,7 +175,7 @@ export default function SpecificationsSection() {
               {activeTab === 'wall' && (
                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-md text-[#9A5B2B] font-normal text-[14px] font-albert">
+                    <span className="text-md text-[#B65233] font-normal text-[14px] font-albert">
                       {limits.wall.min.toFixed(2)} mm to {limits.wall.max.toFixed(2)} mm
                     </span>
                     <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -202,7 +202,7 @@ export default function SpecificationsSection() {
               {activeTab === 'length' && (
                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-md text-[#9A5B2B] font-normal text-[14px] font-albert">
+                    <span className="text-md text-[#B65233] font-normal text-[14px] font-albert">
                       {limits.length.min} mm to {limits.length.max} mm
                     </span>
                     <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -229,7 +229,7 @@ export default function SpecificationsSection() {
               {activeTab === 'temper' && (
                 <div className="bg-white p-4 sm:p-6 rounded-[20px] border border-[#C68344]/40 w-full transition-all duration-300 shadow-sm">
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-md text-[#9A5B2B] font-normal text-[14px] font-albert">
+                    <span className="text-md text-[#B65233] font-normal text-[14px] font-albert">
                       {specDetails.temper.label}
                     </span>
                     <Minus size={14} className="text-gray-400 cursor-pointer" onClick={() => setActiveTab('od')} />
@@ -243,7 +243,7 @@ export default function SpecificationsSection() {
 
             <p className="text-[14px] font-albert text-[#676767] font-normal leading-relaxed pt-2">
               See every size with wall, weight and working pressure in the{" "}
-              <Link to="/copper-tube-size-chart" className="text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]">
+              <Link to="/copper-tube-size-chart" className="text-[#B65233] underline underline-offset-2 hover:text-[#19234D]">
                 copper tube size chart
               </Link>
               .
@@ -403,7 +403,7 @@ export default function SpecificationsSection() {
                     >
                       <span
                         className={`text-[14px] sm:text-[16px] font-normal px-3 py-1.5 sm:py-2 rounded-md mb-1 sm:mb-1.5 transition-colors tracking-wider ${isActive
-                          ? "bg-[#A5642D] text-white"
+                          ? "bg-[#B65233] text-white"
                           : "bg-[#EDD9C5] text-[#464F71]"
                           }`}
                       >
@@ -431,7 +431,7 @@ export default function SpecificationsSection() {
                   transform: 'translateX(-50%)'
                 }}
               >
-                  <div className="bg-[#A5642D] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
+                  <div className="bg-[#B65233] text-white text-[12px] font-medium px-2.5 py-0.5 sm:py-1 rounded-lg shadow-md whitespace-nowrap relative flex items-center justify-center min-w-[50px] text-center h-[24px] sm:h-[28px]">
                     {specDetails[activeTab].label}
                     {/* Arrow Pin */}
                     <div className="absolute top-full left-1/2 -translate-x-1/2 w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[4px] border-t-[#BC6C3D] sm:border-l-[5px] sm:border-r-[5px] sm:border-t-[5px]" />

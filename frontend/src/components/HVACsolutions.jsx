@@ -18,7 +18,7 @@ const HVACSolutions = () => {
             Complete HVAC Solutions
           </h2>
 
-          <h3 className="mb-[30px] font-albert text-[24px] font-[400] leading-[1.1] tracking-wide text-[#9A5B2B]">
+          <h3 className="mb-[30px] font-albert text-[24px] font-[400] leading-[1.1] tracking-wide text-[#B65233]">
             K-Flex | Refron | Active
           </h3>
 

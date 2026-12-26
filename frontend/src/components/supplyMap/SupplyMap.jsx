@@ -243,7 +243,7 @@ const SupplyMap = () => {
                     />
                     <span
                       className={`font-albert text-[17px] tracking-wide transition-colors duration-200 ${
-                        isActive ? "text-[#9A5B2B]" : "text-[#373737]"
+                        isActive ? "text-[#B65233]" : "text-[#373737]"
                       }`}
                     >
                       {zone.label}
@@ -252,7 +252,7 @@ const SupplyMap = () => {
                   <GoArrowRight
                     size={20}
                     className={`transition-[color,transform] duration-200 ${
-                      isActive ? "translate-x-1 text-[#9A5B2B]" : "text-[#373737]/50"
+                      isActive ? "translate-x-1 text-[#B65233]" : "text-[#373737]/50"
                     }`}
                   />
                 </Link>

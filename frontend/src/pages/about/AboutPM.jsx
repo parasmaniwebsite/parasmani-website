@@ -113,7 +113,7 @@ const AboutStats = () => {
                   {stat.label}
                 </span>
 
-                <span className="min-w-[170px] text-right font-albert text-[24px] text-[#9A5B2B] font-[100] tracking-wide">
+                <span className="min-w-[170px] text-right font-albert text-[24px] text-[#B65233] font-[100] tracking-wide">
                   {/* Dynamic animating component replaces static string */}
                   <Counter value={stat.value} />
                 </span>

@@ -7,7 +7,7 @@ import availableBrand2 from "../assets/about/parasmaniabt2.webp";
  */
 export default function AvailableBrands({ description }) {
     const defaultDescription =
-        "PTP K-Series is our established, project-preferred HVAC line, with particular strength in VRF/VRV applications, broad consultant approvals, institutional acceptance, and a long-standing project track record. PARASMANI represents our full product range across HVAC/R, medical gas, plumbing, and industrial applications, manufactured under the same controlled production standards.";
+        "Parasmani is our main brand for every use: HVAC/R, medical gas, plumbing, fuel gas and industrial. PTP K-Series is our HVAC/R brand, for VRF and non-VRF refrigerant lines. Both are made in the same plant under the same quality control, so choose the brand approved for your project.";
     return (
         <section className="bg-[#F6ECE3] border-y border-gray-100 py-12 px-4 sm:px-6 md:px-16">
             <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-8 md:gap-10">
@@ -27,7 +27,7 @@ export default function AvailableBrands({ description }) {
 ter shrink-0">
                             <img
                                 src={availableBrand1}
-                                alt="Paramount Logo"
+                                alt="Parasmani"
                                 className="h-full w-full object-contain"
                             />
                         </div>
@@ -36,7 +36,7 @@ ter shrink-0">
                         <div className="h-[100px] md:h-[116px] w-full sm:w-[203px] max-w-[280px] sm:max-w-none bg-white px-4 py-4 hover:border hover:border-[#C68344] rounded-lg flex items-center justify-center shrink-0">
                             <img
                                 src={availableBrand2}
-                                alt="Pip & Co Logo"
+                                alt="PTP K-Series"
                                 className="h-full w-full object-contain"
                             />
                         </div>

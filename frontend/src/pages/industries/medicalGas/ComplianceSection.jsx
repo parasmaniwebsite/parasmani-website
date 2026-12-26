@@ -28,7 +28,6 @@ const ComplianceSection = () => {
   // Configurable dynamic data for scaling or localization
   const standardsData = [
     { standard: 'EN 13348', description: 'Medical Gases & Vacuum' },
-    { standard: 'ASTM B819', description: 'Medical Gas Tube' },
   ];
 
   return (
@@ -61,7 +60,7 @@ const ComplianceSection = () => {
         </p>
 
         {/* Dynamic Reusable Cards Wrapper Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 w-full max-w-[580px] mx-auto justify-center items-center">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 w-full max-w-[280px] mx-auto justify-center items-center">
           {standardsData.map((item, index) => (
             <ComplianceCard 
               key={index}

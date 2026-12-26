@@ -108,30 +108,6 @@ const PLANT_GEO = {
 const PLANT_MAP_URL =
   "https://www.google.com/maps/place/?q=place_id:ChIJy16QVSUr5zsRTwl603PHRjE";
 
-/* Opening hours as published on the Google Business Profile at the time of
-   writing: Tuesday to Sunday, 09:00–20:00, closed Monday.
-
-   CONFIRM BEFORE RELYING ON THIS. A plant that is closed on Monday and open on
-   Sunday is unusual and may simply be a stale profile entry. Wrong hours in
-   schema send someone to Umbergaon on a day you are shut, so this is the one
-   constant in the file worth checking with the plant rather than assuming.
-   Editing this array is the only change needed if the hours differ. */
-const OPENING_HOURS = [
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "09:00",
-    closes: "20:00",
-  },
-];
-
 /* ── The logo ─────────────────────────────────────────────────────────────
    A top-level node rather than an object nested inside ORGANIZATION.logo.
    Both forms are legal — a nested node carrying an `@id` is a definition, and
@@ -239,7 +215,7 @@ export const ORGANIZATION = {
 /* ── The plant ────────────────────────────────────────────────────────────
    This is not a duplicate of ORGANIZATION. The Corporation node is the legal
    and commercial entity; this node is the physical place it operates from, and
-   it is the one that carries coordinates, a map reference and opening hours.
+   it is the one that carries coordinates and a map reference.
    The two are joined by `location` above and `parentOrganization` below.
 
    The earlier revision of this file argued LocalBusiness implies premises a
@@ -271,7 +247,6 @@ export const LOCAL_BUSINESS = {
   hasMap: PLANT_MAP_URL,
   telephone: "+91-98191-34044",
   email: "sales@parasmanicopper.com",
-  openingHoursSpecification: OPENING_HOURS,
   areaServed: { "@type": "Country", name: "India" },
 };
 
@@ -449,7 +424,6 @@ export const PRODUCTS = {
       "ASTM B280",
       "JIS H 3300",
       "EN 1057",
-      "ASTM B819",
       "IS 10773",
       "ASTM B68",
       "EN 13348",
@@ -466,11 +440,11 @@ export const PRODUCTS = {
     ],
   },
   "/vrf-copper-tubes": {
-    name: "PTP K-Series VRF Copper Tubes",
+    name: "VRF Copper Tubes and Coils",
     description:
-      "Seamless C12200 DHP copper tubes and coils for VRF and VRV refrigerant lines, in hard straight lengths and soft annealed coils to JIS H 3300 sizes.",
+      "Seamless C12200 DHP copper tubes and coils for VRF and VRV refrigerant lines, in hard straight lengths and soft annealed coils to JIS H 3300 sizes. Available as Parasmani and as PTP K-Series.",
     category: "Copper Tube",
-    brand: { "@type": "Brand", name: "PTP K-Series" },
+    brand: [{ "@id": BRAND_ID }, { "@type": "Brand", name: "PTP K-Series" }],
     sizeRange: '1/4" - 1 5/8" (6.35 mm - 41.28 mm) outside diameter',
     standards: ["JIS H 3300", "IS 10773"],
     variesBy: [

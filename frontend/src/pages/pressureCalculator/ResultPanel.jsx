@@ -135,7 +135,7 @@ const ResultPanel = ({ results }) => {
               <span className="text-[10px] mb-[2px] font-medium text-gray-600">burst</span>
             </div>
 
-            <span className="text-[16px] sm:text-[18px] font-medium text-[#9A5B2B]">/ SF</span>
+            <span className="text-[16px] sm:text-[18px] font-medium text-[#B65233]">/ SF</span>
           </div>
         </div>
       </div>

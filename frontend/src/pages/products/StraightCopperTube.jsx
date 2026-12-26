@@ -43,7 +43,6 @@ const StraightCopperTube = () => {
         { title: "ASTM B280", subtitle: "Air Conditioning & Refrigeration", logo: ASTM, name: "ASTM" },
         { title: "JIS H 3300", subtitle: "Copper & Alloy Seamless Tubes", logo: JIS, name: "JIS" },
         { title: "EN 1057", subtitle: "Plumbing, Heating & Gas Systems", logo: BSI, name: "BSI" },
-        { title: "ASTM B819", subtitle: "Medical Gas Tube", logo: ASTM, name: "ASTM" },
         { title: "IS 10773", subtitle: "ACR Copper Tubes", logo: ISI, name: "ISI" },
         { title: "ASTM B68", subtitle: "Bright Annealed Copper Tubes", logo: ASTM, name: "ASTM" },
         { title: "EN 13348", subtitle: "Medical Gases & Vacuum", logo: BSI, name: "BSI" },
@@ -201,7 +200,7 @@ const StraightCopperTube = () => {
                                     >
                                         <span
                                             className={`text-[16px] font-normal px-3 py-2 rounded-md mb-1.5 transition-colors tracking-wider ${isActive
-                                                    ? "bg-[#A5642D] text-white"
+                                                    ? "bg-[#B65233] text-white"
                                                     : "bg-[#EDD9C5] text-[#464F71]"
                                                 }`}
                                         >
@@ -342,7 +341,7 @@ const StraightCopperTube = () => {
                         </button>
                         <button
                             onClick={() => navigate("/weight-calculator")}
-                            className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#A5642D] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#8F5424] sm:w-[222px]"
+                            className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#B65233] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#9C4529] sm:w-[222px]"
                         >
                             Calculate Weight
                         </button>

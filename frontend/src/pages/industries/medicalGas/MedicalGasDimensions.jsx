@@ -53,7 +53,7 @@ const MedicalGasDimensions = () => {
             </span>
             <h2 className="h2 text-[#1F2937] leading-[1.15] tracking-tight">
               Standard range. <br />
-              <span className="text-[#9A5B2B]">6mm to 108mm.</span>
+              <span className="text-[#B65233]">6mm to 108mm.</span>
             </h2>
           </div>
 
@@ -137,7 +137,7 @@ const MedicalGasDimensions = () => {
                             ? 'text-gray-300'
                             : step === 'X'
                               ? 'text-[#272727] text-[17px] font-bold'
-                              : 'text-[#9A5B2B] text-[17px] font-bold'
+                              : 'text-[#B65233] text-[17px] font-bold'
                         }`}
                       >
                         {step}

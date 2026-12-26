@@ -8,7 +8,7 @@ const FeatureBlock = ({ label, value, description }) => {
       <span className="font-albert text-[14px] font-medium tracking-[0.1em] text-[#5C5C5C] uppercase">
         {label}
       </span>
-      <h3 className="font-obviously text-[24px] font-extralight leading-none text-[#9A5B2B] tracking-tight">
+      <h3 className="font-obviously text-[24px] font-extralight leading-none text-[#B65233] tracking-tight">
         {value}
       </h3>
       <p className="font-albert text-[14px] leading-4.4 text-[#5C5C5C]">
@@ -33,8 +33,8 @@ const MedicalGasSpecifications = () => {
     },
     {
       label: "Temper",
-      value: "250",
-      description: "Parasmani supplies Half Hard R250 for all medical gas pipeline applications."
+      value: "R250",
+      description: "Half Hard R250 is our standard supply for medical gas pipelines. Hard R290 on request."
     },
     {
       label: "Marked At Every Metre",

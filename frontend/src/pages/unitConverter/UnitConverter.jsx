@@ -351,7 +351,7 @@ const UnitConverter = () => {
 
       {/* DISCLAIMER */}
       <div className="mt-8 mb-4 rounded-xl border border-gray-200 border-l-[3px] border-l-[#C68344] bg-[#F0EEE9] px-5 py-5">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#9A5B2B] font-albert mb-1.5">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#B65233] font-albert mb-1.5">
           Note
         </p>
         <p className="text-[13px] font-light text-[#646C88] font-albert leading-relaxed">

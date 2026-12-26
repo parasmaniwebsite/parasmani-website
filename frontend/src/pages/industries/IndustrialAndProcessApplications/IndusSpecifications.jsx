@@ -10,7 +10,7 @@ const FeatureBlock = ({ label, value, description }) => {
       <span className="font-albert text-[14px] font-medium tracking-[0.1em] text-[#5C5C5C] uppercase">
         {label}
       </span>
-      <h3 className="font-obviously text-[24px] font-extralight leading-none text-[#9A5B2B] tracking-tight">
+      <h3 className="font-obviously text-[24px] font-extralight leading-none text-[#B65233] tracking-tight">
         {value}
       </h3>
       <p className="font-albert text-[14px] leading-4.4 text-[#5C5C5C]">
@@ -36,7 +36,7 @@ const MedicalGasSpecifications = () => {
     {
       label: "Custom Lead Time",
       value: "15 days",
-      description: "Custom OD, wall, temper, or length — 15 days from order. Industry standard is 4-6 weeks. No surprises."
+      description: "Custom OD, wall, temper, or length — 15 working days from order. Industry standard is 4-6 weeks. No surprises."
     },
     {
       label: "Max OD Available",

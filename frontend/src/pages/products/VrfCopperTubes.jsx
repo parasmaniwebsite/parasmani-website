@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import heroImg from "../../assets/products/pancake/heroImg.webp";
 import dataSheetPdf from "../../assets/downloads/Spec-Sheets/PTP-K-Series-HVAC-R-Copper-Tubes-TDS.pdf";
+import parasmaniSheetPdf from "../../assets/downloads/Spec-Sheets/Parasmani-HVAC-R-Copper-Tubes-TDS.pdf";
+import AvailableBrands from "../../components/AvailableBrands";
 import ProductHeroActions from "../../components/ProductHeroActions";
 import SpecTableSection from "../specPages/SpecTableSection";
 import SpecFAQSection from "../specPages/SpecFAQSection";
@@ -8,10 +10,10 @@ import SpecCTA from "../specPages/SpecCTA";
 import { FAQ_DATA } from "./vrfCopperTubes/faqData";
 import { GLANCE, HARD_SIZES, SOFT_SIZES, TEMPERS, TESTS, TOLERANCES } from "./vrfCopperTubes/vrfData";
 
-const LINK = "text-[#9A5B2B] underline underline-offset-2 hover:text-[#19234D]";
+const LINK = "text-[#B65233] underline underline-offset-2 hover:text-[#19234D]";
 const NOTE = "text-xs sm:text-[13px] text-[#646C88] mt-4 font-albert";
 
-const MARKING = "PTP K-SERIES · IS 10773 : 2025 · Cu-DHP · HARD DRAWN · 12.70 mm × 0.80 mm · PT120875";
+const MARKING = "PARASMANI or PTP K-SERIES · IS 10773 · Cu-DHP · HARD DRAWN · 12.70 mm × 0.80 mm · PT120875";
 
 export default function VrfCopperTubes() {
   return (
@@ -20,7 +22,7 @@ export default function VrfCopperTubes() {
       <section className="w-full bg-white overflow-hidden select-none">
         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-12 sm:py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 items-center h-auto lg:h-[516px] relative gap-10 lg:gap-0">
           <div className="w-full lg:col-span-6 z-10 text-center lg:text-left flex flex-col items-center lg:items-start justify-center h-auto lg:h-full">
-            <span className="eyebrow-1 text-[#C43A26] tracking-[0.15em] uppercase block mb-3">PTP K-Series</span>
+            <span className="eyebrow-1 text-[#C43A26] tracking-[0.15em] uppercase block mb-3">Parasmani and PTP K-Series</span>
             <h1 className="h1 tracking-tight text-[#231F20] leading-[1.15] mb-4">VRF Copper Tubes and Coils</h1>
             <p className="p1 text-[#545454] leading-relaxed mb-8 max-w-xl">
               Seamless copper tube made for VRF and VRV refrigerant lines. Hard straight lengths for mains, soft coils
@@ -43,20 +45,25 @@ export default function VrfCopperTubes() {
         </div>
       </section>
 
+      <AvailableBrands description="Both brands use the same VRF tube, with the same sizes, wall thickness, tests and documents. Only the name on the tube is different. Some projects and cities approve Parasmani, others PTP K-Series, so choose the brand approved for your project." />
+
       <SpecTableSection
-        tint
         eyebrow="At a glance"
-        title="PTP K-Series for VRF"
-        intro="A VRF system has long pipe runs and many brazed joints, so one weak tube affects the whole building. PTP K-Series is Parasmani's tube line for this work."
-        caption="PTP K-Series VRF copper tube key facts"
-        columns={["Detail", "PTP K-Series"]}
+        title="Copper Tube Made for VRF"
+        intro="A VRF system has long pipe runs and many brazed joints, so one weak tube affects the whole building. Parasmani and PTP K-Series tubes are made for this work."
+        caption="VRF copper tube key facts"
+        columns={["Detail", "Parasmani and PTP K-Series"]}
         rows={GLANCE}
         minWidth={320}
       >
         <p className={NOTE}>
-          Full details are in the{" "}
+          Full details are in the data sheets:{" "}
+          <a href={parasmaniSheetPdf} download="Parasmani-HVAC-R-Copper-Tubes-TDS.pdf" className={LINK}>
+            Parasmani (PDF)
+          </a>{" "}
+          and{" "}
           <a href={dataSheetPdf} download="PTP-K-Series-HVAC-R-Copper-Tubes-TDS.pdf" className={LINK}>
-            PTP K-Series data sheet (PDF)
+            PTP K-Series (PDF)
           </a>
           .
         </p>
@@ -66,7 +73,7 @@ export default function VrfCopperTubes() {
         eyebrow="Straight lengths"
         title="VRF Copper Pipe Sizes, Hard Drawn"
         intro="Standard 3 m pipes to JIS H 3300, for mains, risers and headers."
-        caption="PTP K-Series hard drawn VRF copper pipe sizes with wall thickness, weight and pressure"
+        caption="Hard drawn VRF copper pipe sizes with wall thickness, weight and pressure"
         columns={["Size", "OD (mm)", "Wall (mm)", "kg per metre", "kg per 3 m pipe", "Max working pressure (MPa)", "Bursting pressure (MPa)"]}
         rows={HARD_SIZES}
         minWidth={820}
@@ -78,7 +85,7 @@ export default function VrfCopperTubes() {
         eyebrow="Coils"
         title="VRF Copper Coil Sizes, Soft Annealed"
         intro="Standard 15.24 m coils to JIS H 3300, for branch lines to indoor units."
-        caption="PTP K-Series soft annealed VRF copper coil sizes with wall thickness, weight and pressure"
+        caption="Soft annealed VRF copper coil sizes with wall thickness, weight and pressure"
         columns={["Size", "OD (mm)", "Wall (mm)", "kg per metre", "kg per coil", "Max working pressure (MPa)", "Bursting pressure (MPa)"]}
         rows={SOFT_SIZES}
         minWidth={820}
@@ -93,7 +100,7 @@ export default function VrfCopperTubes() {
           <Link to="/pressure-calculator" className={LINK}>
             pressure calculator
           </Link>
-          , or ask us. PTP K-Series is also made to project sizes.
+          , or ask us. We also make project sizes.
         </p>
       </SpecTableSection>
 
@@ -124,11 +131,11 @@ export default function VrfCopperTubes() {
         eyebrow="Accuracy"
         title="Size Tolerances"
         intro="VRF branch kits and brazed joints need an accurate outside diameter. These are the limits for the common VRF sizes."
-        caption="PTP K-Series tolerances on mean outside diameter and mean wall thickness"
+        caption="Tolerances on mean outside diameter and mean wall thickness"
         columns={["Outside diameter", "On OD (mm)", "On wall over 0.60 to 0.90 mm", "On wall over 0.90 to 1.5 mm"]}
         rows={TOLERANCES}
         minWidth={680}
-        footnote="As specified in IS 10773 : 2025. The data sheet has the full range."
+        footnote="As specified in IS 10773. The data sheets have the full range."
       />
 
       <section className="w-full py-15 md:py-24 bg-white">

@@ -8,17 +8,16 @@ import ASME from "../../../assets/about/qualityAssurance/ASME.webp"
 
 export default function ComplianceSection() {
   const complianceData = [
-    { title: "ASTM B68", subtitle: "Air Conditioning & Refrigeration", logo: ASTM, name: "ASTM" },
-    { title: "ASTM B75", subtitle: "Air Conditioning & Refrigeration", logo: ASTM, name: "ASTM" },
-    { title: "ASTM B88", subtitle: "Air Conditioning & Refrigeration", logo: ASTM, name: "ASTM" },
+    { title: "ASTM B68", subtitle: "Bright Annealed Copper Tubes", logo: ASTM, name: "ASTM" },
+    { title: "ASTM B75", subtitle: "General Engineering Tubes", logo: ASTM, name: "ASTM" },
+    { title: "ASTM B88", subtitle: "Water & Plumbing Tubes", logo: ASTM, name: "ASTM" },
     { title: "ASTM B280", subtitle: "Air Conditioning & Refrigeration", logo: ASTM, name: "ASTM" },
     { title: "JIS H 3300", subtitle: "Copper & Alloy Seamless Tubes", logo: JIS, name: "JIS" },
     { title: "EN 12735", subtitle: "HVAC/R", logo: CEN, name: "CEN" },
-    { title: "EN 1254.1", subtitle: "HVAC/R", logo: CEN, name: "CEN" },
-    { title: "ASME B16.22", subtitle: "Plumbing, Heating & Gas Systems", logo: ASME, name: "ASME" },
-    { title: "BS EN 1057", subtitle: "Medical Gases & Vacuum", logo: BSI, name: "BSI" },
+    { title: "EN 1254-1", subtitle: "Copper Capillary Fittings", logo: CEN, name: "CEN" },
+    { title: "ASME B16.22", subtitle: "Wrought Copper Fittings", logo: ASME, name: "ASME" },
+    { title: "BS EN 1057", subtitle: "Plumbing, Heating & Gas Systems", logo: BSI, name: "BSI" },
     { title: "IS 10773", subtitle: "ACR Copper Tubes", logo: ISI, name: "ISI" },
-    { title: "BS 2871", subtitle: "Medical Gases & Vacuum", logo: BSI, name: "BSI" },
     { title: "BS EN 13348", subtitle: "Medical Gases & Vacuum", logo: BSI, name: "BSI" },
   ];
 

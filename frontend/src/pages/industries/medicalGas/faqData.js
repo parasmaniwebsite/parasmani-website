@@ -10,18 +10,18 @@
 export const FAQ_DATA = [
   {
     id: "faq-1",
-    question: "Why must medical gas tubes be Half Hard and not Hard?",
-    answer: "BS EN 13348 mandates Half Hard (R250) for medical gas copper tubes for three reasons: Hard drawn tubes develop micro-fractures under the continuous pressure cycling of gas supply systems. Hard tubes cannot absorb the vibration and hammering effect from gas flow — leading to joint failure over time. And hard copper cannot flex to accommodate thermal expansion from seasonal temperature changes and daily O₂ on/off cycles. Half Hard provides ductility while retaining the pressure rating required for MGPS."
+    question: "Which temper is used for medical gas copper tube?",
+    answer: "Half Hard (R250) is our standard supply for BS EN 13348 tube. UK guidance HTM 02-01 also lists Hard (R290) for 35 mm and above, and annealed (R220) coils. Hard tube is not suitable for bending. We supply R290 on request, so follow the temper given in your project specification."
   },
   {
     id: "faq-2",
     question: "What brazing rod should be used for medical gas copper joints?",
-    answer: "Per HTM 02-01 and BS EN 13348, medical gas copper joints must be brazed using a silver-based brazing alloy with a minimum 45% silver content (e.g. BAg-7 or equivalent). Standard phosphor-copper brazing rod (BCuP-2/BCuP-5) used in HVAC must not be used for medical gas — it contains phosphorus which is incompatible with the metallurgical requirements of medical grade joints. Nitrogen purging during brazing is mandatory. Without a continuous nitrogen purge through the tube during brazing, oxidation creates carbon scale on the internal bore. Carbon particulate inside an oxygen line is a direct fire and combustion risk — oxygen accelerates the ignition of carbon residue under pressure. Every Parasmani MGPS tube is supplied carbon-free from the factory; maintaining that standard on site requires nitrogen purge from start to finish of every brazed joint."
+    answer: "For copper-to-copper medical gas joints, HTM 02-01 specifies CP104 silver-copper-phosphorus brazing alloy to BS EN ISO 17672, without flux, with oxygen-free nitrogen flowing inside the pipe. The nitrogen stops oxide scale forming on the inner wall, which matters most in oxygen lines. Follow your project specification if it names another alloy."
   },
   {
     id: "faq-3",
-    question: "What is the maximum oil residue allowed in medical gas tubes?",
-    answer: "BS EN 13348 specifies a maximum oil residue of 100 mg/m² on the internal surface of medical gas copper tubes. This is measured on the internal surface area, not by length. Parasmani MGPS tubes are chemically degreased after the final draw pass and verified against this limit before packing. End caps are fitted immediately after degreasing. Mill test certificates confirming cleanliness compliance are available on request."
+    question: "What is the cleanliness limit for medical gas tubes?",
+    answer: "BS EN 13348 limits total residual carbon on the inner surface to 0.20 mg/dm², measured by the EN 723 method. Parasmani MGPS tubes are chemically degreased after the final draw pass and checked against this limit before packing. End caps are fitted immediately after degreasing. Mill test certificates confirming cleanliness are available on request."
   },
   {
     id: "faq-4",

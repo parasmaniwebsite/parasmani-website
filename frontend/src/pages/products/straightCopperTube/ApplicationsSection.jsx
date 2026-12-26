@@ -24,14 +24,14 @@ const industries = [
     title: "Medical Gas",
     image: img2,
     srcSet: `${img2Small} 800w, ${img2} 1408w`,
-    codes: ["EN 13348", "ASTM B819"],
+    codes: ["EN 13348"],
     path: "/medical-gas",
   },
   {
     title: "Plumbing & Water Supply",
     image: img3,
     srcSet: `${img3Small} 800w, ${img3} 1408w`,
-    codes: ["EN 1057", "BS 2871"],
+    codes: ["EN 1057"],
     path: "/plumbing-water-supply",
   },
   {

@@ -139,7 +139,7 @@ const DimensionInputs = ({
                 <div className="font-albert text-[13px] sm:text-[14px] font-normal text-[#454545] leading-tight mb-0.5">
                   {t.label}
                 </div>
-                <div className={`font-albert text-[11px] sm:text-[12px] ${active ? 'text-[#9A5B2B] font-medium' : 'text-[#666666]'}`}>
+                <div className={`font-albert text-[11px] sm:text-[12px] ${active ? 'text-[#B65233] font-medium' : 'text-[#666666]'}`}>
                   {t.spec}
                 </div>
               </button>

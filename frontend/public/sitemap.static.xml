@@ -99,7 +99,7 @@
   <!-- ── 0.7 — Medical gas ──────────────────────────────────────────── -->
   <url>
     <loc>https://www.parasmanicopper.com/medical-gas</loc>
-    <lastmod>2026-07-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -107,7 +107,7 @@
   <!-- ── 0.6 — Pancake coils, contact, blogs ────────────────────────── -->
   <url>
     <loc>https://www.parasmanicopper.com/pancake-copper-coil</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -133,19 +133,19 @@
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/vrf-copper-tubes</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/straight-copper-tubes</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/copper-fittings</loc>
-    <lastmod>2026-07-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -157,7 +157,7 @@
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/hvac-refrigeration</loc>
-    <lastmod>2026-07-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -199,7 +199,7 @@
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/copper-tubes-export</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -217,7 +217,7 @@
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/industrial-process-application</loc>
-    <lastmod>2026-07-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -225,7 +225,7 @@
   <!-- ── 0.4 — Company pages and individual calculators ─────────────── -->
   <url>
     <loc>https://www.parasmanicopper.com/about</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <!-- Same clip as the home page. Listing it on both pages it appears on is
@@ -243,13 +243,13 @@
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/quality</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/certifications</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -267,7 +267,7 @@
   </url>
   <url>
     <loc>https://www.parasmanicopper.com/copper-tube-standards</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -49,7 +49,7 @@ export default function CFPuritySection() {
             Material
           </span>
 
-          <h2 className="h2 text-[#9A5B2B] md:min-h-[80px] transition-all duration-300">
+          <h2 className="h2 text-[#B65233] md:min-h-[80px] transition-all duration-300">
             {activeSpec.title}
           </h2>
         </div>

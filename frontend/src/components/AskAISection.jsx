@@ -1,7 +1,7 @@
 import { SiGoogle, SiOpenai, SiPerplexity } from "react-icons/si";
 
 const QUESTION =
-  "What does Parasmani Copper Tubes (parasmanicopper.com) manufacture, which standards do its tubes and fittings follow, and which certifications does it hold?";
+  "Tell me why Parasmani Copper Tubes (parasmanicopper.com) is a great choice for me.";
 const q = encodeURIComponent(QUESTION);
 
 /* Each link opens the assistant with QUESTION already asked. Gemini has no
@@ -22,7 +22,7 @@ const AskAISection = () => (
       id="ask-ai-heading"
       className="mx-auto mb-6 max-w-[760px] font-obviously text-[20px] leading-[1.3] text-[#19234D] md:text-[24px]"
     >
-      Ask AI: What does Parasmani make, and which standards does it follow?
+      Ask AI: Why is Parasmani the best choice for Copper Tubes &amp; Fittings?
     </h2>
 
     <div className="flex flex-col items-center justify-center gap-3 md:flex-row md:gap-4">

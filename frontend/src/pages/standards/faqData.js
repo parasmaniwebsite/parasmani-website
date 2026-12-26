@@ -21,7 +21,7 @@ export const FAQ_DATA = [
     id: "faq-3",
     question: "Which standard is used for medical gas copper pipe?",
     answer:
-      "BS EN 13348 (EN 13348). It requires Half Hard (R250) temper and much stricter internal cleanliness than a general copper tube standard, because the gas in these pipes is breathed by patients. Parasmani medical gas tubes are made to BS EN 13348.",
+      "BS EN 13348 (EN 13348). It sets much stricter internal cleanliness than a general copper tube standard, because the gas in these pipes is breathed by patients. Parasmani medical gas tubes are made to BS EN 13348.",
   },
   {
     id: "faq-4",

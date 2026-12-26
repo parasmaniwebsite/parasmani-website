@@ -193,7 +193,7 @@ const BlogDetail = () => {
         <div className="max-w-4xl mx-auto w-full relative z-10 text-white">
           {/* Dynamic Category Tag */}
           {categoryName && (
-            <span className="inline-block bg-[#A5642D] text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-4 shadow-sm">
+            <span className="inline-block bg-[#B65233] text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded mb-4 shadow-sm">
               {categoryName}
             </span>
           )}
@@ -233,7 +233,7 @@ const BlogDetail = () => {
         <div className="mb-10">
           <Link
             to="/blogs"
-            className="inline-flex items-center gap-2 text-[13px] font-bold text-[#9A5B2B] uppercase tracking-wider hover:text-[#19234D] transition-colors group"
+            className="inline-flex items-center gap-2 text-[13px] font-bold text-[#B65233] uppercase tracking-wider hover:text-[#19234D] transition-colors group"
           >
             <span className="text-base group-hover:-translate-x-0.5 transition-transform">
               ←

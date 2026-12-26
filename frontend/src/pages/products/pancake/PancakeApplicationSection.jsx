@@ -23,7 +23,7 @@ const industries = [
         title: "Plumbing & Water Supply",
         image: img6,
         srcSet: `${img6Small} 800w, ${img6} 1408w`,
-        codes: ["EN 1057", "BS 2871"],
+        codes: ["EN 1057"],
         path: "/plumbing-water-supply",
     },
     {

@@ -1,20 +1,7 @@
 import React from 'react';
 import StressIcon from "../../../assets/industries/medicalGas/stressIcon.webp";
-import ThermalIcon from "../../../assets/industries/medicalGas/thermalIcon.webp";
-import VibrationIcon from "../../../assets/industries/medicalGas/AbsorbIcon.webp";
-
-// --- Custom SVGs for Table Status Marks matching image_d76869.png ---
-const CustomCheckIcon = () => (
-  <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M2 7.5L7.5 13L18 2.5" stroke="#C68344" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-const CustomCrossIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M1.5 1.5L12.5 12.5M12.5 1.5L1.5 12.5" stroke="#1C1C1C" strokeWidth="2" strokeLinecap="round"/>
-  </svg>
-);
+import WavesIcon from "../../../assets/industries/medicalGas/thermalIcon.webp";
+import ThermometerIcon from "../../../assets/industries/medicalGas/AbsorbIcon.webp";
 
 // --- Feature Item Sub-Component ---
 const FeatureItem = ({ iconSrc, title, description }) => (
@@ -38,26 +25,27 @@ export default function MedicalGasMatrix() {
   const features = [
     {
       icon: StressIcon,
-      title: "Stress cracking resistance",
-      description: "Half Hard (R250) resists long-term stress cracking. Hard drawn tubes develop micro-fractures over time under gas pressure cycles."
+      title: "Strong enough for pipelines",
+      description: "R250 means a minimum tensile strength of 250 MPa, the standard grade for our medical gas tube."
     },
     {
-      icon: VibrationIcon,
-      title: "Absorbs vibration",
-      description: "Gas flow creates a hammering/humming effect in pipelines. Half Hard absorbs it. Hard tubes cannot — leading to joint failure."
+      icon: WavesIcon,
+      title: "Bends on site",
+      description: "Half Hard can be bent with a pipe bender, so small changes in direction do not always need a fitting."
     },
     {
-      icon: ThermalIcon,
-      title: "Thermal flexibility",
-      description: "Handles expansion and contraction from seasonal temperature changes and oxygen on/off flow cycles without fatigue."
+      icon: ThermometerIcon,
+      title: "Joined by brazing",
+      description: "Copper-to-copper joints use CP104 alloy without flux, with nitrogen flowing inside the pipe."
     }
   ];
 
+  // Sizes and bending: NHS HTM 02-01 Part A, pipe tempers for medical gas.
   const tableRows = [
-    { property: "Stress cracking", mgpsText: "Resistant", hardText: "Prone" },
-    { property: "Vibration absorption", mgpsText: "Good", hardText: "Poor" },
-    { property: "Field bending", mgpsText: "Possible", hardText: "Cracks" },
-    { property: "Thermal fatigue", mgpsText: "Tolerant", hardText: "Brittle" }
+    { property: "Supply", halfHard: "Standard", hard: "On request" },
+    { property: "Bending on site", halfHard: "Suitable", hard: "Not suitable" },
+    { property: "Minimum tensile strength", halfHard: "250 MPa", hard: "290 MPa" },
+    { property: "Sizes listed in HTM 02-01", halfHard: "15 to 54 mm", hard: "35 mm and above" }
   ];
 
   return (
@@ -71,12 +59,12 @@ export default function MedicalGasMatrix() {
               Why Temper Matters In MGPS
             </span>
             <h2 className="h2 text-[#1C1C1C] leading-[1.15] tracking-tight">
-              <span className="text-[#9A5B2B]">Half Hard</span> is not optional in medical gas.
+              Why <span className="text-[#B65233]">Half Hard</span> is our standard for medical gas.
             </h2>
           </div>
 
           <p className="p2 font-albert leading-relaxed font-light text-[#4A4A4A]">
-            For medical gas pipeline systems, temper is a safety requirement — not a choice. BS EN 13348 mandates Half Hard (R250), and Parasmani MGPS tubes are supplied only in this temper. Continuous pressure, vibration, and temperature cycles make hard drawn tubes a long-term failure risk in hospital gas systems.
+            Parasmani MGPS tubes are supplied in Half Hard (R250) as standard, with Hard (R290) on request. Half Hard can be bent on site and suits most hospital pipework. Follow the temper given in your project specification.
           </p>
 
           <div className="space-y-6 pt-2">
@@ -105,7 +93,7 @@ export default function MedicalGasMatrix() {
 
           {/* Core Branding Heading Title */}
           <h3 className="font-albert text-[24px] font-light text-white tracking-wide text-center mb-8">
-            C12200 DHP — Half Hard R250
+            C12200 DHP — Half Hard and Hard
           </h3>
 
           {/* Pixel-Perfect Table Matrix Frame matching global styles */}
@@ -121,7 +109,7 @@ export default function MedicalGasMatrix() {
                     Half Hard R250
                   </th>
                   <th className="px-6 md:px-8 py-[22px] font-normal text-center w-[31%]">
-                    Hard Drawn
+                    Hard R290
                   </th>
                 </tr>
               </thead>
@@ -133,24 +121,11 @@ export default function MedicalGasMatrix() {
                       {row.property}
                     </td>
                     
-                    {/* Half Hard (R250) Checked Metric Data Column */}
-                    <td className="py-5 sm:py-6 px-2 text-center border-r border-[#EAEAEA] align-middle">
-                      <div className="flex flex-col items-center justify-center gap-2">
-                        <CustomCheckIcon />
-                        <span className=" text-[#272727] font-light tracking-wide text-[14px] font-albert">
-                          {row.mgpsText}
-                        </span>
-                      </div>
+                    <td className="py-5 sm:py-6 px-2 text-center border-r border-[#EAEAEA] align-middle font-medium">
+                      {row.halfHard}
                     </td>
-                    
-                    {/* Hard Drawn Crossed Out Metric Data Column */}
-                    <td className="py-5 sm:py-6 px-2 text-center align-middle">
-                      <div className="flex flex-col items-center justify-center gap-2.5">
-                        <CustomCrossIcon />
-                        <span className="text-[13px] sm:text-[14px] text-[#272727] font-light tracking-wide">
-                          {row.hardText}
-                        </span>
-                      </div>
+                    <td className="py-5 sm:py-6 px-2 text-center align-middle font-light">
+                      {row.hard}
                     </td>
                   </tr>
                 ))}

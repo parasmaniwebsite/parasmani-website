@@ -224,7 +224,7 @@ const PRODUCT_OPTIONS = [
   "Straight copper tubes",
   "Pancake copper coils",
   "Copper fittings",
-  "VRF tubes (PTP K-Series)",
+  "VRF copper tubes",
   "Medical gas tubes",
   "More than one product",
 ];
