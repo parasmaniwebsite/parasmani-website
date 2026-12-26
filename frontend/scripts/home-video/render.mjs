@@ -4,7 +4,7 @@
  *   node scripts/home-video/render.mjs stills <outDir> <film> <wide|tall> [t,t,t]
  *   node scripts/home-video/render.mjs video  <outDir> <film> <wide|tall>
  *
- * film is wall, orbit, line, calm, plant, unroll, first or zoom (films/). wide is the desktop video, tall the
+ * film is wall, orbit, line, calm, plant, unroll, first, zoom or glide (films/). wide is the desktop video, tall the
  * phone one. SCALE=0.4 makes small, quick stills; CRF sets the video quality.
  * Needs Google Chrome (set
  * CHROME to its path if it is not found) and ffmpeg (set FFMPEG, or have it on
@@ -24,6 +24,7 @@ mkdirSync(out, { recursive: true });
 const SIZES = {
   unroll: { wide: [1920, 1010], tall: [900, 1380] }, // fills the first screen
   zoom: { wide: [2520, 870], tall: [900, 1330] }, // so does this
+  glide: { wide: [2520, 870], tall: [900, 1330] }, // and this
   first: { wide: [2240, 878], tall: [1080, 760] },
 }[film] || { wide: [2080, 800], tall: [1080, 940] };
 const FORMATS = {
@@ -32,7 +33,7 @@ const FORMATS = {
 };
 const SCALE = Number(process.env.SCALE || 1);
 // As sharp as each film can be within about 1.7 MB (wide) and 1.4 MB (tall).
-const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 }, unroll: { wide: 23, tall: 24 }, first: { wide: 23, tall: 24 }, zoom: { wide: 25, tall: 26 } };
+const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 }, unroll: { wide: 23, tall: 24 }, first: { wide: 23, tall: 24 }, zoom: { wide: 25, tall: 26 }, glide: { wide: 25, tall: 28 } };
 const { file } = FORMATS[frame];
 const [w, h] = [FORMATS[frame].w, FORMATS[frame].h].map((n) => 2 * Math.round((n * SCALE) / 2));
 const crf = process.env.CRF || CRF[film][frame];

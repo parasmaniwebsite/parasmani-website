@@ -8,9 +8,10 @@ import * as plant from "./films/plant.js";
 import * as unroll from "./films/unroll.js";
 import * as first from "./films/first.js";
 import * as zoom from "./films/zoom.js";
+import * as glide from "./films/glide.js";
 
 const q = new URLSearchParams(location.search);
-const { makeFilm, DURATION, flat, studio } = { wall, orbit, line, calm, plant, unroll, first, zoom }[q.get("film")];
+const { makeFilm, DURATION, flat, studio } = { wall, orbit, line, calm, plant, unroll, first, zoom, glide }[q.get("film")];
 const num = (k, d) => Number(q.get(k) || d);
 const FPS = num("fps", 60);
 const SHUTTER = 0.2 / FPS; // short, so moving products stay sharp
