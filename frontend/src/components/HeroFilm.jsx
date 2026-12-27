@@ -10,12 +10,14 @@ import { afterPageLoad, keepItLight } from "../utils/lightLoading";
    it stuck half way: until then, or if it is late, blocked or stalls, the
    visitor simply sees the logo. The page never waits for it. It is left out
    with data saving or reduced motion on, and plays when the site is opened or
-   refreshed, not when a visitor comes back to Home from another page.
+   refreshed, not when a visitor comes back to Home from another page. It
+   never loops: it plays again only when the visitor has scrolled it out of
+   sight and comes back up to it.
 
    Files are served from public/ at fixed paths rather than imported: an
    indexable video needs a stable URL that the sitemap can name. They are
    rendered on pure white by scripts/home-video/films/glide.js, which is on the
-   hero-film-options branch only. Upright
+   film-update branch only. Upright
    screens get their own, squarer cut. */
 const FILM = "/videos/copper-product-range";
 const UPRIGHT = "(max-aspect-ratio: 4/5)";
@@ -87,7 +89,7 @@ const HeroFilm = () => {
     };
   }, []);
 
-  // Play it once. iPhones in Low Power Mode refuse until the visitor touches
+  // Play it once, and once more each time it is scrolled back to. iPhones in Low Power Mode refuse until the visitor touches
   // the page, so try again then, if the film is still on screen.
   useEffect(() => {
     if (!film) return undefined;
@@ -111,12 +113,27 @@ const HeroFilm = () => {
         setRunning(false);
       }
     }, 500);
+    let away = false; // scrolled right out of sight
+    const sight = new IntersectionObserver(
+      ([{ isIntersecting, intersectionRatio }]) => {
+        if (!isIntersecting) away = true;
+        else if (away && intersectionRatio >= 0.6) {
+          away = false;
+          if (!v.ended) return;
+          v.currentTime = 0; // the first frame is the logo too, so nothing jumps
+          play();
+        }
+      },
+      { threshold: [0, 0.6] },
+    );
+    sight.observe(v.parentElement);
     document.addEventListener("visibilitychange", play);
     document.addEventListener("touchend", touched);
     document.addEventListener("click", touched);
     play();
     return () => {
       clearInterval(guard);
+      sight.disconnect();
       document.removeEventListener("visibilitychange", play);
       document.removeEventListener("touchend", touched);
       document.removeEventListener("click", touched);
