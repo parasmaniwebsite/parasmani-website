@@ -69,11 +69,6 @@ export const pageMeta = {
     description:
       "Wrought copper fittings — elbows, tees, couplers, U-bends & reducers for clean brazed joints. Individually wrapped for HVAC/R, medical gas & plumbing.",
   },
-  "/vrf-copper-tubes": {
-    title: "VRF & VRV Copper Tubes | Parasmani and PTP K-Series",
-    description:
-      "Copper tubes and coils for VRF and VRV systems, in Parasmani and PTP K-Series. Sizes 1/4\" to 1 5/8\", wall, weight and pressure tables and tolerances.",
-  },
 
   // ── Industries ────────────────────────────────────────────────────────
   "/industry": {

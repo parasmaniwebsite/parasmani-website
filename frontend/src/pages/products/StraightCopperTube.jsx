@@ -200,7 +200,7 @@ const StraightCopperTube = () => {
                                     >
                                         <span
                                             className={`text-[16px] font-normal px-3 py-2 rounded-md mb-1.5 transition-colors tracking-wider ${isActive
-                                                    ? "bg-[#B65233] text-white"
+                                                    ? "bg-[#C68344] text-white"
                                                     : "bg-[#EDD9C5] text-[#464F71]"
                                                 }`}
                                         >
@@ -341,7 +341,7 @@ const StraightCopperTube = () => {
                         </button>
                         <button
                             onClick={() => navigate("/weight-calculator")}
-                            className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#B65233] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#9C4529] sm:w-[222px]"
+                            className="b2 h-[52px] w-full max-w-[222px] rounded-full bg-[#D58D43] font-normal leading-none tracking-normal text-white shadow-lg shadow-[#00000030] transition-all hover:bg-[#C67D55] sm:w-[222px]"
                         >
                             Calculate Weight
                         </button>

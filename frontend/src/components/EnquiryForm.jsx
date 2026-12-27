@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
 import { WHATSAPP_URL } from "./WhatsAppFloat.jsx";
 import { leadSource } from "../utils/leadSource";
 import { track, whatsappLink } from "../utils/analytics";
@@ -221,32 +222,16 @@ const COUNTRY_CODES = [
 ];
 
 const PRODUCT_OPTIONS = [
-  "Straight copper tubes",
-  "Pancake copper coils",
-  "Copper fittings",
-  "VRF copper tubes",
-  "Medical gas tubes",
-  "More than one product",
+  "Straight Copper Tubes",
+  "Pancake Copper Coils (Soft)",
+  "Copper Fittings",
+  "Insulation, Gas, or other Products",
 ];
 
-const DETAIL_FIELD =
-  "w-full border-b border-gray-400/80 bg-transparent pb-2 text-[14px] text-slate-800 placeholder-gray-500 outline-none focus:border-[#19234D]";
-
-const NO_DETAILS = { product: "", size: "", quantity: "", city: "" };
-
-/* The optional order details travel inside the message, so the team sees them
-   in the enquiry, the alert email and the export without any backend change. */
-const withDetails = (message, details) => {
-  const lines = [
-    ["Product", details.product],
-    ["Size", details.size],
-    ["Quantity", details.quantity],
-    ["Delivery city", details.city],
-  ]
-    .filter(([, value]) => value.trim())
-    .map(([label, value]) => `${label}: ${value.trim()}`);
-  return lines.length ? `${message.trim()}\n\n${lines.join("\n")}` : message.trim();
-};
+/* The chosen products travel inside the message, so the team sees them in the
+   enquiry, the alert email and the export without any backend change. */
+const withProducts = (message, products) =>
+  products.length ? `${message.trim()}\n\nProducts: ${products.join("; ")}` : message.trim();
 
 /**
  * Shared enquiry form — used inline on the Contact page and inside EnquiryModal.
@@ -261,7 +246,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     email: "",
     message: "",
   });
-  const [details, setDetails] = useState(NO_DETAILS);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   // Set when sending fails, so the visitor can still reach us on WhatsApp.
@@ -272,13 +257,18 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const dropdownRef = useRef(null);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const productsRef = useRef(null);
   const firstFieldRef = useRef(null);
 
-  // Close country code selection on external wrapper click
+  // Close the country code and product lists on a click outside them
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setDropdownOpen(false);
+      }
+      if (productsRef.current && !productsRef.current.contains(event.target)) {
+        setProductsOpen(false);
       }
     };
     document.addEventListener("mousedown", handleOutsideClick);
@@ -296,10 +286,11 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
     setWhatsappFallback("");
   };
 
-  const handleDetailChange = (e) => {
-    const { name, value } = e.target;
-    setDetails((prev) => ({ ...prev, [name]: value }));
-  };
+  // Kept in list order, whichever order they are ticked in.
+  const toggleProduct = (product) =>
+    setProducts((prev) =>
+      PRODUCT_OPTIONS.filter((option) => (option === product) !== prev.includes(option)),
+    );
 
   const handleCountrySelect = (code) => {
     setFormData((prev) => ({ ...prev, countryCode: code }));
@@ -336,7 +327,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
         countryCode: formData.countryCode,
         contactNumber: formData.contactNumber.trim(),
         email: formData.email.trim() || undefined,
-        message: withDetails(formData.message, details),
+        message: withProducts(formData.message, products),
         ...leadSource(),
         // Hidden "website" field: people never see it, bots fill it in.
         website: honeypotRef.current?.value || undefined,
@@ -345,12 +336,12 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
       if (!honeypotRef.current?.value) track("generate_lead", { form: "enquiry" });
       setSuccess("Thank you! Your enquiry has been submitted successfully.");
       setFormData({ fullName: "", countryCode: "91", contactNumber: "", email: "", message: "" });
-      setDetails(NO_DETAILS);
+      setProducts([]);
       setTimeout(() => setSuccess(""), 5000);
       onSuccess?.();
     } catch (err) {
       setError(err.response?.data?.message || "Your enquiry could not be sent. Please try again.");
-      const text = `Hi Parasmani, I am ${formData.fullName.trim()}. ${withDetails(formData.message, details)}`;
+      const text = `Hi Parasmani, I am ${formData.fullName.trim()}. ${withProducts(formData.message, products)}`;
       setWhatsappFallback(`${WHATSAPP_URL.split("?")[0]}?text=${encodeURIComponent(text)}`);
     } finally {
       setLoading(false);
@@ -400,7 +391,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             ref={firstFieldRef}
             type="text"
             name="fullName"
-            placeholder="Full Name"
+            placeholder="Full Name *"
             aria-label="Full name"
             autoComplete="name"
             value={formData.fullName}
@@ -471,7 +462,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           <input
             type="number"
             name="contactNumber"
-            placeholder="Contact"
+            placeholder="Contact *"
             aria-label="Contact number"
             autoComplete="tel-national"
             value={formData.contactNumber}
@@ -493,7 +484,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           <input
             type="email"
             name="email"
-            placeholder="Email (optional)"
+            placeholder="Email"
             aria-label="Email"
             autoComplete="email"
             value={formData.email}
@@ -508,12 +499,63 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           />
         </div>
 
+        {/* Products: any number, or none */}
+        <div
+          ref={productsRef}
+          className="relative z-20 border-b border-gray-400/80 pb-2 font-albert"
+          onKeyDown={(e) => {
+            if (e.key !== "Escape" || !productsOpen) return;
+            e.stopPropagation(); // or the pop-up around the form would close too
+            setProductsOpen(false);
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => setProductsOpen(!productsOpen)}
+            aria-expanded={productsOpen}
+            aria-controls="enquiry-products"
+            className="flex w-full cursor-pointer items-start justify-between gap-3 bg-transparent pr-2 text-left text-[14px]"
+          >
+            <span className={products.length ? "text-slate-800" : "text-gray-400"}>
+              {products.length ? products.join("; ") : "Products"}
+            </span>
+            <ChevronDown
+              aria-hidden="true"
+              className={`mt-0.5 h-4 w-4 shrink-0 text-slate-500 transition-transform ${productsOpen ? "rotate-180" : ""}`}
+            />
+          </button>
+
+          {productsOpen && (
+            <div
+              id="enquiry-products"
+              role="group"
+              aria-label="Products"
+              className="absolute left-0 right-0 top-full mt-2 rounded-xl border border-gray-200 bg-white py-1.5 shadow-lg"
+            >
+              {PRODUCT_OPTIONS.map((option) => (
+                <label
+                  key={option}
+                  className="flex cursor-pointer items-center gap-3 px-4 py-2.5 text-[14px] text-slate-700 hover:bg-slate-50"
+                >
+                  <input
+                    type="checkbox"
+                    checked={products.includes(option)}
+                    onChange={() => toggleProduct(option)}
+                    className="h-4 w-4 shrink-0 accent-[#19234D]"
+                  />
+                  {option}
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Message Layout */}
         <div className="relative border-b border-gray-400/80 pb-1 group">
           <textarea
             rows="2"
             name="message"
-            placeholder="Message"
+            placeholder="Message *"
             aria-label="Message"
             value={formData.message}
             onChange={handleChange}
@@ -534,57 +576,9 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           </div>
         </div>
 
-        {/* Optional: a visitor who skips this sends the same short form as before. */}
-        <details className="font-albert">
-          <summary className="cursor-pointer py-1 text-[14px] text-[#19234D]">Add order details (optional)</summary>
-          <div className="mt-5 grid gap-6 sm:grid-cols-2">
-            <select
-              name="product"
-              aria-label="Product"
-              value={details.product}
-              onChange={handleDetailChange}
-              className={`${DETAIL_FIELD} ${details.product ? "" : "text-slate-500"}`}
-            >
-              <option value="">Product</option>
-              {PRODUCT_OPTIONS.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-            <input
-              type="text"
-              name="size"
-              placeholder="Size, for example 5/8 inch x 1.0 mm"
-              aria-label="Size, for example 5/8 inch x 1.0 mm"
-              value={details.size}
-              onChange={handleDetailChange}
-              maxLength={120}
-              className={DETAIL_FIELD}
-            />
-            <input
-              type="text"
-              name="quantity"
-              placeholder="Quantity (kg, metres or pieces)"
-              aria-label="Quantity (kg, metres or pieces)"
-              value={details.quantity}
-              onChange={handleDetailChange}
-              maxLength={80}
-              className={DETAIL_FIELD}
-            />
-            <input
-              type="text"
-              name="city"
-              placeholder="Delivery city"
-              aria-label="Delivery city"
-              value={details.city}
-              onChange={handleDetailChange}
-              maxLength={80}
-              className={DETAIL_FIELD}
-            />
-          </div>
-        </details>
-
         {/* Action Button Layer */}
-        <div className="pt-4">
+        <div>
+          <p className="mb-5 text-[12px] text-slate-500 font-albert">* Required</p>
           <button
             type="submit"
             disabled={loading}

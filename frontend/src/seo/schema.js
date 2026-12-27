@@ -318,10 +318,6 @@ const BREADCRUMBS = {
     ["Products", "/products"],
     ["Copper Fittings", "/copper-fittings"],
   ],
-  "/vrf-copper-tubes": [
-    ["Products", "/products"],
-    ["VRF Copper Tubes", "/vrf-copper-tubes"],
-  ],
   "/industry": [["Industries", "/industry"]],
   "/hvac-refrigeration": [
     ["Industries", "/industry"],
@@ -437,23 +433,6 @@ export const PRODUCTS = {
       ["Hard temper (H)", "Rigid straight runs and risers, maximum pressure rating."],
       ["Half Hard temper (HH)", "General purpose for chiller plants and commercial HVAC."],
       ["Quarter Hard temper (QH)", "Field bending where tight radius changes are needed."],
-    ],
-  },
-  "/vrf-copper-tubes": {
-    name: "VRF Copper Tubes and Coils",
-    description:
-      "Seamless C12200 DHP copper tubes and coils for VRF and VRV refrigerant lines, in hard straight lengths and soft annealed coils to JIS H 3300 sizes. Available as Parasmani and as PTP K-Series.",
-    category: "Copper Tube",
-    brand: [{ "@id": BRAND_ID }, { "@type": "Brand", name: "PTP K-Series" }],
-    sizeRange: '1/4" - 1 5/8" (6.35 mm - 41.28 mm) outside diameter',
-    standards: ["JIS H 3300", "IS 10773"],
-    variesBy: [
-      "https://schema.org/size",
-      { "@type": "DefinedTerm", name: "Temper" },
-    ],
-    variants: [
-      ["Hard straight lengths", "3 m pipes for mains, risers and headers."],
-      ["Soft annealed coils", "15.24 m coils for branch lines to indoor units."],
     ],
   },
   "/pancake-copper-coil": {

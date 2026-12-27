@@ -37,5 +37,15 @@ export const FAQ_DATA = [
     id: "faq-6",
     question: "Do you supply test certificates with every batch?",
     answer: "Yes. Mill test certificates (MTC) covering chemical composition, mechanical properties (tensile, yield, elongation), and dimensional inspection are available on request for every batch. For large project orders, third-party lab reports can be arranged. Mention your documentation requirement at the enquiry stage."
+  },
+  {
+    id: "faq-7",
+    question: "What wall thickness is used for VRF copper pipe?",
+    answer: "Our VRF tube has a 0.80 mm wall in sizes from 1/4\" to 7/8\", with a 1.00 mm option from 5/8\". Larger sizes go up to 1.43 mm at 1 5/8\". Always match the wall to the equipment maker's table for your refrigerant."
+  },
+  {
+    id: "faq-8",
+    question: "What is the difference between Parasmani and PTP K-Series for VRF?",
+    answer: "The VRF tube is the same: same copper, sizes, wall thickness, tests and documents. Only the brand name on the tube is different. Parasmani is our brand for every use, and PTP K-Series is our brand for HVAC/R. Choose the one approved for your project."
   }
 ];
