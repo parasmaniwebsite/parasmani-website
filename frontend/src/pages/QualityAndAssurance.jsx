@@ -175,9 +175,11 @@ const QualityAndAssurance = () => {
 
       {/* ================= SECTION 1: HERO HEADER ================= */}
       <section
-        className="relative w-full min-h-[220px] md:min-h-[260px] lg:min-h-[280px] flex items-center overflow-hidden border-b border-gray-100 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-        style={{ backgroundImage: `url(${qaHeroimg})` }}
+        className="relative w-full min-h-[220px] md:min-h-[260px] lg:min-h-[280px] flex items-center overflow-hidden border-b border-gray-100"
       >
+        {/* A real image, not a CSS background: the browser finds it at once
+            and loads it before the pictures further down. */}
+        <img src={qaHeroimg} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         {/* Left-focused subtle white overlay to guarantee readability on smaller screens */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent md:bg-none z-10" />
 
@@ -298,7 +300,7 @@ const QualityAndAssurance = () => {
                   <motion.img
                     whileHover={{ y: -8, scale: 1.03 }}
                     transition={{ type: "spring", stiffness: 250, damping: 18 }}
-                    src={step.img}
+                    loading="lazy" src={step.img}
                     alt={step.title}
                     className="w-full h-full object-contain object-center"
                   />
@@ -355,6 +357,7 @@ const QualityAndAssurance = () => {
           <img
             src={QAimg}
             alt="Quality checking unit machinery"
+            loading="lazy"
             className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
           />
         </motion.div>
@@ -451,10 +454,10 @@ const QualityAndAssurance = () => {
                    <div className="bg-[#18234D] w-full aspect-[10/9] p-6 sm:p-8 md:p-12 flex items-center justify-center relative rounded-t-2xl overflow-hidden"
                         style={{ backgroundImage: `url(${testingAndInspectionBG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
                         <div className={`absolute inset-0 bg-[#18234D]/95 transition-opacity ${showsPhoto(idx) ? "opacity-0" : "opacity-100"}`} />
-                        <img src={grid} alt="grid" className={`absolute inset-0 w-full h-full object-cover mix-blend-screen ${showsPhoto(idx) ? "opacity-0" : "opacity-70"}`} />
+                        <img src={grid} fetchPriority="low" alt="grid" className={`absolute inset-0 w-full h-full object-cover mix-blend-screen ${showsPhoto(idx) ? "opacity-0" : "opacity-70"}`} />
                         <div className={`absolute inset-0 bg-white transition-opacity ${showsPhoto(idx) ? "opacity-100" : "opacity-0"}`} />
                         <div className={`absolute inset-0 z-10 flex items-center justify-center ${showsPhoto(idx) ? "p-0" : "p-6 sm:p-8 md:p-12"}`}>
-                           <img src={showsPhoto(idx) ? card.img2 : card.img} alt={card.title} className={`w-full h-full object-cover ${showsPhoto(idx) ? "scale-100" : "scale-[0.96]"}`} />
+                           <img src={showsPhoto(idx) ? card.img2 : card.img} fetchPriority="low" alt={card.title} className={`w-full h-full object-cover ${showsPhoto(idx) ? "scale-100" : "scale-[0.96]"}`} />
                         </div>
                    </div>
                    <div className="p-6 md:p-8 bg-white flex items-center justify-center text-center min-h-[110px]">

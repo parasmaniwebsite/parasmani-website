@@ -414,7 +414,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             <button
               type="button"
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="bg-transparent outline-none text-[14px] text-slate-700 font-albert mr-2 cursor-pointer pr-1 flex items-center gap-0.5 whitespace-nowrap"
+              className="bg-transparent outline-none text-[14px] pointer-coarse:text-[16px] text-slate-700 font-albert mr-2 cursor-pointer pr-1 flex items-center gap-0.5 whitespace-nowrap"
             >
               +{formData.countryCode}
               <span className="text-[10px] text-slate-400/80 select-none">▼</span>
@@ -514,7 +514,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             onClick={() => setProductsOpen(!productsOpen)}
             aria-expanded={productsOpen}
             aria-controls="enquiry-products"
-            className="flex w-full cursor-pointer items-start justify-between gap-3 bg-transparent pr-2 text-left text-[14px]"
+            className="flex w-full cursor-pointer items-start justify-between gap-3 bg-transparent pr-2 text-left text-[14px] pointer-coarse:text-[16px]"
           >
             <span className={products.length ? "text-slate-800" : "text-gray-400"}>
               {products.length ? products.join("; ") : "Interested in"}

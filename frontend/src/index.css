@@ -211,17 +211,7 @@ body {
     line-height: 1;
   }
 
-  /* An iPhone zooms the whole page in when a box with text under 16px is tapped.
- * Outside the layers, so it wins over the utility classes on the boxes. */
-@media (pointer: coarse) {
-  input:not([type="checkbox"], [type="radio"], [type="range"]),
-  select,
-  textarea {
-    font-size: 16px;
-  }
-}
-
-/* Enquire Now in the menu bar, and only there: the plain navy button, with a faint
+  /* Enquire Now in the menu bar, and only there: the plain navy button, with a faint
      blue glow inside it that comes and goes every 2.8 s. Only the glow's
      strength changes, so it costs the page nothing. Keep it faint: white text
      on it must stay easy to read. */
@@ -388,5 +378,16 @@ body {
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+/* An iPhone zooms the whole page in when a box with text under 16px is tapped.
+   This must stay outside every @layer: only there does it win over the
+   utility classes on the boxes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
