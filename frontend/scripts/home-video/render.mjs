@@ -26,6 +26,7 @@ const SIZES = {
   zoom: { wide: [2520, 870], tall: [900, 1330] }, // so does this
   glide: { wide: [2520, 870], tall: [900, 1330] }, // and this
   first: { wide: [2240, 878], tall: [1080, 760] },
+  navlogo: { wide: [384, 144], tall: [384, 144] }, // the menu bar logo: see logo-moving.py
 }[film] || { wide: [2080, 800], tall: [1080, 940] };
 const FORMATS = {
   wide: { w: SIZES.wide[0], h: SIZES.wide[1], file: `${film}.mp4` },
@@ -33,7 +34,7 @@ const FORMATS = {
 };
 const SCALE = Number(process.env.SCALE || 1);
 // As sharp as each film can be within about 1.7 MB (wide) and 1.4 MB (tall).
-const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 }, unroll: { wide: 23, tall: 24 }, first: { wide: 23, tall: 24 }, zoom: { wide: 25, tall: 26 }, glide: { wide: 25, tall: 28 } };
+const CRF = { wall: { wide: 26, tall: 26 }, orbit: { wide: 24, tall: 25 }, line: { wide: 22, tall: 23 }, calm: { wide: 20, tall: 20 }, plant: { wide: 28, tall: 28 }, unroll: { wide: 23, tall: 24 }, first: { wide: 23, tall: 24 }, zoom: { wide: 25, tall: 26 }, glide: { wide: 25, tall: 28 }, navlogo: { wide: 20, tall: 20 } };
 const { file } = FORMATS[frame];
 const [w, h] = [FORMATS[frame].w, FORMATS[frame].h].map((n) => 2 * Math.round((n * SCALE) / 2));
 const crf = process.env.CRF || CRF[film][frame];

@@ -41,15 +41,15 @@ import {
 import { REST, buildFitting, centred, fittingMats } from "../../../src/components/product3d/fittingsScene.js";
 import markUrl from "../../../src/assets/favicon.webp";
 
-export const DURATION = 9.6; // seconds of film
+export const DURATION = 10.2; // seconds of film
 /* The part of the frame's height above the heading. */
 const ZONE = { wide: 0.69, tall: 0.65 };
 export const flat = true; // draws itself, without the shared studio
 
 const TAU = Math.PI * 2;
 const { lerp, clamp } = THREE.MathUtils;
-const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-const inOut = (x) => x * x * x * (x * (6 * x - 15) + 10);
+export const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+export const inOut = (x) => x * x * x * (x * (6 * x - 15) + 10);
 
 /* Smooth curve through keys [time, ...values] (monotone in time, no stops at
    the keys). */
@@ -78,23 +78,28 @@ const UNBEND = [0.35, 2.65]; // which opens and unbends
 const PRINT = [2.2, 2.8]; // and shows its print
 // Everything below, and the tracks of size and camera, count from here.
 const LATER = 0.6;
-const WIND = [2.75, 6.0];
-const CLOSE = [6.15, 7.05]; // the coil tips over
-const OPEN = [6.45, 7.45]; // the fittings open out
-const GATHER = [7.75, 8.45];
-const MARK = [7.95, 8.85];
+const WIND = [3.35, 6.6]; // until then the whole tube is held in view, cap to cap
+const CLOSE = [6.75, 7.65]; // the coil tips over
+const OPEN = [7.05, 8.05]; // the fittings open out
+const GATHER = [8.35, 9.05];
+const MARK = [8.55, 9.45];
 
 /* ---------- Tube that winds into a coil ----------
    Always an Archimedean spiral of some number of turns and length: with
    almost no turns that is a straight tube. Turns are never closer than the
    pitch, so the tube cannot cut through itself on the way. */
-const START = { len: 22, R: 1, dip: 0 };
+export const START = { len: 22, R: 1, dip: 0 };
 /* The coil has the proportions of the product 3D coil (buildCoil): 14 close
    turns of thin tube, seen square from the front. */
 const PITCH = 0.074 / 0.034; // step per turn, in tube radii
 const END = { turns: 14, R: 0.121, r0: (0.121 * 0.62) / 0.034 };
-END.pitch = END.R * PITCH;
-END.len = TAU * END.turns * (END.r0 + (END.turns * END.pitch) / 2);
+/* Another coil: fewer turns of thicker tube, for pictures seen very small. */
+export const setCoil = (coil = {}) => {
+  Object.assign(END, coil);
+  END.pitch = END.R * PITCH;
+  END.len = TAU * END.turns * (END.r0 + (END.turns * END.pitch) / 2);
+};
+setCoil();
 const SEGS = 2600;
 const PRINTS = [0.155, 0.5, 0.845, 0.3275, 0.6725]; // the last two only once it is a coil
 
@@ -130,7 +135,7 @@ const dress = (mat, k) => {
   mat.envMapRotation.x = (k * Math.PI) / 2;
 };
 
-const fade = (object, shown) =>
+export const fade = (object, shown) =>
   object.traverse((o) => {
     if (!o.isMesh) return;
     o.material.userData.ink ??= o.material.transparent; // the prints are see-through anyway
@@ -140,7 +145,10 @@ const fade = (object, shown) =>
     o.material.transparent = clear;
   });
 
-const buildWindingTube = (maxAniso) => {
+/* `print` is the marking: how many dots long, how to draw it, and its height as
+   a share of the way round the straight tube. */
+const PRINT_LINE = { cols: printCols(), draw: drawPrintLine, height: 0.15 };
+export const buildWindingTube = (maxAniso, print = PRINT_LINE) => {
   const group = new THREE.Group();
   const add = (geo, mat) => {
     const m = new THREE.Mesh(geo, mat);
@@ -154,13 +162,13 @@ const buildWindingTube = (maxAniso) => {
   group.add(...caps, ...plugs);
 
   const pitch = 16;
-  const lineLen = printCols() * pitch;
+  const lineLen = print.cols * pitch;
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(lineLen * 1.04);
   canvas.height = 11 * pitch;
   const c = canvas.getContext("2d");
   c.translate(lineLen * 0.02, 2 * pitch);
-  drawPrintLine(c, pitch);
+  print.draw(c, pitch);
   const prints = PRINTS.map(() => {
     const m = add(grid(240, 12), printMaterial(canvas, maxAniso));
     m.renderOrder = 2;
@@ -276,9 +284,9 @@ const buildWindingTube = (maxAniso) => {
       placeCap(cap, end.set(q.x - s.cx, q.y - s.cy, 0), dir.set(q.tx, q.ty, 0).multiplyScalar(i ? 1 : -1));
       cap.scale.setScalar(s.R * (bent ? bent.caps : 1));
     });
-    const letters = lerp(0.105, 0.27, k); // print height as a share of the way round
+    const letters = lerp(print.height, 0.27, k);
     const share = (letters * TAU * s.R * canvas.width) / canvas.height / s.len;
-    const off = 0.055 * (1 - k); // on the coil the print faces us
+    const off = -0.085 * (1 - k); // below the dark reflection; on the coil it faces us
     prints.forEach((m, i) => {
       // One print on the straight tube, the rest as it gets longer.
       const on = i === 1 ? printed : seg(k, 0.55 + 0.1 * (i > 2), 0.85 + 0.1 * (i > 2));
@@ -288,7 +296,7 @@ const buildWindingTube = (maxAniso) => {
       if (on) fill(m.geometry, s, PRINTS[i] - share / 2, PRINTS[i] + share / 2, s.R * 1.003, off - letters / 2, off + letters / 2, roll);
     });
   };
-  return { group, set, skin, reach: (k) => shape(k).reach };
+  return { group, set, skin, caps, reach: (k) => shape(k).reach };
 };
 
 /* ---------- PT mark, cut from the site's logo file ----------
@@ -431,7 +439,7 @@ const middleLine = (outer, inner) => {
   return { len, heading, mid: even.reduce((v, p) => v.add(p), new THREE.Vector2()).divideScalar(LINE_N + 1) };
 };
 
-const buildMark = (img, maxAniso) => {
+export const buildMark = (img, maxAniso) => {
   const { f, gw, gh, height } = markField(img);
   const loops = traceField(f, gw, gh);
   const px = height / 192; // the bevel below is in 192nds of the height
@@ -567,6 +575,84 @@ const bentTube = (line, e, { size, x }) => {
   };
 };
 
+/* ---------- Averaging many draws ----------
+   Returns render(t, dt). `lift` moves the middle of the picture up by that
+   share of half the height, to aim at the middle of the zone. */
+export const averaged = ({ renderer, scene, camera, pose, width, height, samples, lift = 0 }) => {
+  const type = THREE.HalfFloatType;
+  const one = new THREE.WebGLRenderTarget(width, height, { type, samples: 0 });
+  const sum = new THREE.WebGLRenderTarget(width, height, { type: THREE.FloatType, depthBuffer: false });
+  const quadScene = new THREE.Scene();
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = (fragment, extra) =>
+    new THREE.ShaderMaterial({
+      uniforms: { map: { value: null }, w: { value: 1 } },
+      vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+      fragmentShader: `uniform sampler2D map; uniform float w; varying vec2 q; void main() { ${fragment} }`,
+      depthTest: false,
+      depthWrite: false,
+      ...extra,
+    });
+  // Each draw gets three's own Neutral tone curve, as on the site, and pure
+  // white wherever there is no product.
+  const addMat = quad(
+    `vec4 s = texture2D(map, q);
+    vec3 c = s.rgb / max(s.a, 1e-4);
+    float x = min(c.r, min(c.g, c.b));
+    c -= x < 0.08 ? x - 6.25 * x * x : 0.04;
+    float p = max(c.r, max(c.g, c.b));
+    if (p >= 0.76) {
+      float n = 1.0 - 0.0576 / (p + 0.24 - 0.76);
+      c = mix(vec3(n), c * n / p, 1.0 / (0.15 * (p - n) + 1.0));
+    }
+    gl_FragColor = vec4(mix(vec3(1.0), c, s.a) * w, 1.0);`,
+    { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor },
+  );
+  const showMat = quad(
+    "vec3 c = clamp(texture2D(map, q).rgb / w, 0.0, 1.0); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)), 1.0);",
+    { blending: THREE.NoBlending },
+  );
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), addMat);
+  quadScene.add(face);
+
+  const halton = (i, b) => {
+    let f = 1;
+    let r = 0;
+    for (let n = i; n > 0; n = Math.floor(n / b)) {
+      f /= b;
+      r += f * (n % b);
+    }
+    return r;
+  };
+
+  const render = (time, dt = 0) => {
+    renderer.setRenderTarget(sum);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    for (let i = 0; i < samples; i += 1) {
+      pose(time + dt * ((i + 0.5) / samples - 0.5));
+      camera.updateProjectionMatrix();
+      const e = camera.projectionMatrix.elements;
+      e[8] += ((halton(i + 1, 2) - 0.5) * 2) / width;
+      e[9] += ((halton(i + 1, 3) - 0.5) * 2) / height - lift;
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+      renderer.setRenderTarget(one);
+      renderer.clear();
+      renderer.render(scene, camera);
+      renderer.setRenderTarget(sum);
+      face.material = addMat;
+      addMat.uniforms.map.value = one.texture;
+      renderer.render(quadScene, quadCam);
+    }
+    renderer.setRenderTarget(null);
+    face.material = showMat;
+    showMat.uniforms.map.value = sum.texture;
+    showMat.uniforms.w.value = samples;
+    renderer.render(quadScene, quadCam);
+  };
+  return render;
+};
+
 /* Where each fitting hangs: wide frame, then tall frame. x, y, z, size,
    then its turn (x, y, z) and how fast it tumbles. The whole group is then
    measured and moved to sit exactly in the middle (see fitting the group). */
@@ -584,7 +670,6 @@ export async function makeFilm(width, height, samples = 12) {
   img.src = markUrl;
   await img.decode();
   const tall = width / height < 1.3;
-  START.len = tall ? 22 : 32;
   START.dip = tall ? 0 : 0.2; // the wide frame has little height to spare
   const zone = tall ? ZONE.tall : ZONE.wide;
 
@@ -627,38 +712,37 @@ export async function makeFilm(width, height, samples = 12) {
   const W = Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
   const SAFE = tall ? 0.88 : 0.58;
   // The camera only swings round; it never moves in or out. How large the tube
-  // is seen is set directly, as the share of the half width it reaches: all of
-  // it in frame, a little closer, then the coil, which only grows as it winds.
+  // is seen is set directly, as the share of the half width it reaches: always
+  // all of it in frame, from cap to cap, then the coil, which only grows as it winds.
   const FAR = tall ? 21 : 26;
   const fits1 = Math.min(W * SAFE, H * 0.9) * 0.92;
   const line = 0.94 * W * SAFE; // a line's smooth reach is a little under its true one
   const size1 = track([
     [0, line],
-    [1.9, line],
-    [2.9, line * 1.38],
-    [4.0, fits1 * (tall ? 0.7 : 0.8)],
-    [5.9, fits1],
-    [9, fits1],
+    [3.5, line],
+    [4.6, fits1 * (tall ? 0.7 : 0.8)],
+    [6.5, fits1],
+    [9.6, fits1],
   ]);
   const cam1 = track(
     tall
       ? [
           [0, 0, 0, FAR, 0, 0, 0, 0],
           [1.7, 0, 0, FAR, 0, 0, 0, 0],
-          [2.4, -4.5, 2.2, FAR * 0.97, 0, 0, 0, -0.14],
-          [3.1, -7.5, 3.4, FAR * 0.92, 0, 0, 0, -0.32],
-          [4.6, -3.2, 1.6, FAR * 0.98, 0, 0, 0, -0.16],
-          [6.0, 0, 0, FAR, 0, 0, 0, 0],
-          [9, 0, 0, FAR, 0, 0, 0, 0],
+          [2.5, -4.6, 1.8, FAR * 0.98, -0.2, 0, 0, -0.12],
+          [3.5, -5.6, 2.2, FAR * 0.97, -0.2, 0, 0, -0.16],
+          [5.2, -2.4, 1.2, FAR * 0.99, 0, 0, 0, -0.1],
+          [6.6, 0, 0, FAR, 0, 0, 0, 0],
+          [9.6, 0, 0, FAR, 0, 0, 0, 0],
         ]
       : [
           [0, 0, 0, FAR, 0, 0, 0, 0],
           [1.7, 0, 0, FAR, 0, 0, 0, 0],
-          [2.4, -7, 1.8, FAR * 0.96, 0, 0, 0, -0.04],
-          [3.1, -11, 2.8, FAR * 0.9, 0, 0, 0, -0.09],
-          [4.6, -4.6, 1.2, FAR * 0.98, 0, 0, 0, -0.04],
-          [6.0, 0, 0, FAR, 0, 0, 0, 0],
-          [9, 0, 0, FAR, 0, 0, 0, 0],
+          [2.5, -8.2, 1.6, FAR * 0.97, -1.7, 0, 0, -0.04],
+          [3.5, -9.4, 2, FAR * 0.96, -2, 0, 0, -0.05],
+          [5.2, -3.6, 1, FAR * 0.99, 0, 0, 0, -0.03],
+          [6.6, 0, 0, FAR, 0, 0, 0, 0],
+          [9.6, 0, 0, FAR, 0, 0, 0, 0],
         ],
   );
 
@@ -706,7 +790,7 @@ export async function makeFilm(width, height, samples = 12) {
 
   const placeFits = (t, open, gone) => {
     film(fitStage, [mid.x, mid.y, D, mid.x, mid.y, 0, 0]);
-    const s = t - 7.6;
+    const s = t - 8.2;
     fits.forEach((f, i) => {
       const [x, y, z, size] = f.place;
       const e = inOut(clamp(open * 1.25 - i * 0.05, 0, 1)) * (1 - inOut(clamp(gone * 1.2 - i * 0.04, 0, 1)));
@@ -722,7 +806,7 @@ export async function makeFilm(width, height, samples = 12) {
   {
     const v = new THREE.Vector3();
     for (let pass = 0; pass < 6; pass += 1) {
-      placeFits(7.6, 1, 0);
+      placeFits(8.2, 1, 0);
       scene.updateMatrixWorld(true);
       const b = [1e9, -1e9, 1e9, -1e9];
       fitStage.traverse((o) => {
@@ -780,78 +864,7 @@ export async function makeFilm(width, height, samples = 12) {
     if (leaving) fade(mark.inside, 1 - inOut(seg(less, 0.3, 0.95)));
   };
 
-  /* ---------- Averaging many draws ---------- */
-  const type = THREE.HalfFloatType;
-  const one = new THREE.WebGLRenderTarget(width, height, { type, samples: 0 });
-  const sum = new THREE.WebGLRenderTarget(width, height, { type: THREE.FloatType, depthBuffer: false });
-  const quadScene = new THREE.Scene();
-  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const quad = (fragment, extra) =>
-    new THREE.ShaderMaterial({
-      uniforms: { map: { value: null }, w: { value: 1 } },
-      vertexShader: "varying vec2 q; void main() { q = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-      fragmentShader: `uniform sampler2D map; uniform float w; varying vec2 q; void main() { ${fragment} }`,
-      depthTest: false,
-      depthWrite: false,
-      ...extra,
-    });
-  // Each draw gets three's own Neutral tone curve, as on the site, and pure
-  // white wherever there is no product.
-  const addMat = quad(
-    `vec4 s = texture2D(map, q);
-    vec3 c = s.rgb / max(s.a, 1e-4);
-    float x = min(c.r, min(c.g, c.b));
-    c -= x < 0.08 ? x - 6.25 * x * x : 0.04;
-    float p = max(c.r, max(c.g, c.b));
-    if (p >= 0.76) {
-      float n = 1.0 - 0.0576 / (p + 0.24 - 0.76);
-      c = mix(vec3(n), c * n / p, 1.0 / (0.15 * (p - n) + 1.0));
-    }
-    gl_FragColor = vec4(mix(vec3(1.0), c, s.a) * w, 1.0);`,
-    { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor },
-  );
-  const showMat = quad(
-    "vec3 c = clamp(texture2D(map, q).rgb / w, 0.0, 1.0); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)), 1.0);",
-    { blending: THREE.NoBlending },
-  );
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), addMat);
-  quadScene.add(face);
-
-  const halton = (i, b) => {
-    let f = 1;
-    let r = 0;
-    for (let n = i; n > 0; n = Math.floor(n / b)) {
-      f /= b;
-      r += f * (n % b);
-    }
-    return r;
-  };
-
-  const render = (time, dt = 0) => {
-    renderer.setRenderTarget(sum);
-    renderer.setClearColor(0x000000, 0);
-    renderer.clear();
-    for (let i = 0; i < samples; i += 1) {
-      pose(time + dt * ((i + 0.5) / samples - 0.5));
-      camera.updateProjectionMatrix();
-      const e = camera.projectionMatrix.elements;
-      e[8] += ((halton(i + 1, 2) - 0.5) * 2) / width;
-      e[9] += ((halton(i + 1, 3) - 0.5) * 2) / height - (1 - zone); // aimed at the middle of the zone
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      renderer.setRenderTarget(one);
-      renderer.clear();
-      renderer.render(scene, camera);
-      renderer.setRenderTarget(sum);
-      face.material = addMat;
-      addMat.uniforms.map.value = one.texture;
-      renderer.render(quadScene, quadCam);
-    }
-    renderer.setRenderTarget(null);
-    face.material = showMat;
-    showMat.uniforms.map.value = sum.texture;
-    showMat.uniforms.w.value = samples;
-    renderer.render(quadScene, quadCam);
-  };
+  const render = averaged({ renderer, scene, camera, pose, width, height, samples, lift: 1 - zone });
 
   return { canvas: renderer.domElement, render };
 }
