@@ -16,12 +16,12 @@ const Home = () => {
       {/* Page Section Block Components */}
       <ProductsSection />
       <FeaturesSection />
-      <ManufacturerSection />
-      <BrandsServed />
       <AboutStats />
-      <InsightsSection />
-      <HVACSolutions />
+      <BrandsServed />
       <Apollo />
+      <ManufacturerSection />
+      <HVACSolutions />
+      <InsightsSection />
     </div>
   );
 };

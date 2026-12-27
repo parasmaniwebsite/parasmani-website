@@ -141,10 +141,10 @@ const InsightsSection = ({
         {/* Header Area */}
         <div className="mb-[40px] flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <h2 className="h2 tracking-wide text-[#272727] leading-[1.1] mb-4">
+            <h2 className="h2 tracking-tight text-[#272727] mb-4">
               {heading}
             </h2>
-            <p className="p2 font-albert text-[#272727] opacity-85 max-w-[800px]">
+            <p className="p2 font-albert text-[#454545] max-w-[800px]">
               {intro}
             </p>
           </div>
@@ -213,7 +213,7 @@ const InsightsSection = ({
                       {/* Content Area */}
                       <div className="p-6 flex flex-col flex-1 justify-between">
                         <div>
-                          <span className="block font-albert text-[13px] font-medium text-[#272727] opacity-30 mb-4">
+                          <span className="block font-albert text-[13px] font-medium text-[#666666] mb-4">
                             {item.date}
                           </span>
                           <h3 className="font-albert font-extralight text-[20px] text-[#272727] leading-[1.2] mb-4 group-hover:text-[#C67D55] transition-colors line-clamp-2">

@@ -14,7 +14,7 @@ const HVACSolutions = () => {
       <div className="max-w-[1269px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-16">
         {/* Left Content Column */}
         <div className="max-w-[620px]">
-          <h2 className="h2 mb-[10px] leading-[1.1] tracking-wide text-[#4A4A4A]">
+          <h2 className="h2 mb-[10px] tracking-tight text-[#272727]">
             Complete HVAC Solutions
           </h2>
 
@@ -22,7 +22,7 @@ const HVACSolutions = () => {
             K-Flex | Refron | Active
           </h3>
 
-          <p className="font-albert text-[17px] font-normal leading-[1.35] tracking-wide text-[#4A4A4A]">
+          <p className="p2 font-albert leading-[1.7] text-[#454545]">
             Alongside our copper tubes, we offer complementary HVAC products–
             insulation, condensate drain pumps, and refrigerant gases like R32,
             R410A and more, giving contractors and installers a single, reliable source and simplifying

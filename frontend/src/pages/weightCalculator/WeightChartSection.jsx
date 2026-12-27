@@ -1,3 +1,4 @@
+import SwipeTable from "../../components/SwipeTable";
 import { Link } from "react-router-dom";
 import { CHART_SIZES, CHART_WALLS, chartWeight } from "./weightChartData";
 
@@ -24,7 +25,7 @@ export default function WeightChartSection() {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-gray-100">
+        <SwipeTable className="rounded-2xl border border-gray-100">
           <table className="w-full min-w-[720px] border-collapse text-center table-auto">
             <caption className="sr-only">Copper pipe weight in kg per metre by outside diameter and wall thickness</caption>
             <thead>
@@ -58,7 +59,7 @@ export default function WeightChartSection() {
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
 
         <p className="text-xs sm:text-[13px] text-[#646C88] mt-4 font-albert">
           Weights in kg per metre, based on copper density 8.94 g/cm³. Actual weight varies within

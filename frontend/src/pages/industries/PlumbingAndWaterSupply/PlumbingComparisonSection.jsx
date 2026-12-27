@@ -1,3 +1,4 @@
+import SwipeTable from "../../../components/SwipeTable";
 import React from "react";
 
 // ============================================================================
@@ -109,7 +110,7 @@ const PlumbingComparisonSection = () => {
         <span className="eyebrow-2 font-albert tracking-[0.3em] text-[#C43A26] uppercase block">
           Material Comparison
         </span>
-        <h2 className="h2 text-[#111827] leading-tight tracking-tight mt-2 mb-8">
+        <h2 className="h2 text-[#272727] leading-tight tracking-tight mt-2 mb-8">
           Why copper. The evidence.
         </h2>
         <p className="p2 font-albert font-normal leading-[18px] text-[#4A4A4A] max-w-[760px] antialiased">
@@ -126,7 +127,7 @@ const PlumbingComparisonSection = () => {
           Copper vs Alternatives — Plumbing Material Comparison
         </h4>
 
-        <div className="w-full overflow-x-auto border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+        <SwipeTable className="border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
           <table className="w-full min-w-[750px] border-collapse text-left font-albert">
             <thead>
               <tr className="bg-[#EDD9C5] border-b border-[#E5E7EB] font-albert text-[16px] tracking-wide text-[#272727]">
@@ -168,7 +169,7 @@ const PlumbingComparisonSection = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
       </div>
 
       {/* 3. Table 2: Standard Plumbing Sizes */}
@@ -177,7 +178,7 @@ const PlumbingComparisonSection = () => {
           Parasmani Copper Tube — Standard Plumbing Sizes
         </h4>
 
-        <div className="w-full overflow-x-auto border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+        <SwipeTable className="border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
           <table className="w-full min-w-[600px] border-collapse text-left font-albert">
             <thead>
               <tr className="bg-[#EDD9C5] border-b border-[#E5E7EB] font-albert text-[16px] tracking-wide text-[#272727]">
@@ -210,7 +211,7 @@ const PlumbingComparisonSection = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
       </div>
 
       {/* 4. Footnote Disclaimer Container */}

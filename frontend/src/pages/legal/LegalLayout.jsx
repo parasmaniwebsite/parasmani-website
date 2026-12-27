@@ -191,7 +191,7 @@ const LegalLayout = ({
                     <span className="font-albert text-[13px] font-light tabular-nums text-[#C68344]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h2 className="h2 tracking-tight text-[#18234D]">
+                    <h2 className="h2 tracking-tight text-[#272727]">
                       {s.heading}
                     </h2>
                   </div>

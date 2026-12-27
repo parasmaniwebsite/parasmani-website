@@ -81,7 +81,7 @@ const CleanlinessProtocol = () => {
           <span className="eyebrow-2 font-albert tracking-[0.3em] text-[#C43A26] uppercase block mb-1">
             INTERNAL CLEANLINESS PROTOCOL
           </span>
-          <h2 className="h2 text-[#111827] leading-tight tracking-tight">
+          <h2 className="h2 text-[#272727] leading-tight tracking-tight">
             What Parasmani does inside, matters most.
           </h2>
           <p className="p2 font-albert leading-relaxed text-[#6B7280] pt-1 max-w-2xl mx-auto">

@@ -30,7 +30,7 @@ function FAQItem({ id, question, answer, isOpen, onToggle }) {
 
       <div
         className="overflow-hidden transition-all duration-300 ease-in-out"
-        style={{ maxHeight: isOpen ? "400px" : "0px", opacity: isOpen ? 1 : 0 }}
+        style={{ maxHeight: isOpen ? "700px" : "0px", opacity: isOpen ? 1 : 0 }}
       >
         <div className="pb-7 text-[13px] font-albert font-light text-[#4A4A4A] leading-[1.65] max-w-[900px]">
           {answer}

@@ -31,10 +31,10 @@ export default function InfrastructureSection() {
       
       {/* 1. Header Typography Area Block */}
       <div className="max-w-[1200px] mx-auto text-center px-6 mb-10">
-        <span className="eyebrow-2 tracking-[0.3em] uppercase text-[#D25A3B] block mb-3">
+        <span className="eyebrow-2 tracking-[0.3em] uppercase text-[#C43A26] block mb-3">
           WHAT WE’VE BUILT
         </span>
-        <h2 className="h2 text-[#1A1A1A] tracking-tight">
+        <h2 className="h2 text-[#272727] tracking-tight">
           Infrastructure That Powers Production
         </h2>
         <p className="p2 leading-[1.6] text-[#555555] max-w-[740px] mx-auto mt-4 font-normal">

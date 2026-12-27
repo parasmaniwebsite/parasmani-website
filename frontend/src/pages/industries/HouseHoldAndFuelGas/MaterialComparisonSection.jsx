@@ -1,3 +1,4 @@
+import SwipeTable from "../../../components/SwipeTable";
 import React from 'react';
 
 // ============================================================================
@@ -69,7 +70,7 @@ const MaterialComparisonSection = () => {
           Copper vs Alternatives — Gas Piping Safety
         </h4>
         
-        <div className="w-full overflow-x-auto border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+        <SwipeTable className="border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
           <table className="w-full min-w-[700px] border-collapse text-left font-albert">
             <thead>
               <tr className="bg-[#EDD9C5] border-b border-[#E5E7EB] font-albert text-[16px] tracking-wide text-[#272727]">
@@ -96,7 +97,7 @@ const MaterialComparisonSection = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
       </div>
 
       {/* 3. Table 2 Container: Sizing Guide */}
@@ -105,7 +106,7 @@ const MaterialComparisonSection = () => {
           Parasmani Copper Tube — Typical Gas Piping Sizes
         </h4>
         
-        <div className="w-full overflow-x-auto border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
+        <SwipeTable className="border border-[#E5E7EB] rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.01)]">
           <table className="w-full min-w-[600px] border-collapse text-left font-albert">
             <thead>
               <tr className="bg-[#EDD9C5] border-b border-[#E5E7EB] font-albert text-[16px] tracking-wide text-[#272727]">
@@ -126,7 +127,7 @@ const MaterialComparisonSection = () => {
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
       </div>
 
       {/* 4. Disclaimer Note Frame */}

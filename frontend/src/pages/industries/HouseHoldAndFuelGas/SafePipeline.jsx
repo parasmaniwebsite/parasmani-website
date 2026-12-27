@@ -85,7 +85,7 @@ const SafePipeline = () => {
           <span className="eyebrow-2 font-albert tracking-[0.3em] text-[#C43A26] uppercase block mb-1">
             Why copper for gas piping
           </span>
-          <h2 className="h2 text-[#111827] leading-tight tracking-tight">
+          <h2 className="h2 text-[#272727] leading-tight tracking-tight">
             The safest pipe for gas. By design.
           </h2>
           <p className="p2 font-albert leading-relaxed text-[#6B7280] pt-1 max-w-2xl mx-auto">

@@ -273,7 +273,7 @@ export default function InfrastructureSection() {
         <span className="eyebrow-2 font-albert tracking-[0.3em] uppercase text-[#C43A26] block mb-3">
           WHAT WE’VE BUILT
         </span>
-        <h2 className="h2 text-[#1A1A1A]">
+        <h2 className="h2 text-[#272727]">
           Infrastructure That Powers Production
         </h2>
         <p className="p2 leading-[1.6] text-[#555555] max-w-[740px] mx-auto mt-4 font-normal">

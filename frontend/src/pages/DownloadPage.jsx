@@ -307,7 +307,7 @@ const DownloadPage = () => {
                     filteredData.map((section, sIdx) => (
                         <div key={sIdx} className="space-y-4 animate-fade-in">
                             {/* Category Title Heading */}
-                            <h2 className="h2 text-[#141C3A] tracking-tight px-1">
+                            <h2 className="h2 text-[#272727] tracking-tight px-1">
                                 {section.category}
                             </h2>
 

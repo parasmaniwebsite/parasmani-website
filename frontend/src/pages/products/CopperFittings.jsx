@@ -284,7 +284,7 @@ const CopperFittings = () => {
                   </h4>
 
                   {/* Smooth Expandable Description Wrapper */}
-                  <div className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 transition-all duration-500 ease-in-out">
+                  <div className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100 transition-all duration-500 ease-in-out">
                     <div className="overflow-hidden">
                       <p className="text-[13px] text-[#666666] leading-relaxed font-normal line-clamp-2 pt-3">
                         {item.desc}
@@ -392,7 +392,7 @@ const CopperFittings = () => {
                   <div
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${
                       isOpen
-                        ? "max-h-[300px] opacity-100 pb-8"
+                        ? "max-h-[700px] opacity-100 pb-8"
                         : "max-h-0 opacity-0"
                     }`}
                   >

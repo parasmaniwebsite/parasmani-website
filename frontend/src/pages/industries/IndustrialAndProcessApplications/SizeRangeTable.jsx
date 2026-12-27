@@ -1,3 +1,4 @@
+import SwipeTable from "../../../components/SwipeTable";
 import React from "react";
 
 // 1. Reusable Data Schema representing all values in image_e0ee42.png
@@ -31,7 +32,7 @@ export default function SizeRangeTable() {
         </div>
 
         {/* Outer Grid Canvas Shell Container */}
-        <div className="w-full overflow-x-auto border border-[#E6DEC2]/50 rounded-[12px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+        <SwipeTable className="border border-[#E6DEC2]/50 rounded-[12px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
           <table className="w-full border-collapse text-left min-w-[720px] font-albert">
             <thead>
               {/* Table Header Row utilizing exact font style variables */}
@@ -73,7 +74,7 @@ export default function SizeRangeTable() {
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
 
       </div>
     </section>

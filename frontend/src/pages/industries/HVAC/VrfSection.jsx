@@ -1,3 +1,4 @@
+import SwipeTable from "../../../components/SwipeTable";
 import parasmaniLogo from "../../../assets/products/sct/availableBrand1.webp";
 import ptpLogo from "../../../assets/about/parasmaniabt2.webp";
 import parasmaniSheet from "../../../assets/downloads/Spec-Sheets/Parasmani-HVAC-R-Copper-Tubes-TDS.pdf";
@@ -49,7 +50,7 @@ export default function VrfSection() {
         </div>
 
         <div className="min-w-0 lg:col-span-7">
-          <div className="overflow-x-auto rounded-2xl border border-[#EBEBEB] bg-white">
+          <SwipeTable className="rounded-2xl border border-[#EBEBEB] bg-white">
             <table className="w-full min-w-[560px] border-collapse text-left">
               <caption className="sr-only">VRF copper tube sizes with wall thickness, weight and maximum working pressure</caption>
               <thead>
@@ -76,7 +77,7 @@ export default function VrfSection() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </SwipeTable>
           <p className="mt-4 text-[13px] text-[#646C88]">
             Sizes to JIS H 3300. Calculated pressures, with a safety factor of 2 for hard straight lengths and 3 for soft
             coils. Brazing softens the tube at the joint, so always follow the equipment maker&apos;s pipe table.

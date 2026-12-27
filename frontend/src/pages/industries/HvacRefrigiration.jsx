@@ -1,4 +1,5 @@
 
+import SwipeTable from "../../components/SwipeTable";
 import Hero from "./HVAC/Hero";
 import ApplicationsPage from "./HVAC/ApplicationsPage";
 import ProjectApprovalsSection from "./HVAC/ProjectApprovalsSection";
@@ -452,7 +453,7 @@ const HvacRefrigiration = () => {
                     </div>
 
                     {/* Responsive Table Scaffold Wrapper */}
-                    <div className="overflow-x-auto border border-[#EBEBEB] rounded-2xl bg-white shadow-sm font-albert select-none">
+                    <SwipeTable className="border border-[#EBEBEB] rounded-2xl bg-white shadow-sm font-albert select-none">
                         <table className="w-full text-left border-collapse min-w-[800px]">
                             {/* Table Column Header Structure */}
                             <thead>
@@ -517,7 +518,7 @@ const HvacRefrigiration = () => {
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </SwipeTable>
                 </div>
             </section>
 

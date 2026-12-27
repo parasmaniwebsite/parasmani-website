@@ -1,3 +1,4 @@
+import SwipeTable from "../../../components/SwipeTable";
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -51,7 +52,7 @@ const MedicalGasDimensions = () => {
             <span className="eyebrow-2 font-albert tracking-[0.3em] text-[#C43A26] uppercase block mb-1">
               Dimensions — BS EN 13348
             </span>
-            <h2 className="h2 text-[#1F2937] leading-[1.15] tracking-tight">
+            <h2 className="h2 text-[#272727] leading-[1.15] tracking-tight">
               Standard range. <br />
               <span className="text-[#C48A54]">6mm to 108mm.</span>
             </h2>
@@ -94,7 +95,7 @@ const MedicalGasDimensions = () => {
               overflow-x-clip rather than visible: clip is not a scroll
               container, so sticky still works, and any few-px overshoot is
               trimmed instead of spilling outside the card. */}
-          <div className="overflow-x-auto 2xl:overflow-x-clip rounded-2xl scrollbar-thin scrollbar-thumb-gray-200">
+          <SwipeTable className="2xl:overflow-x-clip rounded-2xl scrollbar-thin scrollbar-thumb-gray-200">
             <table className="w-full min-w-[800px] 2xl:min-w-0 border-collapse text-center table-auto">
               
               {/* Complex Dimensional Header Split utilizing uniform font style configurations */}
@@ -153,7 +154,7 @@ const MedicalGasDimensions = () => {
               </tbody>
 
             </table>
-          </div>
+          </SwipeTable>
         </div>
 
       </div>

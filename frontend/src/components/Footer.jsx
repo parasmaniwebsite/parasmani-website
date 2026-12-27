@@ -152,11 +152,11 @@ const Footer = () => {
                   />
                 </div>
                 <div style={contactTextStyle}>
-                  <a href="tel:+919819134044" className="hover:text-white transition-colors">
+                  <a href="tel:+919819134044" className="relative after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-white transition-colors">
                     +91 98191 34044
                   </a>
                   {" | "}
-                  <a href="tel:+918169808254" className="hover:text-white transition-colors">
+                  <a href="tel:+918169808254" className="relative after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-white transition-colors">
                     +91 81698 08254
                   </a>
                 </div>
@@ -171,7 +171,7 @@ const Footer = () => {
                    split the address after "...co" and dropped a lone "m" onto
                    the next line. An email must stay on one line. */}
                 <div style={contactTextStyle} className="pt-0.5 whitespace-nowrap">
-                  <a href="mailto:sales@parasmanicopper.com" className="hover:text-white transition-colors">
+                  <a href="mailto:sales@parasmanicopper.com" className="relative after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-white transition-colors">
                     sales@parasmanicopper.com
                   </a>
                 </div>

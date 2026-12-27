@@ -3,8 +3,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 // Replace these with your actual image paths
 import blueprintImg from "../../../assets/industries/PlumbingAndWaterSupply/heroImg1.webp"; 
+import blueprintImg800 from "../../../assets/industries/PlumbingAndWaterSupply/heroImg1-800.webp";
 import blueprintImg1200 from "../../../assets/industries/PlumbingAndWaterSupply/heroImg1-1200.webp";
 import realisticImg from "../../../assets/industries/PlumbingAndWaterSupply/heroImg2.webp"; 
+import realisticImg800 from "../../../assets/industries/PlumbingAndWaterSupply/heroImg2-800.webp";
 import realisticImg1200 from "../../../assets/industries/PlumbingAndWaterSupply/heroImg2-1200.webp";
 import { useNavigate } from "react-router-dom";
 
@@ -93,8 +95,8 @@ Download Plumbing Brochure
           {/* Blueprint Render (Visible initially) */}
           <motion.img
             src={blueprintImg}
-            srcSet={`${blueprintImg1200} 1200w, ${blueprintImg} 1920w`}
-            sizes="(min-width: 768px) 58vw, 135vw"
+            srcSet={`${blueprintImg800} 800w, ${blueprintImg1200} 1200w, ${blueprintImg} 1920w`}
+            sizes="(min-width: 768px) 58vw, 90vw"
             fetchPriority="high"
             alt="Plumbing and water supply blueprint render"
             style={{ opacity: blueprintOpacity }}
@@ -104,8 +106,8 @@ Download Plumbing Brochure
           {/* Realistic Render (Fades in on scroll) */}
           <motion.img
             src={realisticImg}
-            srcSet={`${realisticImg1200} 1200w, ${realisticImg} 1920w`}
-            sizes="(min-width: 768px) 58vw, 135vw"
+            srcSet={`${realisticImg800} 800w, ${realisticImg1200} 1200w, ${realisticImg} 1920w`}
+            sizes="(min-width: 768px) 58vw, 90vw"
             fetchPriority="low"
             alt="Plumbing and water supply realistic render"
             style={{ opacity: realisticOpacity }}

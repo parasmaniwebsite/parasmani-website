@@ -387,7 +387,7 @@ export default function SpecificationsSection() {
                                                 key={idx}
                                                 onClick={() => setOdIndex(idx)}
                                                 style={{ left: `${pct}%`, transform: `translateX(-${pct}%)` }}
-                                                className={`absolute top-0 transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${odIndex === idx ? 'text-[#BC6C3D] font-bold' : 'text-[#666666] font-normal'
+                                                className={`absolute top-0 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] transition-colors duration-200 hover:text-[#BC6C3D] focus:outline-none whitespace-nowrap ${odIndex === idx ? 'text-[#BC6C3D] font-bold' : 'text-[#666666] font-normal'
                                                     }`}
                                             >
                                                 {step.toFixed(2)}

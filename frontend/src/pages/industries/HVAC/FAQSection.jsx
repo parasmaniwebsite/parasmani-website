@@ -36,7 +36,7 @@ function FAQItem({ id, question, answer, isOpen, onToggle }) {
       <div
         className="overflow-hidden transition-all duration-300 ease-in-out"
         style={{
-          maxHeight: isOpen ? "200px" : "0px",
+          maxHeight: isOpen ? "700px" : "0px",
           opacity: isOpen ? 1 : 0
         }}
       >

@@ -20,6 +20,7 @@
  * product, industry or region is linked to its page (blogAutoLinks.js);
  * headings are never linked.
  */
+import SwipeTable from "../components/SwipeTable";
 import { Link } from "react-router-dom";
 import { parseBlogContent } from "./blogMarks";
 import { autoLinkPieces, createAutoLinkState } from "./blogAutoLinks";
@@ -120,7 +121,7 @@ const BlogBody = ({ text, autoLink = false }) => {
       case "table":
         // Same look as the weight chart table on /weight-calculator.
         return (
-          <div key={key} className="overflow-x-auto rounded-2xl border border-gray-100">
+          <SwipeTable key={key} className="rounded-2xl border border-gray-100">
             <table className="w-full min-w-[560px] border-collapse table-auto text-left">
               <thead>
                 <tr className="bg-[#EFE5DA] text-[#272727] font-albert text-[12px] uppercase tracking-[0.12em]">
@@ -149,7 +150,7 @@ const BlogBody = ({ text, autoLink = false }) => {
                 ))}
               </tbody>
             </table>
-          </div>
+          </SwipeTable>
         );
       default:
         return (

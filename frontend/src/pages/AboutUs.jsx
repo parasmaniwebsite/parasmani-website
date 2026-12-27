@@ -1,3 +1,4 @@
+import SwipeTable from "../components/SwipeTable";
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
@@ -220,7 +221,7 @@ const AboutUs = () => {
           </div>
 
           {/* Responsive Horizontal Scroll Container */}
-          <div className="overflow-x-auto rounded-[20px] bg-white shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-gray-100/70 scrollbar-thin scrollbar-thumb-gray-200">
+          <SwipeTable className="rounded-[20px] bg-white shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-gray-100/70 scrollbar-thin scrollbar-thumb-gray-200">
             <table className="w-full min-w-[750px] border-collapse border-[#EDD9C5] text-left table-auto">
               <thead>
                 <tr className="font-albert text-[16px] tracking-wide text-[#272727]">
@@ -338,7 +339,7 @@ const AboutUs = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </SwipeTable>
 
           <p className="font-albert text-[11px] text-[#666666] mt-10 max-w-4xl mx-auto leading-relaxed text-center">
             Disclaimer: Comparison reflects typical differences between domestic

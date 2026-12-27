@@ -1,3 +1,5 @@
+import SwipeTable from "../../components/SwipeTable";
+
 /**
  * A reference table section: eyebrow, h2, intro, plain HTML table, footnote.
  * Plain HTML so Google and AI tools can read every value. Styling follows the
@@ -29,7 +31,7 @@ export default function SpecTableSection({
           {intro && <p className="p2 font-albert text-[#4B5563] mt-4 max-w-[760px]">{intro}</p>}
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white">
+        <SwipeTable className="rounded-2xl border border-gray-100 bg-white">
           <table className="w-full border-collapse text-left table-auto" style={{ minWidth }}>
             <caption className="sr-only">{caption || title}</caption>
             <thead>
@@ -59,7 +61,7 @@ export default function SpecTableSection({
               ))}
             </tbody>
           </table>
-        </div>
+        </SwipeTable>
 
         {children}
 

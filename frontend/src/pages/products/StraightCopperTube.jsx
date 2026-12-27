@@ -379,7 +379,7 @@ const StraightCopperTube = () => {
                                     <h3 className="text-[24px] text-[#272727] font-normal tracking-tight transition-colors group-hover:text-[#545454] font-albert">
                                         {item.title}
                                     </h3>
-                                    <div className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 transition-all duration-500 ease-in-out">
+                                    <div className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100 transition-all duration-500 ease-in-out">
                                         <div className="overflow-hidden">
                                             <p className="text-[12px] text-[#666666] leading-relaxed line-clamp-2 pt-3">
                                                 {item.desc}
@@ -468,7 +468,7 @@ const StraightCopperTube = () => {
                                         </div>
                                     </button>
                                     <div
-                                        className={`transition-all duration-300 ease-in-out overflow-hidden ${isOpen ? "max-h-[300px] opacity-100 pb-8" : "max-h-0 opacity-0"}`}
+                                        className={`transition-all duration-300 ease-in-out overflow-hidden ${isOpen ? "max-h-[700px] opacity-100 pb-8" : "max-h-0 opacity-0"}`}
                                     >
                                         <p className="text-[13px] text-[#454545] leading-relaxed max-w-[860px] font-albert">
                                             {faq.a}

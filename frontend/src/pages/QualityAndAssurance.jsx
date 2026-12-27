@@ -81,12 +81,31 @@ const QualityAndAssurance = () => {
     return () => window.removeEventListener("resize", calculateSizes);
   }, []);
 
+  // The photo of the machine shows under the mouse. Without a mouse, the card
+  // in the middle shows its photo, and a tap switches it to the drawing.
+  const [noMouse] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches);
+  const [drawing, setDrawing] = useState(false);
+  const showsPhoto = (idx) => (noMouse ? idx === currentIndex && !drawing : hoveredIndex === idx);
+
+  const goTo = (idx) => {
+    setCurrentIndex(Math.max(0, Math.min(idx, items.length - 1)));
+    setDrawing(false);
+  };
+
+  // A swipe moves on by as many cards as it covered, at least one if it was
+  // clearly a swipe, and settles in the middle.
+  const handleDragEnd = (_, { offset, velocity }) => {
+    const cards = Math.round(-offset.x / (cardWidth + gap));
+    const flick = Math.abs(velocity.x) > 300 || Math.abs(offset.x) > 60 ? -Math.sign(offset.x) : 0;
+    goTo(currentIndex + (cards || flick));
+  };
+
   const handleNext = () => {
-    setCurrentIndex((prev) => Math.min(prev + 1, items.length - 1));
+    goTo(currentIndex + 1);
   };
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => Math.max(prev - 1, 0));
+    goTo(currentIndex - 1);
   };
 
   const qaMetrics = [
@@ -412,6 +431,8 @@ const QualityAndAssurance = () => {
               drag="x"
               dragConstraints={{ left: minDragX, right: maxDragX }}
               dragElastic={0.2}
+              dragMomentum={false}
+              onDragEnd={handleDragEnd}
               animate={{ x: centerOffset - (currentIndex * (cardWidth + gap)) }}
               transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
               className="flex will-change-transform cursor-grab active:cursor-grabbing select-none"
@@ -422,17 +443,18 @@ const QualityAndAssurance = () => {
                   key={idx}
                   className="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between transition-all duration-300 min-h-[480px] sm:min-h-[504px] pointer-events-auto shrink-0"
                   style={{ width: `${cardWidth}px` }}
+                  onClick={() => noMouse && (idx === currentIndex ? setDrawing((d) => !d) : goTo(idx))}
                   onMouseEnter={() => setHoveredIndex(idx)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
                    {/* ... [CARD CONTENT] ... */}
                    <div className="bg-[#18234D] w-full aspect-[10/9] p-6 sm:p-8 md:p-12 flex items-center justify-center relative rounded-t-2xl overflow-hidden"
                         style={{ backgroundImage: `url(${testingAndInspectionBG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
-                        <div className={`absolute inset-0 bg-[#18234D]/95 transition-opacity ${hoveredIndex === idx ? "opacity-0" : "opacity-100"}`} />
-                        <img src={grid} alt="grid" className={`absolute inset-0 w-full h-full object-cover mix-blend-screen ${hoveredIndex === idx ? "opacity-0" : "opacity-70"}`} />
-                        <div className={`absolute inset-0 bg-white transition-opacity ${hoveredIndex === idx ? "opacity-100" : "opacity-0"}`} />
-                        <div className={`absolute inset-0 z-10 flex items-center justify-center ${hoveredIndex === idx ? "p-0" : "p-6 sm:p-8 md:p-12"}`}>
-                           <img src={hoveredIndex === idx ? card.img2 : card.img} alt={card.title} className={`w-full h-full object-cover ${hoveredIndex === idx ? "scale-100" : "scale-[0.96]"}`} />
+                        <div className={`absolute inset-0 bg-[#18234D]/95 transition-opacity ${showsPhoto(idx) ? "opacity-0" : "opacity-100"}`} />
+                        <img src={grid} alt="grid" className={`absolute inset-0 w-full h-full object-cover mix-blend-screen ${showsPhoto(idx) ? "opacity-0" : "opacity-70"}`} />
+                        <div className={`absolute inset-0 bg-white transition-opacity ${showsPhoto(idx) ? "opacity-100" : "opacity-0"}`} />
+                        <div className={`absolute inset-0 z-10 flex items-center justify-center ${showsPhoto(idx) ? "p-0" : "p-6 sm:p-8 md:p-12"}`}>
+                           <img src={showsPhoto(idx) ? card.img2 : card.img} alt={card.title} className={`w-full h-full object-cover ${showsPhoto(idx) ? "scale-100" : "scale-[0.96]"}`} />
                         </div>
                    </div>
                    <div className="p-6 md:p-8 bg-white flex items-center justify-center text-center min-h-[110px]">

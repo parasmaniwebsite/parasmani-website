@@ -40,7 +40,7 @@
 //         <span className="eyebrow-2 font-albert leading-[18px] tracking-[0.3em] text-[#C43A26] uppercase mb-4">
 //           Where We Are Specified
 //         </span>
-//         <h2 className="h2 leading-[44px] sm:leading-[50px] text-[#1E293B] tracking-tight">
+//         <h2 className="h2 leading-[44px] sm:leading-[50px] text-[#272727] tracking-tight">
 //           Every gas application. Covered.
 //         </h2>
 //       </div>

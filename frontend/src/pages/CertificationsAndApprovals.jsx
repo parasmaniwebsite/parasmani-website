@@ -145,7 +145,7 @@ const CertificatesAndApprovals = () => {
         {/* min-w-0 so the heading wraps inside its share of the row instead of
             overflowing across the tab pill, which cannot shrink */}
         <div className="text-center md:text-left min-w-0 md:flex-1">
-          <h2 className="h2 text-[#18234D] tracking-tight">
+          <h2 className="h2 text-[#272727] tracking-tight">
             Compatible with Major VRV/VRF Systems
           </h2>
         </div>

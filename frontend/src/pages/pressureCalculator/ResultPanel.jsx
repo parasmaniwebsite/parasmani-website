@@ -101,7 +101,7 @@ const ResultPanel = ({ results }) => {
 
         {/* Scroll Containment Zone for Dynamic Formulas */}
         <div className="overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
-          <div className="flex items-center gap-3 whitespace-nowrap min-w-max font-albert py-2 text-gray-800">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 whitespace-nowrap sm:min-w-max font-albert py-2 text-gray-800">
             {/* P burst */}
             <div className="flex items-end gap-[4px]">
               <span className="text-[18px] sm:text-[20px] font-light">P</span>
@@ -119,7 +119,7 @@ const ResultPanel = ({ results }) => {
             </div>
 
             {/* Separator Dot */}
-            <span className="text-gray-300 mx-1.5 text-xl">•</span>
+            <span className="max-sm:hidden text-gray-300 mx-1.5 text-xl">•</span>
 
             {/* P working */}
             <div className="flex items-end gap-[4px]">

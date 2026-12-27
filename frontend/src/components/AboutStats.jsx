@@ -75,13 +75,13 @@ const AboutStats = () => {
             ABOUT PARASMANI
           </span>
 
-          <h2 className="h2 tracking-wide text-[#272727]/95 leading-[1.08] mb-6">
+          <h2 className="h2 tracking-tight text-[#272727] mb-6">
             Defined by Scale, Consistency, and
             <br />
             Control
           </h2>
 
-          <p className="p2 font-albert text-[#272727] opacity-85 leading-[1.5] mb-[30px]">
+          <p className="p2 font-albert text-[#454545] leading-[1.7] mb-[30px]">
             Every figure reflects a manufacturing process built on strict
             quality standards and
             <br />

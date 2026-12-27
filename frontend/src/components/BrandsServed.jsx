@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import metroLogo from "../assets/brands/metro.webp";
 import appleLogo from "../assets/brands/apple.png";
 import phonepeLogo from "../assets/brands/phonepe.png";
@@ -6,8 +7,6 @@ import adaniLogo from "../assets/brands/adani.webp";
 import metroCashLogo from "../assets/brands/metroCash.webp";
 import rahejaLogo from "../assets/brands/raheja.webp";
 import dellLogo from "../assets/brands/dell.webp";
-import metroCash from "../assets/brands/metroCash.webp"
-import narayna from "../assets/brands/narayana.webp"
 
 import starbucks from "../assets/brands/starbucks.webp"
 import deloitte from "../assets/brands/deloitte.webp"
@@ -37,6 +36,23 @@ import lt from "../assets/brands/lt.webp"
 import himalaya from "../assets/brands/himalaya.webp"
 
 const BrandsServed = () => {
+  // "lazy" alone fetches a logo only as it slides in, which left gaps in the
+  // strip. All of them are fetched once the section is about a screen away.
+  const section = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "900px 0px" },
+    );
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
+
   // name is what each logo reads, and becomes its alt text.
   const logos = [
     { src: metroLogo, name: "Namma Metro" },
@@ -47,8 +63,6 @@ const BrandsServed = () => {
     { src: metroCashLogo, name: "METRO Cash & Carry" },
     { src: rahejaLogo, name: "K Raheja Corp" },
     { src: dellLogo, name: "Dell" },
-    { src: metroCash, name: "METRO Cash & Carry" },
-    { src: narayna, name: "Narayana Hrudayalaya Hospitals" },
     { src: starbucks, name: "Starbucks Coffee" },
     { src: deloitte, name: "Deloitte" },
     { src: decathelon, name: "Decathlon" },
@@ -77,14 +91,14 @@ const BrandsServed = () => {
     { src: himalaya, name: "Himalaya" },
   ];
 
-  // Production Tip: If the screen is ultra-wide, 2 sets might show a gap.
-  // For safety, 3 sets ensure total coverage.
-  const scrollLogos = [...logos, ...logos, ...logos];
+  // Two equal halves: the strip slides by exactly one of them, then repeats
+  // without a jump. One half is about 8,000px, wider than any screen.
+  const scrollLogos = [...logos, ...logos];
 
   return (
-    <section className="bg-[#F7F7F7] mt-20 py-[40px] overflow-hidden">
+    <section ref={section} className="bg-[#F7F7F7] mt-20 py-[40px] overflow-hidden">
       <div className="max-w-[1269px] mx-auto text-center mb-[60px]">
-        <h2 className="h2 text-[#141C3A] tracking-tight">
+        <h2 className="h2 text-[#272727] tracking-tight">
           Brands We’ve Served
         </h2>
       </div>
@@ -94,20 +108,20 @@ const BrandsServed = () => {
       */}
       <div className="relative w-full pause-on-hover group">
         {/* Gradients */}
-        <div className="absolute left-0 top-0 w-[200px] h-full bg-linear-to-r from-[#F7F7F7] via-[#F7F7F7]/80 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 w-[200px] h-full bg-linear-to-l from-[#F7F7F7] via-[#F7F7F7]/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 w-10 md:w-[200px] h-full bg-linear-to-r from-[#F7F7F7] via-[#F7F7F7]/80 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 w-10 md:w-[200px] h-full bg-linear-to-l from-[#F7F7F7] via-[#F7F7F7]/80 to-transparent z-10 pointer-events-none" />
 
-        {/* Scrolling Track - Adjusted from 90s to 140s for a calmer, slower drift */}
-        <div className="flex w-fit animate-infinite-scroll [animation-duration:140s] items-center gap-[60px] will-change-transform">
+        {/* The space between logos is part of each one, so both halves are equal */}
+        <div className="flex w-fit animate-infinite-scroll [animation-duration:90s] items-center will-change-transform">
           {scrollLogos.map((logo, index) => (
             <div
               key={index}
-              className="w-[180px] shrink-0 flex items-center justify-center opacity-100 transition-all duration-500 cursor-pointer"
+              className="w-[180px] md:w-[240px] px-4 md:px-[30px] shrink-0 flex items-center justify-center"
             >
               <img
                 src={logo.src}
                 alt={logo.name}
-                loading="lazy"
+                loading={near ? "eager" : "lazy"}
                 className="max-w-full max-h-[65px] object-contain select-none"
               />
             </div>

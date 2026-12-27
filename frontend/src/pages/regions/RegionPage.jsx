@@ -318,7 +318,7 @@ const RegionPage = ({ path }) => {
                     </div>
                   </button>
                   <div
-                    className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[300px] pb-8 opacity-100" : "max-h-0 opacity-0"}`}
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[700px] pb-8 opacity-100" : "max-h-0 opacity-0"}`}
                   >
                     <p className="max-w-[860px] font-albert text-[13px] leading-relaxed text-[#454545]">{faq.answer}</p>
                   </div>
