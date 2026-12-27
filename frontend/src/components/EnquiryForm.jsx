@@ -231,7 +231,7 @@ const PRODUCT_OPTIONS = [
 /* The chosen products travel inside the message, so the team sees them in the
    enquiry, the alert email and the export without any backend change. */
 const withProducts = (message, products) =>
-  products.length ? `${message.trim()}\n\nProducts: ${products.join("; ")}` : message.trim();
+  products.length ? `${message.trim()}\n\nInterested in: ${products.join("; ")}` : message.trim();
 
 /**
  * Shared enquiry form — used inline on the Contact page and inside EnquiryModal.
@@ -517,7 +517,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             className="flex w-full cursor-pointer items-start justify-between gap-3 bg-transparent pr-2 text-left text-[14px]"
           >
             <span className={products.length ? "text-slate-800" : "text-gray-400"}>
-              {products.length ? products.join("; ") : "Products"}
+              {products.length ? products.join("; ") : "Interested in"}
             </span>
             <ChevronDown
               aria-hidden="true"
@@ -529,7 +529,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             <div
               id="enquiry-products"
               role="group"
-              aria-label="Products"
+              aria-label="Interested in"
               className="absolute left-0 right-0 top-full mt-2 rounded-xl border border-gray-200 bg-white py-1.5 shadow-lg"
             >
               {PRODUCT_OPTIONS.map((option) => (
