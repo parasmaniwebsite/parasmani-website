@@ -10,6 +10,7 @@ import sharp from "sharp";
 const ASSETS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/assets");
 
 const IMAGES = {
+  "homePage/pancake-coils": [800],
   "homePage/SCT-BLUE-Photoroom": [800],
   "homePage/PC-BLUE-Photoroom": [800],
   "homePage/CF-BLUE-Photoroom": [800],

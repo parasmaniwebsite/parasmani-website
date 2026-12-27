@@ -85,6 +85,8 @@ Images in `src/assets` are WebP, at most 1920px wide (certificates kept at highe
 
 The largest photos also have smaller copies for phones (`hero-1200.webp` next to `hero.webp`), offered through `srcSet`. They are listed in `scripts/phone-images.mjs`: after replacing one of those photos, run `node scripts/phone-images.mjs`, or phones keep showing the old one. Below-the-fold images take `loading="lazy"`; the main image at the top takes `fetchPriority="high"` and never `lazy`.
 
+Never put a `<video>` on a page without a picture under it: phones hold videos back (iPhones always do in Low Power Mode) and draw a play button over them. The menu logo is a moving WebP for this reason (`MovingLogo.jsx`), and `HeroFilm.jsx` and `DeferredVideo.jsx` keep their video clear until it is really running. To remake the menu logo from `logoVideo.mp4`, first lift the near-white background to pure white, or a grey box shows around it.
+
 ## Admin-editable content
 
 The packaging steps (straight tube, pancake coil, fittings) and the six certificate cards are edited from Admin → Site Content. Their built-in text and images live in `src/content/siteContentDefaults.js`; the backend (`/api/content`) stores only the admin's overrides plus a dated change history, and `useSiteContent` merges them. Item counts are fixed and must match `SECTIONS` in `backend/src/controllers/siteContentController.js`. If the API is down the pages show the built-in content.
