@@ -11,17 +11,17 @@ export const FAQ_DATA = [
   {
     id: "faq-1",
     question: "How do you calculate the weight of a copper pipe per metre?",
-    answer: `Weight (kg/m) = π × wall thickness × (OD − wall thickness) × 8.94 ÷ 1000, with OD and wall in millimetres. 8.94 g/cm³ is the density of copper. For example, a 15 mm × 0.71 mm tube weighs ${kg(15, 0.71)} kg per metre.`,
+    answer: `Weight (kg/m) = π × wall thickness × (OD − wall thickness) × 8.94 ÷ 1000, with OD and wall in millimetres. 8.94 g/cm³ is the density of copper. For example, a 15 mm × 0.70 mm tube weighs ${kg(15, 0.7)} kg per metre.`,
   },
   {
     id: "faq-2",
     question: "What is the weight of a 15 mm copper pipe per metre?",
-    answer: `It depends on the wall thickness: ${kg(15, 0.71)} kg/m at 0.71 mm, ${kg(15, 0.91)} kg/m at 0.91 mm and ${kg(15, 1.0)} kg/m at 1.00 mm.`,
+    answer: `It depends on the wall thickness: ${kg(15, 0.7)} kg/m at 0.70 mm, ${kg(15, 0.9)} kg/m at 0.90 mm and ${kg(15, 1.0)} kg/m at 1.00 mm.`,
   },
   {
     id: "faq-3",
     question: "How much does a 3 m length of 15 mm copper pipe weigh?",
-    answer: `About ${kg3m(15, 0.71)} kg at 0.71 mm wall, ${kg3m(15, 0.91)} kg at 0.91 mm and ${kg3m(15, 1.0)} kg at 1.00 mm. Parasmani straight tubes come in 3 m standard lengths.`,
+    answer: `About ${kg3m(15, 0.7)} kg at 0.70 mm wall, ${kg3m(15, 0.9)} kg at 0.90 mm and ${kg3m(15, 1.0)} kg at 1.00 mm. Parasmani straight tubes come in 3 m standard lengths.`,
   },
   {
     id: "faq-4",

@@ -48,11 +48,11 @@ export default function SpecTableSection({
                 <tr key={r} className="hover:bg-gray-50/60 transition-colors duration-150">
                   {row.map((cell, c) =>
                     c === 0 ? (
-                      <th key={c} scope="row" className="py-3 px-4 pl-6 text-left text-[15px] font-medium text-[#272727] whitespace-nowrap">
+                      <th key={c} scope="row" className="py-3 px-4 pl-6 text-left align-baseline text-[15px] font-medium text-[#272727] whitespace-nowrap">
                         {cell}
                       </th>
                     ) : (
-                      <td key={c} className="py-3 px-4 align-top">
+                      <td key={c} className="py-3 px-4 align-baseline">
                         {cell}
                       </td>
                     ),

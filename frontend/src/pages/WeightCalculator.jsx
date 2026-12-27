@@ -8,6 +8,7 @@ import { FiMessageSquare } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { SWG_TO_MM, parseDimension } from "./utils/unitConversion";
 import { roundUp3, calcWeightPerMeter } from "./utils/copperWeight";
+import TubeCrossSection from "./utils/TubeCrossSection";
 import WeightChartSection from "./weightCalculator/WeightChartSection";
 import WeightFAQSection from "./weightCalculator/WeightFAQSection";
 
@@ -178,50 +179,6 @@ function ResultCard({ label, value, unit, accent }) {
     );
 }
 
-// ─── Blueprint Cross Section Render Function ─────────────────────────────────
-function TubeSection({ od_mm, wall_mm }) {
-    const MAX_SIZE = 200;
-    const MIN_SIZE = 10;
-    const outerPx = Math.min(MAX_SIZE, Math.max(MIN_SIZE, od_mm * 3.5));
-    const id_mm = Math.max(0, od_mm - wall_mm * 2);
-    const innerPx = Math.max(12, (id_mm / od_mm) * outerPx);
-
-    const svgSize = MAX_SIZE + 40;
-    const cx = svgSize / 2;
-    const cy = svgSize / 2;
-    const outerR = outerPx / 2;
-    const innerR = innerPx / 2;
-
-    return (
-        <svg
-            width="100%"
-            style={{ maxWidth: svgSize, height: "auto", display: 'block', margin: '0 auto' }}
-            viewBox={`0 0 ${svgSize} ${svgSize + 36}`}
-            xmlns="http://www.w3.org/2000/svg"
-            className="filter drop-shadow-[0_12px_24px_rgba(61,26,8,0.35)]"
-        >
-            <defs>
-                <radialGradient id="tube-copper-grad" cx="35%" cy="35%" r="75%">
-                    <stop offset="0%" stopColor="#f2a07a" />
-                    <stop offset="35%" stopColor="#eb8048" />
-                    <stop offset="70%" stopColor="#b55233" />
-                    <stop offset="100%" stopColor="#3d1a08" />
-                </radialGradient>
-                <radialGradient id="tube-bore-grad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#0c1230" />
-                    <stop offset="100%" stopColor="#000510" />
-                </radialGradient>
-            </defs>
-            <circle cx={cx} cy={cy} r={outerR} fill="url(#tube-copper-grad)" stroke="rgba(0,0,0,0.4)" strokeWidth="0.6" className="transition-all duration-150 ease-out" />
-            <circle cx={cx} cy={cy} r={innerR} fill="url(#tube-bore-grad)" stroke="rgba(0,0,0,0.3)" strokeWidth="0.4" className="transition-all duration-150 ease-out" />
-            <line x1={cx - outerR} y1={cy} x2={cx + outerR} y2={cy} stroke="rgba(0,0,0,0.15)" strokeWidth="0.6" strokeDasharray="2,2" className="transition-all duration-150 ease-out" />
-            <line x1={cx + innerR} y1={cy} x2={cx + outerR} y2={cy} stroke="#19234D" strokeWidth="1.5" className="transition-all duration-150 ease-out" />
-            <circle cx={cx + innerR} cy={cy} r="1.8" fill="#19234D" className="transition-all duration-150 ease-out" />
-            <circle cx={cx + outerR} cy={cy} r="1.8" fill="#19234D" className="transition-all duration-150 ease-out" />
-        </svg>
-    );
-}
-
 // ─── High Compatibility Inline Iframe Document Export Function ───────────────
 function exportPDF(projectName, jobList, grandTotal) {
     const tableRows = jobList
@@ -321,7 +278,10 @@ export default function CopperTubeWeightCalculator() {
         const cur = parseSafe(wallDisplay);
         if (wallUnit === "mm" && newUnit === "in") setWallDisplay(fmt(mmToIn(cur), 4));
         if (wallUnit === "in" && newUnit === "mm") setWallDisplay(fmt(inToMm(cur), 3));
-        if (wallUnit === "SWG") setWallDisplay(fmt(SWG_MM[parseInt(swgValue, 10)] ?? 1, 3));
+        if (wallUnit === "SWG") {
+            const gaugeMm = SWG_MM[parseInt(swgValue, 10)] ?? 1;
+            setWallDisplay(newUnit === "in" ? fmt(mmToIn(gaugeMm), 4) : fmt(gaugeMm, 3));
+        }
         setWallUnit(newUnit);
     };
 
@@ -409,7 +369,7 @@ export default function CopperTubeWeightCalculator() {
                                 Cross-section — OD & wall (illustrative)
                             </p>
                             <div className="w-full flex justify-center px-4">
-                                <TubeSection od_mm={od_mm > 0 ? od_mm : 50} wall_mm={wall_mm > 0 && wall_mm * 2 < od_mm ? wall_mm : 5} />
+                                <TubeCrossSection od={od_mm} wall={wall_mm} />
                             </div>
                             <div className="flex flex-wrap justify-center gap-2 mt-4">
                                 {[{ label: "OD", val: od_mm, dec: 2 }, { label: "WALL", val: wall_mm, dec: 3 }, { label: "ID", val: id_mm, dec: 2 }].map((chip) => (

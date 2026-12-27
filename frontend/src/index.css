@@ -239,58 +239,21 @@ body {
     animation: glow-come-go 2.8s ease-in-out infinite;
   }
 
-  /* WhatsApp button: plain green until pointed at, then a light runs round
-     its edge with a soft green glow. */
-  .wa-rim {
-    position: relative;
-    isolation: isolate;
+  /* WhatsApp button: plain green, with a faint green glow when pointed at. */
+  .wa-glow {
     background: #1AD054;
     box-shadow: 0 6px 18px rgba(20, 32, 74, 0.28);
     transition: box-shadow 0.25s, scale 0.2s;
   }
 
-  .wa-rim::before,
-  .wa-rim::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    border-radius: 999px;
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-
-  .wa-rim::before {
-    inset: 0;
-    background: conic-gradient(#0C7A35 45%, #4BEB84 80%, #A5FFC4 94%, #0C7A35);
-  }
-
-  .wa-rim::after {
-    inset: 3px;
-    background: #16B84A;
-  }
-
-  .group:focus-visible .wa-rim {
-    box-shadow: 0 0 22px 3px rgba(26, 208, 84, 0.55);
-  }
-
-  .group:focus-visible .wa-rim::before,
-  .group:focus-visible .wa-rim::after {
-    opacity: 1;
+  .group:focus-visible .wa-glow {
+    box-shadow: 0 0 18px 2px rgba(26, 208, 84, 0.45);
   }
 
   /* Only where there is a pointer: on phones a tap would leave it lit. */
   @media (hover: hover) {
-    .group:hover .wa-rim {
-      box-shadow: 0 0 22px 3px rgba(26, 208, 84, 0.55);
-    }
-
-    .group:hover .wa-rim::before,
-    .group:hover .wa-rim::after {
-      opacity: 1;
-    }
-
-    .group:hover .wa-rim::before {
-      animation: rim-run 1.8s linear infinite;
+    .group:hover .wa-glow {
+      box-shadow: 0 0 18px 2px rgba(26, 208, 84, 0.45);
     }
   }
 
@@ -322,10 +285,6 @@ body {
   60% { stroke-dashoffset: 0; }
   78%, 90% { stroke-dashoffset: -0.192; opacity: 1; }
   100% { stroke-dashoffset: -0.192; opacity: 0; }
-}
-
-@keyframes rim-run {
-  to { rotate: 360deg; }
 }
 
 @theme {
@@ -360,7 +319,6 @@ body {
     opacity: 0;
   }
   .cta-glow::before,
-  .wa-rim::before,
   .copper-loader path {
     animation: none !important;
   }

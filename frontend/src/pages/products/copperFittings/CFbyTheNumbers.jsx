@@ -12,7 +12,7 @@ export default function CFbyTheNumbers() {
   const [activeTab, setActiveTab] = useState('od');
 
   // Size Range: fixed steps across the 6-130 mm range.
-  const SIZE_STEPS = [6.35, 9.52, 12.70, 19.05, 28.58, 54.10, 79.38, 130];
+  const SIZE_STEPS = [6.35, 9.53, 12.70, 19.05, 28.58, 54.10, 79.38, 130];
   const [sizeIndex, setSizeIndex] = useState(2);
   const sizeValue = SIZE_STEPS[sizeIndex];
   const sizePct = (sizeIndex / (SIZE_STEPS.length - 1)) * 100;

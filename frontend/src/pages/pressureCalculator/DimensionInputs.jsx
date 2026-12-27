@@ -1,6 +1,6 @@
 import React from 'react';
 import { TEMPERS } from '../data/tempers';
-import { SWG_TO_MM, WALL_MIN_MM, WALL_MAX_MM } from '../utils/unitConversion';
+import { SWG_TO_MM, WALL_MIN_MM, WALL_MAX_MM, toMm } from '../utils/unitConversion';
 
 // Only gauges inside the calculator's wall range (10–30 SWG); offering one
 // outside it would just get clamped, and offering one absent from SWG_TO_MM
@@ -8,6 +8,12 @@ import { SWG_TO_MM, WALL_MIN_MM, WALL_MAX_MM } from '../utils/unitConversion';
 const SWG_OPTIONS = Object.entries(SWG_TO_MM)
   .filter(([, mm]) => mm >= WALL_MIN_MM && mm <= WALL_MAX_MM)
   .map(([gauge, mm]) => ({ value: gauge, label: `SWG ${gauge} (${mm.toFixed(3)} mm)` }));
+
+const inUnit = (mm, unit) => String(Number(unit === 'in' ? (mm / 25.4).toFixed(4) : mm.toFixed(3)));
+
+const nearestSwg = (mm) =>
+  SWG_OPTIONS.reduce((best, { value }) =>
+    Math.abs(SWG_TO_MM[value] - mm) < Math.abs(SWG_TO_MM[best] - mm) ? value : best, SWG_OPTIONS[0].value);
 
 const UnitToggle = ({ options, value, onChange }) => (
   <div className="inline-flex rounded-md border border-[#B8B8B8] overflow-hidden text-[13px] sm:text-[14px] font-normal shrink-0">
@@ -39,16 +45,20 @@ const DimensionInputs = ({
   setTemper,
 }) => {
   
-  // Intercept unit change to supply a valid default gauge state if switching to SWG
+  // Changing the unit converts the number already typed, so it stays the same tube.
+  const handleOdUnitChange = (newUnit) => {
+    if (newUnit === odUnit) return;
+    const mm = toMm(od, odUnit);
+    if (mm) setOd(inUnit(mm, newUnit));
+    setOdUnit(newUnit);
+  };
+
   const handleWallUnitChange = (newUnit) => {
+    if (newUnit === wallUnit) return;
+    const mm = toMm(wall, wallUnit);
+    if (newUnit === 'SWG') setWall(mm ? nearestSwg(mm) : '18');
+    else if (mm) setWall(inUnit(mm, newUnit));
     setWallUnit(newUnit);
-    if (newUnit === 'SWG') {
-      // Defaults cleanly to SWG 18 if no current selection matches an SWG value
-      const isValidSWG = SWG_OPTIONS.some(opt => opt.value === wall);
-      if (!isValidSWG) {
-        setWall('18');
-      }
-    }
   };
 
   return (
@@ -72,7 +82,7 @@ const DimensionInputs = ({
             placeholder={odUnit === 'in' ? 'e.g. 7/8 or 1-1/8' : 'e.g. 15.88'}
             className="flex-1 min-w-0 px-3 py-2 rounded-md border border-gray-200 text-[14px] text-gray-700 placeholder-[#B8B8B8] font-albert focus:outline-none focus:ring-1 focus:ring-orange-300 focus:border-[#C68344]"
           />
-          <UnitToggle options={['mm', 'in']} value={odUnit} onChange={setOdUnit} />
+          <UnitToggle options={['mm', 'in']} value={odUnit} onChange={handleOdUnitChange} />
         </div>
         {odUnit === 'in' && (
           <p className="mt-1 text-[11px] text-[#666666] font-albert">

@@ -3,7 +3,7 @@ import SpecHero from "./specPages/SpecHero";
 import SpecTableSection from "./specPages/SpecTableSection";
 import SpecFAQSection from "./specPages/SpecFAQSection";
 import SpecCTA from "./specPages/SpecCTA";
-import { SIZE_ROWS } from "./sizeChart/sizeChartData";
+import { INCH_ROWS, METRIC_ROWS, PRESSURE_ROWS } from "./sizeChart/sizeChartData";
 import { FAQ_DATA } from "./sizeChart/faqData";
 
 const INTRO =
@@ -31,18 +31,18 @@ export default function CopperTubeSizeChart() {
       <SpecTableSection
         eyebrow="Sizes"
         title="Copper Tube Sizes, Wall Thickness and Weight"
-        intro="Common outside diameters in inch and metric sizes, with the wall thicknesses they are made in. Inside diameter is the outside diameter minus twice the wall. For any other size, use the weight calculator."
+        intro="The inch and metric sizes in our data sheets, with the walls they are made in. Inside diameter is the outside diameter minus twice the wall. For any other size, use the weight calculator."
         caption="Copper tube sizes by outside diameter and wall thickness, with inside diameter and weight per metre"
         columns={["Size", "OD (mm)", "Wall (mm)", "Gauge", "ID (mm)", "Weight (kg/m)"]}
-        rows={SIZE_ROWS.map((r) => [
+        rows={[...INCH_ROWS, ...METRIC_ROWS].map((r) => [
           r.size,
           r.od.toFixed(2),
           r.wall.toFixed(2),
-          r.swg || "–",
+          r.swg ? `${r.swg} SWG` : "–",
           r.id.toFixed(2),
           r.kgPerM.toFixed(3),
         ])}
-        footnote="Weights are theoretical, in kg per metre, based on copper density 8.94 g/cm³. Actual weight varies within the tolerance of the standard the tube is made to. Gauge is SWG where the wall is a standard gauge."
+        footnote="Weights are theoretical, in kg per metre, based on copper density 8.94 g/cm³. Actual weight varies within the tolerance of the standard the tube is made to. Gauge is the nearest SWG."
       >
         <p className="p2 font-albert text-[#4B5563] mt-6 max-w-[760px]">
           Need a weight for a full job? Use the{" "}
@@ -57,12 +57,18 @@ export default function CopperTubeSizeChart() {
         tint
         eyebrow="Pressure"
         title="Working Pressure by Size and Temper"
-        intro="Calculated working pressure for the same sizes, in bar, for soft annealed (coils) and hard drawn (straight lengths) copper. It uses the modified Barlow formula, the same as our pressure calculator."
-        caption="Calculated working pressure in bar by outside diameter, wall thickness and temper"
-        columns={["Size", "Wall (mm)", "Soft annealed (bar)", "Hard drawn (bar)"]}
-        rows={SIZE_ROWS.map((r) => [r.size, r.wall.toFixed(2), r.softBar, r.hardBar])}
-        minWidth={560}
-        footnote="Working pressure is burst pressure divided by a safety factor of 3 for soft annealed and 2 for hard drawn. Values are rounded to the nearest bar and calculated for reference. For design, follow the equipment maker's data and the code your project is built to."
+        intro="Maximum working and bursting pressure from our HVAC/R data sheet, in MPa, for hard drawn straight lengths and soft annealed coils. 1 MPa is 10 bar. It uses the modified Barlow formula, the same as our pressure calculator."
+        caption="Maximum working pressure and bursting pressure in MPa by outside diameter, wall thickness and temper"
+        columns={["Size", "Wall (mm)", "Temper", "Made for", "Max working (MPa)", "Bursting (MPa)"]}
+        rows={PRESSURE_ROWS.map((r) => [
+          r.size,
+          r.wall.toFixed(2),
+          r.temper,
+          r.made,
+          r.workingMpa.toFixed(2),
+          r.burstMpa.toFixed(2),
+        ])}
+        footnote="Working pressure is burst pressure divided by a safety factor of 3 for soft annealed and 2 for hard drawn. Values are calculated for reference. For design, follow the equipment maker's data and the code your project is built to."
       >
         <p className="p2 font-albert text-[#4B5563] mt-6 max-w-[760px]">
           Check any other size with the{" "}

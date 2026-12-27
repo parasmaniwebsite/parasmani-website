@@ -377,7 +377,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* Spam trap: off-screen and skipped by keyboard and screen readers. */}
         <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
           <label>
@@ -577,8 +577,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
         </div>
 
         {/* Action Button Layer */}
-        <div>
-          <p className="mb-5 text-[12px] text-slate-500 font-albert">* Required</p>
+        <div className="flex items-center gap-5">
           <button
             type="submit"
             disabled={loading}
@@ -586,6 +585,7 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
           >
             {loading ? "Submitting..." : "Submit Enquiry"}
           </button>
+          <p className="text-[12px] text-slate-500 font-albert">* Required</p>
         </div>
       </form>
     </>

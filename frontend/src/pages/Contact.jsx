@@ -61,7 +61,7 @@ const Contact = () => {
               <h3 className="text-[24px] font-obviously font-normal text-[#1A1A1A] mb-2 tracking-tight">
                 Get In Touch
               </h3>
-              <p className="text-[#555555] text-[14px]  font-albert font-light mb-10 max-w-sm leading-relaxed">
+              <p className="text-[#555555] text-[14px]  font-albert font-light mb-8 max-w-sm leading-relaxed">
                 Fill in the form and our team will respond within 24 hours.
               </p>
 
@@ -76,7 +76,7 @@ const Contact = () => {
               <h3 className="text-[24px] font-obviously font-normal text-[#1A1A1A] mb-2 tracking-tight">
                 Reach Out
               </h3>
-              <p className="text-[#555555] text-[14px]  font-albert font-light mb-10 max-w-md leading-relaxed">
+              <p className="text-[#555555] text-[14px]  font-albert font-light mb-8 max-w-md leading-relaxed">
                 Let's connect. Share your requirements and we'll take it
                 forward.
               </p>

@@ -1,8 +1,10 @@
-import { rowFor } from "./sizeChartData.js";
+import { barlowPressuresMpa } from "../utils/barlow.js";
+import { TEMPERS } from "../data/tempers.js";
 import { SWG_TO_MM } from "../utils/unitConversion.js";
 
-const r38 = rowFor('3/8"', 0.81);
-const idOf = (wall) => (9.52 - 2 * wall).toFixed(2);
+const bar38 = (temperId) =>
+  Math.round(barlowPressuresMpa(9.53, 0.8, TEMPERS.find((t) => t.id === temperId)).workingMpa * 10);
+const idOf = (wall) => (9.53 - 2 * wall).toFixed(2);
 const mm = (gauge) => SWG_TO_MM[gauge].toFixed(3);
 
 /**
@@ -14,7 +16,7 @@ export const FAQ_DATA = [
     id: "faq-1",
     question: "What sizes do AC copper pipes come in?",
     answer:
-      'Common refrigeration copper tube sizes are 1/4" (6.35 mm), 3/8" (9.52 mm), 1/2" (12.70 mm), 5/8" (15.88 mm), 3/4" (19.05 mm), 7/8" (22.22 mm) and 1-1/8" (28.58 mm). The size is the outside diameter. Parasmani makes seamless copper tube from 6 mm to 130 mm OD and 0.70 mm to 3.25 mm wall.',
+      'Common refrigeration copper tube sizes are 1/4" (6.35 mm), 3/8" (9.53 mm), 1/2" (12.70 mm), 5/8" (15.88 mm), 3/4" (19.05 mm), 7/8" (22.23 mm) and 1-1/8" (28.58 mm). The size is the outside diameter. Parasmani makes seamless copper tube from 6 mm to 130 mm OD and 0.70 mm to 3.25 mm wall.',
   },
   {
     id: "faq-2",
@@ -25,17 +27,17 @@ export const FAQ_DATA = [
     id: "faq-3",
     question: "How do I convert inch copper tube sizes to mm?",
     answer:
-      'Multiply the inch size by 25.4. For example 1/4" is 6.35 mm, 1/2" is 12.70 mm and 1-1/8" is 28.58 mm. Refrigeration tube sizes are outside diameter, and a few inch sizes are rounded: 3/8" is 9.525 mm, sold as 9.52 mm.',
+      'Multiply the inch size by 25.4. For example 1/4" is 6.35 mm, 1/2" is 12.70 mm and 1-1/8" is 28.58 mm. Refrigeration tube sizes are outside diameter, and a few inch sizes are rounded: 3/8" is 9.525 mm, listed as 9.53 mm.',
   },
   {
     id: "faq-4",
     question: 'What is the inside diameter of 3/8" copper tube?',
-    answer: `It depends on the wall. A 3/8" (9.52 mm) tube has an inside diameter of ${idOf(0.71)} mm with a 0.71 mm wall, ${idOf(0.81)} mm with 0.81 mm and ${idOf(0.91)} mm with 0.91 mm. Inside diameter is the outside diameter minus twice the wall.`,
+    answer: `It depends on the wall. A 3/8" (9.53 mm) tube has an inside diameter of ${idOf(0.66)} mm with a 0.66 mm wall, ${idOf(0.8)} mm with 0.80 mm and ${idOf(1.0)} mm with 1.00 mm. Inside diameter is the outside diameter minus twice the wall.`,
   },
   {
     id: "faq-5",
     question: "How much pressure can copper tube take?",
-    answer: `It depends on the outside diameter, the wall thickness and the temper. As an example, a 3/8" tube with a ${r38.wall} mm wall in soft annealed temper has a calculated working pressure of about ${r38.softBar} bar, and ${r38.hardBar} bar in hard drawn temper. The tables above use the same formula as our Pressure Calculator, for any size you need.`,
+    answer: `It depends on the outside diameter, the wall thickness and the temper. As an example, a 3/8" tube with a 0.80 mm wall in soft annealed temper has a calculated working pressure of about ${bar38("soft-annealed")} bar, and ${bar38("hard-drawn")} bar in hard drawn temper. The tables above use the same formula as our Pressure Calculator, for any size you need.`,
   },
   {
     id: "faq-6",

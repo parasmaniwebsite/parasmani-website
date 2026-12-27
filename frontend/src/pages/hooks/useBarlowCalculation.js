@@ -11,8 +11,10 @@ export const useBarlowCalculation = ({ od, wall, odUnit, wallUnit, temperId }) =
   return useMemo(() => {
     // Upper bounds are clamped the same way the reference calculator clamps them;
     // beyond these the modified Barlow form is outside its validated range.
-    const dMm = Math.min(toMm(od, odUnit), OD_MAX_MM);
-    const tMm = Math.min(toMm(wall, wallUnit), WALL_MAX_MM);
+    const typedOd = toMm(od, odUnit);
+    const typedWall = toMm(wall, wallUnit);
+    const dMm = Math.min(typedOd, OD_MAX_MM);
+    const tMm = Math.min(typedWall, WALL_MAX_MM);
     const temper = TEMPERS.find((t) => t.id === temperId) || TEMPERS[0];
     const { uts, sf: safetyFactor } = temper;
 
@@ -28,6 +30,7 @@ export const useBarlowCalculation = ({ od, wall, odUnit, wallUnit, temperId }) =
 
     return {
       isValid,
+      overLimit: typedOd > OD_MAX_MM || typedWall > WALL_MAX_MM,
       uts,
       safetyFactor,
       todRatio,

@@ -3,6 +3,7 @@ import TubePreview from './TubePreview';
 import DimensionInputs from './DimensionInputs';
 import ResultPanel from './ResultPanel';
 import EngineeringNote from './EngineeringNote';
+import { OD_MAX_MM, WALL_MAX_MM } from '../utils/unitConversion';
 import { useBarlowCalculation } from '../hooks/useBarlowCalculation';
 
 const PressureCalculator = () => {
@@ -39,6 +40,12 @@ const PressureCalculator = () => {
               temper={temper}
               setTemper={setTemper}
             />
+            {calc.overLimit && (
+              <p role="status" className="mt-4 text-[13px] font-albert text-[#C43A26]">
+                This calculator works up to {OD_MAX_MM} mm OD and {WALL_MAX_MM.toFixed(2)} mm wall. The
+                result shown is for that limit, not the size you typed.
+              </p>
+            )}
           </div>
         </section>
 

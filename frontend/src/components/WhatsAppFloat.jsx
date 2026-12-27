@@ -32,7 +32,7 @@ const WhatsAppFloat = () => {
       >
         Chat with us
       </span>
-      <span className="flex h-[56px] w-[56px] items-center justify-center rounded-full text-white wa-rim group-active:scale-95 sm:h-[60px] sm:w-[60px]">
+      <span className="flex h-[56px] w-[56px] items-center justify-center rounded-full text-white wa-glow group-active:scale-95 sm:h-[60px] sm:w-[60px]">
         <FaWhatsapp className="h-[32px] w-[32px] sm:h-[34px] sm:w-[34px]" />
       </span>
     </a>
