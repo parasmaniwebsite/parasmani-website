@@ -185,7 +185,7 @@ const Navbar = () => {
         {/* Desktop Enquire Button */}
         <button
           onClick={() => { closeMenu(); setEnquiryOpen(true); }}
-          className="b2 ml-auto hidden h-[38px] min-w-[132px] items-center justify-center rounded-full bg-[#14204A] px-6 font-normal leading-none text-white transition-colors hover:bg-[#1E2B5C] xl:flex"
+          className="b2 ml-auto hidden h-[38px] min-w-[132px] items-center justify-center rounded-full px-6 font-normal leading-none text-white cta-glow xl:flex"
         >
           Enquire Now
         </button>
@@ -276,7 +276,7 @@ const Navbar = () => {
           {/* Mobile Enquire Button */}
           <button
             onClick={() => { closeMenu(); setEnquiryOpen(true); }}
-            className="b2 mt-5 flex h-[42px] w-full items-center justify-center rounded-full bg-[#14204A] font-normal leading-none text-white transition-colors hover:bg-[#1E2B5C]"
+            className="b2 mt-5 flex h-[42px] w-full items-center justify-center rounded-full font-normal leading-none text-white cta-glow"
           >
             Enquire Now
           </button>

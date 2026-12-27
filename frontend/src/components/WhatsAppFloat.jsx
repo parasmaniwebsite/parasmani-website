@@ -23,10 +23,18 @@ const WhatsAppFloat = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Parasmani on WhatsApp"
-      title="Chat with us on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[#1AD054] text-white shadow-[0_6px_20px_rgba(26,208,84,0.45)] transition-transform duration-200 hover:scale-105 hover:bg-[#16B84A] active:scale-95 sm:bottom-6 sm:right-6 sm:h-[60px] sm:w-[60px]"
+      className="group fixed bottom-5 right-5 z-50 flex items-center rounded-full sm:bottom-6 sm:right-6"
     >
-      <FaWhatsapp className="h-[32px] w-[32px] sm:h-[34px] sm:w-[34px]" />
+      {/* Says what it is when pointed at; phones have no pointer and stay clear. */}
+      <span
+        aria-hidden="true"
+        className="b2 pointer-events-none absolute right-full mr-3 hidden translate-x-2 whitespace-nowrap rounded-full border border-[#14204A]/15 bg-white px-4 py-2.5 text-[14px] text-[#14204A] opacity-0 shadow-[0_4px_14px_rgba(20,32,74,0.12)] transition duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:block"
+      >
+        Chat with us
+      </span>
+      <span className="flex h-[56px] w-[56px] items-center justify-center rounded-full text-white wa-rim group-active:scale-95 sm:h-[60px] sm:w-[60px]">
+        <FaWhatsapp className="h-[32px] w-[32px] sm:h-[34px] sm:w-[34px]" />
+      </span>
     </a>
   );
 };

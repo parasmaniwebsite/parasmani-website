@@ -7,7 +7,7 @@ import { afterPageLoad, keepItLight } from "../utils/lightLoading";
    back (always in Low Power Mode) and put a play button over them, which they
    never do to a picture. The still logo is there from the first paint; the
    moving one, whose first frame is the same logo, is laid over it after the
-   page has loaded. Both are made from assets/logoVideo.mp4. */
+   page has loaded. It is drawn from the site's own 3D products: see CLAUDE.md. */
 const MovingLogo = () => {
   const [move, setMove] = useState(false);
 

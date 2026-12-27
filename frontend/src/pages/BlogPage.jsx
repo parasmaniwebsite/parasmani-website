@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import CopperLoader from "../components/CopperLoader";
 import api from "../utils/serviceAPI";
 import { getPrerenderData } from "../seo/prerenderData";
 
@@ -155,9 +156,7 @@ const BlogPage = () => {
 
         {/* Loading / Empty States / Grid */}
         {loading ? (
-          <div className="text-center py-20 text-lg text-gray-500 font-medium animate-pulse">
-            Loading blogs...
-          </div>
+          <CopperLoader className="py-20" />
         ) : filteredBlogs.length === 0 ? (
           <div className="text-center py-20 text-lg text-gray-500">
             No blogs found under this category tab selection

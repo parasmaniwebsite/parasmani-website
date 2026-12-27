@@ -210,6 +210,122 @@ body {
     font-weight: 500;
     line-height: 1;
   }
+
+  /* Enquire Now in the menu bar, and only there: the plain navy button, with a faint
+     blue glow inside it that comes and goes every 2.8 s. Only the glow's
+     strength changes, so it costs the page nothing. Keep it faint: white text
+     on it must stay easy to read. */
+  .cta-glow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #14204A;
+    transition: background-color 0.2s;
+  }
+
+  .cta-glow:hover {
+    background: #1E2B5C;
+  }
+
+  .cta-glow::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(60% 110% at 50% 50%, rgba(59, 110, 230, 0.75), transparent);
+    box-shadow: inset 0 0 9px rgba(100, 155, 255, 0.55);
+    opacity: 0;
+    animation: glow-come-go 2.8s ease-in-out infinite;
+  }
+
+  /* WhatsApp button: plain green until pointed at, then a light runs round
+     its edge with a soft green glow. */
+  .wa-rim {
+    position: relative;
+    isolation: isolate;
+    background: #1AD054;
+    box-shadow: 0 6px 18px rgba(20, 32, 74, 0.28);
+    transition: box-shadow 0.25s, scale 0.2s;
+  }
+
+  .wa-rim::before,
+  .wa-rim::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .wa-rim::before {
+    inset: 0;
+    background: conic-gradient(#0C7A35 45%, #4BEB84 80%, #A5FFC4 94%, #0C7A35);
+  }
+
+  .wa-rim::after {
+    inset: 3px;
+    background: #16B84A;
+  }
+
+  .group:focus-visible .wa-rim {
+    box-shadow: 0 0 22px 3px rgba(26, 208, 84, 0.55);
+  }
+
+  .group:focus-visible .wa-rim::before,
+  .group:focus-visible .wa-rim::after {
+    opacity: 1;
+  }
+
+  /* Only where there is a pointer: on phones a tap would leave it lit. */
+  @media (hover: hover) {
+    .group:hover .wa-rim {
+      box-shadow: 0 0 22px 3px rgba(26, 208, 84, 0.55);
+    }
+
+    .group:hover .wa-rim::before,
+    .group:hover .wa-rim::after {
+      opacity: 1;
+    }
+
+    .group:hover .wa-rim::before {
+      animation: rim-run 1.8s linear infinite;
+    }
+  }
+
+  /* Loading sign (CopperLoader.jsx): a tube slides in and winds into a coil.
+     It waits a moment first, so quick loads show nothing at all. */
+  .copper-loader {
+    opacity: 0;
+    animation: loader-in 0.3s ease-out 0.25s forwards;
+  }
+
+  .copper-loader path {
+    stroke-dasharray: 1 1.2;
+    animation: loader-wind 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+  }
+}
+
+@keyframes glow-come-go {
+  0%, 25%, 100% { opacity: 0; }
+  62% { opacity: 0.75; }
+}
+
+@keyframes loader-in {
+  to { opacity: 1; }
+}
+
+/* 0.192: the straight part's share of the line, wound in at the end. */
+@keyframes loader-wind {
+  0% { stroke-dashoffset: 1.02; opacity: 1; }
+  60% { stroke-dashoffset: 0; }
+  78%, 90% { stroke-dashoffset: -0.192; opacity: 1; }
+  100% { stroke-dashoffset: -0.192; opacity: 0; }
+}
+
+@keyframes rim-run {
+  to { rotate: 360deg; }
 }
 
 @theme {
@@ -242,6 +358,14 @@ body {
   .animate-factory-pulse {
     animation: none !important;
     opacity: 0;
+  }
+  .cta-glow::before,
+  .wa-rim::before,
+  .copper-loader path {
+    animation: none !important;
+  }
+  .copper-loader path {
+    stroke-dashoffset: -0.192;
   }
 }
 

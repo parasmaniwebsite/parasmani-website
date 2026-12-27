@@ -390,7 +390,8 @@ const fittingMats = (maxAniso) => {
 /* ---------- Hero "View in 3D" viewer ----------
    All six types in one straight line, seen from the front. The chosen one
    sits in the middle, full size, and turns slowly; drag turns it any way,
-   all the way round. The rest stand small at either side, upright. */
+   all the way round. The rest stand small at either side, upright; a tap or
+   click on one brings it to the middle and calls onPick(type). */
 export const FITTING_TYPES = TYPES;
 const REST = {
   // Upright, prints to the front, as on the hero photo.
@@ -402,9 +403,11 @@ const REST = {
   tee: 0,
 };
 const SMALL_SIZE = 0.5;
+const POINTED_SIZE = 0.58; // a small one under the mouse
+const TAP_SLOP = 8; // px a finger may slip and still be tapping
 const LINE_GAP = 0.32;
 
-export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = true } = {}) {
+export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = true, onPick } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(2, Math.max(1.5, window.devicePixelRatio)));
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -507,9 +510,38 @@ export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = t
     q.premultiply(qStep.setFromAxisAngle(AY, dx));
     q.premultiply(qStep.setFromAxisAngle(AX, dy));
   };
+  /* The small piece under the pointer, or -1. Each one's whole place in the
+     line counts, not just its metal, so it is easy to hit with a finger. */
+  const ray = new THREE.Raycaster();
+  const FRONT = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  const hit = new THREE.Vector3();
+  const pieceAt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const y = 1 - ((e.clientY - r.top) / r.height) * 2;
+    ray.setFromCamera(new THREE.Vector2(x, y), camera);
+    if (!ray.ray.intersectPlane(FRONT, hit)) return -1;
+    const i = items.findIndex(
+      (it) => Math.abs(hit.x - it.x - lineX) < (it.size + LINE_GAP) / 2 && Math.abs(hit.y) < it.size / 2 + 0.15,
+    );
+    return i === chosen ? -1 : i;
+  };
+  const select = (i) => {
+    if (i < 0 || i === chosen) return;
+    // Keep the line still on screen while its centre moves to the new one.
+    lineX = items[i].x + lineX;
+    chosen = i;
+    pointed = -1;
+    spinning = autoRotate;
+    vel.x = 0;
+    vel.y = 0;
+  };
+
+  let pointed = -1; // the small piece under the mouse
   let dragging = null;
   const onDown = (e) => {
-    dragging = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    dragging = { x: e.clientX, y: e.clientY, id: e.pointerId, x0: e.clientX, y0: e.clientY, tap: pieceAt(e) };
+    pointed = -1;
     canvas.setPointerCapture(e.pointerId);
     canvas.style.cursor = "grabbing";
     spinning = false;
@@ -517,7 +549,16 @@ export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = t
     vel.y = 0;
   };
   const onMove = (e) => {
-    if (!dragging || e.pointerId !== dragging.id) return;
+    if (!dragging) {
+      pointed = e.pointerType === "mouse" ? pieceAt(e) : -1;
+      canvas.style.cursor = pointed < 0 ? "grab" : "pointer";
+      return;
+    }
+    if (e.pointerId !== dragging.id) return;
+    if (dragging.tap >= 0) {
+      if (Math.hypot(e.clientX - dragging.x0, e.clientY - dragging.y0) < TAP_SLOP) return;
+      dragging.tap = -1; // moved too far: a drag after all
+    }
     vel.x = (e.clientX - dragging.x) * 0.009;
     vel.y = (e.clientY - dragging.y) * 0.009;
     turn(vel.x, vel.y);
@@ -526,13 +567,22 @@ export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = t
   };
   const onUp = (e) => {
     if (!dragging || e.pointerId !== dragging.id) return;
+    const { tap } = dragging;
     dragging = null;
     canvas.style.cursor = "grab";
+    if (e.type === "pointerup" && tap >= 0) {
+      select(tap);
+      onPick?.(TYPES[tap]);
+    }
+  };
+  const onLeave = () => {
+    pointed = -1;
   };
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerup", onUp);
   canvas.addEventListener("pointercancel", onUp);
+  canvas.addEventListener("pointerleave", onLeave);
 
   const IDENTITY = new THREE.Quaternion();
   const clock = new THREE.Clock();
@@ -543,7 +593,7 @@ export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = t
     const dt = Math.min(0.25, clock.getDelta());
     const k = Math.min(1, dt * 6);
     items.forEach((it, i) => {
-      const want = i === chosen ? 1 : SMALL_SIZE;
+      const want = i === chosen ? 1 : i === pointed ? POINTED_SIZE : SMALL_SIZE;
       it.size += (want - it.size) * k;
       // Pieces not chosen settle back upright.
       if (i !== chosen) it.spin.quaternion.slerp(IDENTITY, k);
@@ -567,14 +617,7 @@ export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = t
 
   return {
     select(next) {
-      const i = TYPES.indexOf(next);
-      if (i < 0 || i === chosen) return;
-      // Keep the line still on screen while its centre moves to the new one.
-      lineX = items[i].x + lineX;
-      chosen = i;
-      spinning = autoRotate;
-      vel.x = 0;
-      vel.y = 0;
+      select(TYPES.indexOf(next));
     },
     setCaps() {},
     zoomIn() {
@@ -601,6 +644,7 @@ export function mountFittingsViewer(container, { type = TYPES[0], autoRotate = t
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onUp);
+      canvas.removeEventListener("pointerleave", onLeave);
       scene.traverse((o) => {
         if (!o.geometry) return;
         o.geometry.dispose();

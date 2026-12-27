@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import CopperLoader from "../CopperLoader";
 import Watermark from "./Watermark";
 
 /* A copper tube or pancake coil in 3D, filling its parent, with small
@@ -10,7 +11,8 @@ import Watermark from "./Watermark";
    caller can cross-fade from a photo without a blank moment.
 
    model: "tube" | "coil" | "fittings" (all six fitting types in a line, the
-   chosen one large in the middle, picked below; no end caps toggle);
+   chosen one large in the middle, picked by tapping it or with the buttons
+   below; no end caps toggle);
    distanceScale < 1 frames the model larger. */
 const FITTINGS = [
   ["elbow90", "90° Elbow"],
@@ -64,7 +66,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
     const loader =
       model === "fittings"
         ? import("./fittingsScene.js").then(({ mountFittingsViewer }) => (opts) =>
-            mountFittingsViewer(el, { type: FITTINGS[0][0], autoRotate: opts.autoRotate }),
+            mountFittingsViewer(el, { type: FITTINGS[0][0], autoRotate: opts.autoRotate, onPick: setFitting }),
           )
         : import("./copperScene.js").then(({ mountCopperScene }) => (opts) => mountCopperScene(el, opts));
     loader
@@ -112,6 +114,8 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
     <div className="relative h-full w-full">
       {status === "ready" && <Watermark className="left-5 top-2" />}
       <div ref={boxRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+
+      {status === "loading" && <CopperLoader className="pointer-events-none absolute inset-0" />}
 
       {status === "failed" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center font-albert text-[14px] text-[#9CA3AF]">
@@ -177,7 +181,7 @@ const Copper3DStage = ({ model = "tube", load = true, onReady, onFail, hint = tr
 
           {hint && (
             <span className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/80 px-4 py-1.5 font-albert text-[12px] text-[#4B5563] backdrop-blur-sm">
-              Drag to rotate
+              {model === "fittings" ? "Tap a fitting, drag to rotate" : "Drag to rotate"}
             </span>
           )}
         </>
