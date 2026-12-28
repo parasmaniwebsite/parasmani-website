@@ -258,10 +258,10 @@ body {
   }
 
   /* Loading sign (CopperLoader.jsx): a tube slides in and winds into a coil.
-     It waits a moment first, so quick loads show nothing at all. */
+     The component adds it only when a load is slow. */
   .copper-loader {
     opacity: 0;
-    animation: loader-in 0.3s ease-out 0.25s forwards;
+    animation: loader-in 0.3s ease-out forwards;
   }
 
   .copper-loader path {

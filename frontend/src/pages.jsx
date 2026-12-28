@@ -18,6 +18,9 @@ import { lazy, useState } from "react";
 import { matchPath } from "react-router-dom";
 import { REGION_PAGES } from "./pages/regions/regionPages.js";
 
+/** Sent when a visitor has to wait for a page's code: see PageLoader.jsx. */
+export const PAGE_WAIT = "page-wait";
+
 const page = (path, file, load, props) => {
   let Loaded = null;
   let pending = null;
@@ -37,6 +40,14 @@ const page = (path, file, load, props) => {
   // (a new version went live while the tab was open), load the address afresh.
   // This cannot loop: a fresh load goes through main.jsx, never through here.
   const Lazy = lazy(async () => {
+    // React calls this while it is rendering. Sent right away, the news would
+    // join that render and wait for the page too, so let it finish first. If the
+    // code has come by then, the page may be up already: nothing to announce.
+    if (typeof window !== "undefined") {
+      setTimeout(() => {
+        if (!Loaded) window.dispatchEvent(new Event(PAGE_WAIT));
+      });
+    }
     try {
       await preload();
     } catch {

@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
 import CopperLoader from "./components/CopperLoader.jsx";
+import PageLoader from "./components/PageLoader.jsx";
 
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
@@ -36,6 +37,7 @@ const App = () => {
       {isAdminRoute && <AdminAppHead />}
       {/* Hide Navbar/Footer in Admin */}
       {!isAdminRoute && <Navbar />}
+      {!isAdminRoute && <PageLoader />}
 
       <Suspense fallback={isAdminRoute ? null : <CopperLoader className="min-h-[80vh]" />}>
       <Routes>
