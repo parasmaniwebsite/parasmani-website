@@ -11,9 +11,6 @@ const ASSETS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../sr
 
 const IMAGES = {
   "homePage/pancake-coils": [800],
-  "homePage/SCT-BLUE-Photoroom": [800],
-  "homePage/PC-BLUE-Photoroom": [800],
-  "homePage/CF-BLUE-Photoroom": [800],
   "products/sct/sct-hero-image": [800, 1200],
   "products/sct/applicationImg1": [800],
   "products/sct/applicationImg2": [800],

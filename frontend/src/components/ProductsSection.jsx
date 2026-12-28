@@ -1,23 +1,21 @@
 import React, { useState } from "react";
 import { GoArrowRight } from "react-icons/go";
 import straightTubes from "../assets/homePage/straight-tubes.webp";
-import copperPipes2 from "../assets/homePage/SCT-BLUE-Photoroom.webp";
-import copperPipes2Small from "../assets/homePage/SCT-BLUE-Photoroom-800.webp";
-// import copperPipes2 from "../assets/homePage/sct-outline-3.webp";
+import straightTubesLines from "../assets/homePage/straight-tubes-lines.svg";
 import pancakeCoils from "../assets/homePage/pancake-coils.webp";
 import pancakeCoilsSmall from "../assets/homePage/pancake-coils-800.webp";
 import copperFittings from "../assets/homePage/copper-fittings.webp";
-import copperFittings2 from "../assets/homePage/CF-BLUE-Photoroom.webp";
-import copperFittings2Small from "../assets/homePage/CF-BLUE-Photoroom-800.webp";
-import copperCoil2 from "../assets/homePage/PC-BLUE-Photoroom.webp";
-import copperCoil2Small from "../assets/homePage/PC-BLUE-Photoroom-800.webp";
+import copperFittingsLines from "../assets/homePage/copper-fittings-lines.svg";
+import pancakeCoilsLines from "../assets/homePage/pancake-coils-lines.svg";
 import { useNavigate } from "react-router-dom";
 import AskAISection from "./AskAISection";
 
 const ProductsSection = () => {
   const nav = useNavigate();
-  // Each card has a second photo that shows under a mouse. It is left out where
-  // there is no mouse, or phones would download it and never show it.
+  // Each card has a line drawing that shows under a mouse. It is traced from the
+  // card's photo on the same canvas, so both need the same size and position: a
+  // new photo needs a new drawing. It is left out where there is no mouse, or
+  // phones would download it and never show it.
   const [hoveredIdx, setHoveredIdx] = useState(null);
   const navigate = useNavigate();
 
@@ -66,23 +64,17 @@ const ProductsSection = () => {
                 src={straightTubes}
                 loading="lazy"
                 alt="Straight Copper Tubes"
-                className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
-                  hoveredIdx === 0
-                    ? "opacity-0 scale-95"
-                    : "opacity-100 scale-100"
-                } ${hoveredIdx === 0 ? "mix-blend-multiply" : ""}`}
+                className={`w-full h-full max-h-[440px] object-contain absolute transition-opacity duration-400 ease-in-out ${
+                  hoveredIdx === 0 ? "opacity-0" : "opacity-100"
+                }`}
               />
               <img
-                src={copperPipes2}
-                srcSet={`${copperPipes2Small} 800w, ${copperPipes2} 1640w`}
-                sizes="440px"
+                src={straightTubesLines}
                 loading="lazy"
-                alt="Straight Copper Tubes Alternate"
-                className={`[@media(hover:none)]:hidden w-[120%] h-[170%] max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out pt-20 ${
-                  hoveredIdx === 0
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-95"
-                } ${hoveredIdx === 0 ? "mix-blend-multiply" : ""}`}
+                alt=""
+                className={`[@media(hover:none)]:hidden w-full h-full max-h-[440px] object-contain absolute transition-opacity duration-400 ease-in-out ${
+                  hoveredIdx === 0 ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
             <div className="relative z-10 w-full min-h-[75px] flex flex-col items-center justify-center overflow-hidden">
@@ -114,23 +106,17 @@ const ProductsSection = () => {
                 sizes="(max-width: 767px) 266px, 440px"
                 loading="lazy"
                 alt="Pancake Copper Coils"
-                className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
-                  hoveredIdx === 1
-                    ? "opacity-0 scale-95"
-                    : "opacity-100 scale-100"
-                } ${hoveredIdx === 1 ? "mix-blend-multiply" : ""}`}
+                className={`w-full h-full max-h-[440px] object-contain absolute transition-opacity duration-400 ease-in-out ${
+                  hoveredIdx === 1 ? "opacity-0" : "opacity-100"
+                }`}
               />
               <img
-                src={copperCoil2}
-                srcSet={`${copperCoil2Small} 800w, ${copperCoil2} 1640w`}
-                sizes="(max-width: 767px) 266px, 440px"
+                src={pancakeCoilsLines}
                 loading="lazy"
-                alt="Pancake Copper Coils Alternate"
-                className={`[@media(hover:none)]:hidden w-full h-full mt-10 max-h-[640px] object-contain absolute transition-all duration-400 ease-in-out ${
-                  hoveredIdx === 1
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-95"
-                } ${hoveredIdx === 1 ? "mix-blend-multiply" : ""}`}
+                alt=""
+                className={`[@media(hover:none)]:hidden w-full h-full max-h-[440px] object-contain absolute transition-opacity duration-400 ease-in-out ${
+                  hoveredIdx === 1 ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
             <div className="relative z-10 w-full min-h-[75px] flex flex-col items-center justify-center overflow-hidden">
@@ -160,23 +146,17 @@ const ProductsSection = () => {
                 src={copperFittings}
                 loading="lazy"
                 alt="Copper Fittings"
-                className={`w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
-                  hoveredIdx === 2
-                    ? "opacity-0 scale-95"
-                    : "opacity-100 scale-100"
-                } ${hoveredIdx === 2 ? "mix-blend-multiply" : ""}`}
+                className={`w-full h-full max-h-[440px] object-contain absolute transition-opacity duration-400 ease-in-out ${
+                  hoveredIdx === 2 ? "opacity-0" : "opacity-100"
+                }`}
               />
               <img
-                src={copperFittings2}
-                srcSet={`${copperFittings2Small} 800w, ${copperFittings2} 1644w`}
-                sizes="(max-width: 767px) 266px, 440px"
+                src={copperFittingsLines}
                 loading="lazy"
-                alt="Copper Fittings Alternate"
-                className={`[@media(hover:none)]:hidden w-full h-full max-h-[440px] object-contain absolute transition-all duration-400 ease-in-out ${
-                  hoveredIdx === 2
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-95"
-                } ${hoveredIdx === 2 ? "mix-blend-multiply" : ""}`}
+                alt=""
+                className={`[@media(hover:none)]:hidden w-full h-full max-h-[440px] object-contain absolute transition-opacity duration-400 ease-in-out ${
+                  hoveredIdx === 2 ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
             <div className="relative z-10 w-full min-h-[75px] flex flex-col items-center justify-center overflow-hidden">
