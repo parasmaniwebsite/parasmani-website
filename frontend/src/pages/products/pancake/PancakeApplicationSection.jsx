@@ -22,14 +22,14 @@ const industries = [
     {
         title: "Plumbing & Water Supply",
         image: img6,
-        srcSet: `${img6Small} 800w, ${img6} 1408w`,
+        srcSet: `${img6Small} 800w, ${img6} 1308w`,
         codes: ["EN 1057"],
         path: "/plumbing-water-supply",
     },
     {
         title: "Household & Fuel Gas",
         image: img4,
-        srcSet: `${img4Small} 800w, ${img4} 1408w`,
+        srcSet: `${img4Small} 800w, ${img4} 1308w`,
         codes: ["EN 1057", "ASTM B837"],
         path: "/household-fuel-gas",
     },
