@@ -560,9 +560,9 @@ const EnquiryForm = ({ onSuccess, autoFocus = false }) => {
             value={formData.message}
             onChange={handleChange}
             required
-            minLength={10}
+            minLength={4}
             maxLength={300}
-            title="Message must be between 10 and 300 characters."
+            title="Message must be between 4 and 300 characters."
             className="w-full bg-transparent outline-none text-[14px] text-slate-800 placeholder-gray-400 resize-none font-albert pr-8 pt-1"
           ></textarea>
           <img
