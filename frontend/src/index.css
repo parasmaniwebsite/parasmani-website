@@ -268,11 +268,40 @@ body {
     stroke-dasharray: 1 1.2;
     animation: loader-wind 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
   }
+
+  /* Line drawings on the home product cards (ProductsSection.jsx): every line
+     draws itself, then a faint glint runs along it now and then. Each path has
+     pathLength 1, so long and short lines finish together. */
+  .line-draw {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+  .line-glint {
+    stroke-dasharray: 0.07 1.1;
+    stroke-dashoffset: 0.08;
+    opacity: 0;
+  }
+  .is-on .line-draw {
+    animation: line-draw 1.5s cubic-bezier(0.45, 0.05, 0.35, 1) 0.15s forwards;
+  }
+  .is-on .line-glint {
+    animation: line-glint 4s ease-in-out 1.5s infinite;
+  }
 }
 
 @keyframes glow-come-go {
   0%, 25%, 100% { opacity: 0; }
   62% { opacity: 0.75; }
+}
+
+@keyframes line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes line-glint {
+  0% { stroke-dashoffset: 0.08; opacity: 0; }
+  12%, 55% { opacity: 0.9; }
+  70%, 100% { stroke-dashoffset: -1; opacity: 0; }
 }
 
 @keyframes loader-in {
@@ -324,6 +353,13 @@ body {
   }
   .copper-loader path {
     stroke-dashoffset: -0.192;
+  }
+  .is-on .line-draw,
+  .is-on .line-glint {
+    animation: none !important;
+  }
+  .is-on .line-draw {
+    stroke-dashoffset: 0;
   }
 }
 
