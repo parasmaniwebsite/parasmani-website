@@ -56,6 +56,17 @@ export const loginLimiter = rateLimit({
   handler: tooMany("Too many login attempts. Please try again later."),
 });
 
+// Second login step. The per-code attempt cap is the real guard; this stops one
+// host from hammering the endpoint.
+export const loginCodeLimiter = rateLimit({
+  ...baseOptions,
+  store: new MongoStore({ prefix: "loginCode" }),
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  skipSuccessfulRequests: true,
+  handler: tooMany("Too many wrong codes. Please wait 15 minutes and try again."),
+});
+
 // Public enquiry form. Loose on purpose: Indian mobile networks and offices put
 // many people behind one IP, and spam is tagged anyway, so this only has to
 // stop floods. If the counter store hiccups, let the enquiry through (fail

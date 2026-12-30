@@ -2,6 +2,7 @@ import express from "express";
 import {
   registerAdmin,
   loginAdmin,
+  verifyLoginCode,
   getMe,
   forgotPassword,
   verifyResetOtp,
@@ -13,12 +14,17 @@ import {
   verifyOtpLimiter,
   resetPasswordLimiter,
   loginLimiter,
+  loginCodeLimiter,
 } from "../middlewares/rateLimiters.js";
 
 const router = express.Router();
 
 router.post("/register", authMiddleware, registerAdmin);
+
+// Login runs in two steps: the right password emails a code, and the code is
+// traded for the session token.
 router.post("/login", loginLimiter, loginAdmin);
+router.post("/login/verify", loginCodeLimiter, verifyLoginCode);
 router.get("/me", authMiddleware, getMe);
 
 // Password reset runs in three steps: request a code, trade the code for a

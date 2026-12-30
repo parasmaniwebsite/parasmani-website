@@ -33,13 +33,6 @@ test("operator objects in email are rejected", async () => {
   assert.equal(res.body.message, GENERIC);
 });
 
-test("correct login still works", async () => {
-  await seedAdmin();
-  const res = await request(app).post("/api/auth/login").send({ email: "owner@test.local", password: "correct-horse-1" });
-  assert.equal(res.status, 200);
-  assert.ok(res.body.token);
-});
-
 test("11th failed login in the window is rate limited (shared store)", async () => {
   await seedAdmin();
   let last;

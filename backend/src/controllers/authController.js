@@ -1,11 +1,13 @@
 import { sendServerError } from "../utils/http.js";
 import Admin from "../models/admin.js";
+import LoginCode from "../models/LoginCode.js";
 import PasswordReset from "../models/PasswordReset.js";
 import PushSubscription from "../models/PushSubscription.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 import {
+  sendLoginCode,
   sendPasswordResetOtp,
   sendPasswordChangedNotice,
 } from "../utils/sendEmail.js";
@@ -15,6 +17,7 @@ import {
   MAX_OTP_ATTEMPTS,
   RESEND_COOLDOWN_MS,
   MAX_OTP_REQUESTS_PER_HOUR,
+  MAX_LOGIN_CODES_PER_HOUR,
   RESET_TOKEN_TTL_MS,
   PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_BYTES,
@@ -103,6 +106,31 @@ export const registerAdmin = async (req, res) => {
   }
 };
 
+// Marks the token handed out between the two login steps. It carries no `id`, so
+// authMiddleware never accepts it as a session.
+const LOGIN_CODE_PURPOSE = "login-code";
+
+const signLoginChallenge = (recordId) =>
+  jwt.sign(
+    { purpose: LOGIN_CODE_PURPOSE, code: String(recordId) },
+    process.env.JWT_SECRET,
+    { expiresIn: Math.floor(OTP_TTL_MS / 1000) },
+  );
+
+/** The LoginCode id inside a challenge, or null if it is not a valid one. */
+const readLoginChallenge = (challenge) => {
+  try {
+    const { purpose, code } = jwt.verify(challenge, process.env.JWT_SECRET);
+    return purpose === LOGIN_CODE_PURPOSE ? code : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Step 1 of the admin login. A correct password never returns a session: it
+ * emails a code and returns a short-lived challenge to send back with it.
+ */
 export const loginAdmin = async (req, res) => {
   try {
     const { password } = req.body ?? {};
@@ -129,6 +157,147 @@ export const loginAdmin = async (req, res) => {
 
     if (!isMatch) {
       return invalid();
+    }
+
+    const now = Date.now();
+
+    const recentCodes = await LoginCode.find({
+      admin: admin._id,
+      createdAt: { $gte: new Date(now - 60 * 60 * 1000) },
+    })
+      .sort({ createdAt: -1 })
+      .lean();
+
+    const codeSent = (record, sentAt) =>
+      res.status(200).json({
+        message: "We sent a login code to your email.",
+        needsCode: true,
+        challenge: signLoginChallenge(record._id),
+        resendInSeconds: Math.max(
+          0,
+          Math.ceil((sentAt + RESEND_COOLDOWN_MS - now) / 1000),
+        ),
+      });
+
+    const latest = recentCodes[0];
+    const latestSentAt = latest ? new Date(latest.createdAt).getTime() : 0;
+
+    if (now - latestSentAt < RESEND_COOLDOWN_MS) {
+      // Reloaded the page or pressed Login twice: the code just sent still works.
+      if (!latest.consumedAt) return codeSent(latest, latestSentAt);
+
+      return res.status(429).json({
+        message: "Please wait a minute before asking for a new code.",
+      });
+    }
+
+    if (recentCodes.length >= MAX_LOGIN_CODES_PER_HOUR) {
+      return res.status(429).json({
+        message: "Too many login codes were sent. Please try again in an hour.",
+      });
+    }
+
+    const code = generateOtp();
+
+    const record = await LoginCode.create({
+      admin: admin._id,
+      codeHash: await hashOtp(code),
+      expiresAt: new Date(now + OTP_TTL_MS),
+    });
+
+    const delivered = await sendLoginCode({ to: admin.email, code });
+
+    if (!delivered) {
+      // Drop the row so a retry is not held up by the cooldown.
+      await LoginCode.deleteOne({ _id: record._id });
+      console.error("Failed to deliver admin login code");
+      return res.status(502).json({
+        message: "The login code could not be emailed. Please try again in a few minutes.",
+      });
+    }
+
+    // Only the newest code may be valid. Done after sending, so a failed email
+    // does not kill a code that did arrive.
+    await LoginCode.updateMany(
+      { admin: admin._id, consumedAt: null, _id: { $lt: record._id } },
+      { $set: { consumedAt: new Date() } },
+    );
+
+    return codeSent(record, now);
+  } catch (error) {
+    sendServerError(res, error);
+  }
+};
+
+/** Step 2: trade the challenge and the emailed code for a 7-day session. */
+export const verifyLoginCode = async (req, res) => {
+  try {
+    const { challenge, code } = req.body ?? {};
+
+    // `restart` tells the login page that this code can no longer work.
+    const expired = () =>
+      res.status(400).json({
+        message: "This code has expired. Please ask for a new one.",
+        restart: true,
+      });
+
+    const recordId =
+      typeof challenge === "string" ? readLoginChallenge(challenge) : null;
+
+    if (!recordId) {
+      return expired();
+    }
+
+    if (!isValidOtpFormat(code)) {
+      return res.status(400).json({ message: "Enter the 6-digit code from your email." });
+    }
+
+    // Charge the attempt before checking it, so parallel guesses can't slip
+    // past the cap.
+    const record = await LoginCode.findOneAndUpdate(
+      {
+        _id: recordId,
+        consumedAt: null,
+        expiresAt: { $gt: new Date() },
+        attempts: { $lt: MAX_OTP_ATTEMPTS },
+      },
+      { $inc: { attempts: 1 } },
+      { new: true },
+    );
+
+    if (!record) {
+      return expired();
+    }
+
+    if (!(await compareOtp(code, record.codeHash))) {
+      if (record.attempts >= MAX_OTP_ATTEMPTS) {
+        await LoginCode.updateOne(
+          { _id: record._id },
+          { $set: { consumedAt: new Date() } },
+        );
+        return res.status(400).json({
+          message: "Too many wrong codes. Please ask for a new one.",
+          restart: true,
+        });
+      }
+
+      return res.status(400).json({ message: "That code is not right. Please check it and try again." });
+    }
+
+    // Conditional, so one code can never open two sessions.
+    const used = await LoginCode.findOneAndUpdate(
+      { _id: record._id, consumedAt: null },
+      { $set: { consumedAt: new Date() } },
+    );
+
+    const admin = used && (await Admin.findById(record.admin));
+
+    // A password changed after the code was sent makes the code worthless.
+    if (
+      !admin ||
+      (admin.passwordChangedAt && admin.passwordChangedAt > record.createdAt)
+    ) {
+      return expired();
     }
 
     const token = jwt.sign(
@@ -417,6 +586,10 @@ export const resetPassword = async (req, res) => {
     admin.passwordChangedAt = new Date(Date.now() - 1000);
 
     await admin.save();
+
+    // Login codes sent under the old password must not open a session. This also
+    // clears the hourly count, so whoever knew it can't keep the owner out.
+    await LoginCode.deleteMany({ admin: admin._id });
 
     // Signed out everywhere also means no more customer details on those phones.
     await PushSubscription.deleteMany({ admin: admin._id });

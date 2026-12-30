@@ -129,7 +129,8 @@ DELETE /api/blog/:id          - Delete blog
 ### Authentication
 
 ```
-POST   /api/auth/login        - Admin login (get JWT token)
+POST   /api/auth/login        - Admin login step 1: emails a 6-digit code
+POST   /api/auth/login/verify - Admin login step 2: code for JWT token
 POST   /api/auth/register     - Register admin (protected)
 ```
 

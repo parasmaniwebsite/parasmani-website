@@ -73,6 +73,11 @@ const layout = (heading, body) => `
   </div>
 `;
 
+const codeBox = (code) => `
+      <p style="margin:0 0 20px;padding:16px;background:#FBF5EF;border:1px solid ${COPPER};border-radius:8px;color:${NAVY};font-size:30px;font-weight:bold;letter-spacing:8px;text-align:center;">
+        ${code}
+      </p>`;
+
 /**
  * Nothing user-supplied is interpolated into these templates — the only dynamic
  * value is the server-generated code — so there is no HTML injection surface.
@@ -84,9 +89,7 @@ export const sendPasswordResetOtp = async ({ to, otp }) => {
       <p style="margin:0 0 20px;color:#374151;font-size:15px;line-height:23px;">
         Use the verification code below to reset your ${APP_NAME} admin password.
       </p>
-      <p style="margin:0 0 20px;padding:16px;background:#FBF5EF;border:1px solid ${COPPER};border-radius:8px;color:${NAVY};font-size:30px;font-weight:bold;letter-spacing:8px;text-align:center;">
-        ${otp}
-      </p>
+      ${codeBox(otp)}
       <p style="margin:0 0 8px;color:#374151;font-size:15px;line-height:23px;">
         The code expires in ${OTP_TTL_MINUTES} minutes and can only be used once.
       </p>
@@ -105,6 +108,38 @@ export const sendPasswordResetOtp = async ({ to, otp }) => {
   return send({
     to,
     subject: `Your ${APP_NAME} password reset code`,
+    html,
+    text,
+  });
+};
+
+/** Second step of the admin login, sent only after a correct password. */
+export const sendLoginCode = async ({ to, code }) => {
+  const html = layout(
+    "Your login code",
+    `
+      <p style="margin:0 0 20px;color:#374151;font-size:15px;line-height:23px;">
+        Enter this code to finish logging in to the ${APP_NAME} admin.
+      </p>
+      ${codeBox(code)}
+      <p style="margin:0 0 8px;color:#374151;font-size:15px;line-height:23px;">
+        The code expires in ${OTP_TTL_MINUTES} minutes and can only be used once. Never share it with anyone.
+      </p>
+      <p style="margin:0;color:#6B7280;font-size:13px;line-height:20px;">
+        If you did not try to log in, someone else knows your password. Change it now with "Forgot password?" on the login page.
+      </p>
+    `,
+  );
+
+  const text = [
+    `Enter this code to finish logging in to the ${APP_NAME} admin: ${code}`,
+    `The code expires in ${OTP_TTL_MINUTES} minutes and can only be used once. Never share it with anyone.`,
+    'If you did not try to log in, someone else knows your password. Change it now with "Forgot password?" on the login page.',
+  ].join("\n\n");
+
+  return send({
+    to,
+    subject: `Your ${APP_NAME} login code`,
     html,
     text,
   });

@@ -15,6 +15,9 @@ export const RESEND_COOLDOWN_MS = 60 * 1000;
 // Ceiling on codes issued to one address per hour.
 export const MAX_OTP_REQUESTS_PER_HOUR = 5;
 
+// Ceiling on login codes emailed to one admin per hour.
+export const MAX_LOGIN_CODES_PER_HOUR = 10;
+
 // Window the user gets to choose a new password after the code is verified.
 export const RESET_TOKEN_TTL_MS = 15 * 60 * 1000;
 
