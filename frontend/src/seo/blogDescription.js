@@ -11,6 +11,7 @@
  * the page unchanged.
  */
 import { stripBlogMarks } from "../utils/blogMarks.js";
+import { BLOG_SHORT_TITLES } from "./blogShortTitles.js";
 
 const MAX_LENGTH = 155;
 const MIN_REAL_DESCRIPTION = 70;
@@ -42,11 +43,12 @@ const shorten = (text) => {
 /* <title> for a post. Google shows roughly the first 60 characters and puts
    the site name beside the result anyway, so " | Parasmani Copper" is added
    only when it still fits; on longer titles it would just push the post's own
-   words out of view. */
+   words out of view. Long titles use their shorter version, if they have one. */
 const MAX_TITLE = 60;
 
 export const blogMetaTitle = (title, brand) => {
-  const own = clean(title);
+  const full = clean(title);
+  const own = BLOG_SHORT_TITLES[full] || full;
   const withBrand = `${own} | ${brand}`;
   return withBrand.length <= MAX_TITLE ? withBrand : own;
 };
