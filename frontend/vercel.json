@@ -3,6 +3,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/assets/Parasmani-HVAC-R-Copper-Tubes-TDS-CCQQeuFV.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/PTP-K-Series-HVAC-R-Copper-Tubes-TDS-CMAwXXn7.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani-HVAC-R-Brochure-2026-CfXJ4GYG.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
       "source": "/hvac-refrigiration",
       "destination": "/hvac-refrigeration",
       "statusCode": 301
