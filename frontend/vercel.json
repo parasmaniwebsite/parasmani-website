@@ -3,6 +3,41 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/assets/Parasmani-Fuel-Gas-Brochure-2026-Cgn-r6_B.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani-HVAC-R-Brochure-2026-CZzyL5C3.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani-HVAC-R-Submittal-2026-B2L3kHfe.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani-Industrial-Brochure-2026-Bo3gtk5s.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani-MGPS-Brochure-2026-Cu1rhGxG.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani-Plumbing-Brochure-2026-CECxd8x3.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/Parasmani_Product_Catalog_2026-DhSsWhbC.pdf",
+      "destination": "/downloads",
+      "statusCode": 301
+    },
+    {
       "source": "/assets/Parasmani-HVAC-R-Copper-Tubes-TDS-CCQQeuFV.pdf",
       "destination": "/downloads",
       "statusCode": 301
