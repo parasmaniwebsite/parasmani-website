@@ -38,7 +38,7 @@ const read = (html, status) => {
   const body = html.slice(html.indexOf("<body")).replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/g, " ");
   return {
     status,
-    title: clean(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? ""),
+    title: clean(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? ""),
     description: metaTag(html, "description"),
     canonical: attr((html.match(/<link\b[^>]*>/g) || []).find((t) => attr(t, "rel") === "canonical") || "", "href"),
     robots: metaTag(html, "robots"),
