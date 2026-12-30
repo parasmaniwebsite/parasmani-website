@@ -32,6 +32,7 @@ import ProductHeroActions from "../../components/ProductHeroActions";
 import View3DButton from "../../components/product3d/View3DButton";
 import { faqs } from "./straightCopperTube/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* Module scope and exported so seo/schema.js can emit these as FAQPage
    markup from the same array the accordion renders -- structured data must
@@ -480,6 +481,8 @@ const StraightCopperTube = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedGuides page="/straight-copper-tubes" />
 
             {/* 12. GET STARTED / BOTTOM CALL OUT BANNER */}
             <section className="bg-[#FBFBFB] pt-10 lg:pt-15 pb-0 lg:pb-24 overflow-hidden relative min-h-none lg:min-h-[480px] flex items-center">

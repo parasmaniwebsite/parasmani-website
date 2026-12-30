@@ -12,6 +12,7 @@ import { motion } from "framer-motion";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
+import RelatedGuides from "../../components/RelatedGuides";
 
 const SELECTION_GUIDE_DATA = [
     {
@@ -566,6 +567,8 @@ const HvacRefrigiration = () => {
 
             {/* 10. FAQ ACCORDION SECTION */}
             <FAQSection />
+
+            <RelatedGuides page="/hvac-refrigeration" />
 
             {/* 11. PERSISTENT FOOTER STRIP */}
             <HVACGetStartedFooter />

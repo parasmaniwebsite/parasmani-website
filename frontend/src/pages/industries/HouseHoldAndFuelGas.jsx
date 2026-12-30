@@ -7,6 +7,7 @@ import FAQSectionHouseHold from "./HouseHoldAndFuelGas/FAQSectionHouseHold";
 import HouseHoldFooter from "./HouseHoldAndFuelGas/HouseHoldFooter";
 import { useNavigate } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
+import RelatedGuides from "../../components/RelatedGuides";
 
 const HouseHoldAndFuelGas = () => {
   const navigate = useNavigate();
@@ -65,6 +66,8 @@ const HouseHoldAndFuelGas = () => {
 
       {/* 8 */}
       <FAQSectionHouseHold />
+
+      <RelatedGuides page="/household-fuel-gas" />
 
       {/* 9 */}
       <HouseHoldFooter />

@@ -26,6 +26,7 @@ import ProductHeroActions from "../../components/ProductHeroActions";
 import View3DButton from "../../components/product3d/View3DButton";
 import { faqs } from "./pancake/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* Module scope and exported so seo/schema.js can emit these as FAQPage
    markup from the same array the accordion renders -- structured data must
@@ -392,6 +393,8 @@ const PancakeCoil = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedGuides page="/pancake-copper-coil" />
 
             {/* 11. GET STARTED SECTION */}
             <section className="bg-[#FBFBFB] pt-12 lg:pt-4 pb-12 lg:pb-24 overflow-hidden relative min-h-none lg:min-h-[480px] flex items-center">

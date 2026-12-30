@@ -11,6 +11,7 @@ import { roundUp3, calcWeightPerMeter } from "./utils/copperWeight";
 import TubeCrossSection from "./utils/TubeCrossSection";
 import WeightChartSection from "./weightCalculator/WeightChartSection";
 import WeightFAQSection from "./weightCalculator/WeightFAQSection";
+import RelatedGuides from "../components/RelatedGuides";
 
 // ─── Global button styles injected once ──────────────────────────────────────
 const BTN_STYLES = `
@@ -617,6 +618,7 @@ export default function CopperTubeWeightCalculator() {
             {/* Reference chart and FAQs: readable text for search and AI tools */}
             <WeightChartSection />
             <WeightFAQSection />
+            <RelatedGuides page="/weight-calculator" />
         </div>
     );
 }

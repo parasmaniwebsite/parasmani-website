@@ -34,6 +34,7 @@ import path from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { slimBlogList } from "../src/seo/blogList.js";
+import { RELATED_GUIDE_SLUGS } from "../src/content/relatedGuides.js";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
@@ -196,6 +197,11 @@ const main = async () => {
   const blogs = await fetchBlogs();
   // Post cards for the homepage and under each post, so they link the posts.
   const blogList = blogs ? slimBlogList(blogs) : null;
+  if (blogs) {
+    const dead = RELATED_GUIDE_SLUGS.filter((slug) => !blogs.some((b) => b.slug === slug));
+    if (dead.length)
+      console.warn(`[prerender] WARNING: content/relatedGuides.js links to missing posts:\n  ${dead.join("\n  ")}`);
+  }
 
   // Every route in pageMeta except the noindex admin screens.
   const routes = Object.keys(pageMeta).filter((r) => !pageMeta[r].noindex);

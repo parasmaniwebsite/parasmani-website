@@ -25,6 +25,7 @@ import { useNavigate } from "react-router-dom";
 import ProductHeroActions from "../../components/ProductHeroActions";
 import { faqs } from "./copperFittings/faqData";
 import useSiteContent from "../../content/useSiteContent.js";
+import RelatedGuides from "../../components/RelatedGuides";
 
 /* Module scope and exported so seo/schema.js can emit these as FAQPage
    markup from the same array the accordion renders -- structured data must
@@ -406,6 +407,8 @@ const CopperFittings = () => {
           </div>
         </div>
       </section>
+
+      <RelatedGuides page="/copper-fittings" />
 
       {/* 12. GET STARTED / BOTTOM BANNER */}
       <section className="bg-[#FBFBFB] pt-12 lg:pt-4 pb-0 lg:pb-24 overflow-hidden relative min-h-none lg:min-h-[480px] flex items-center">

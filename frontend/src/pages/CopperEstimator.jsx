@@ -4,6 +4,7 @@ import api from "../utils/serviceAPI";
 import { leadSource } from "../utils/leadSource";
 import { track, whatsappLink } from "../utils/analytics";
 import heroImg from "../assets/tools/copperEstimator/estimator-hero.webp";
+import RelatedGuides from "../components/RelatedGuides";
 
 /* ────────────────────────────────────────────────────────────
    HVAC Copper Estimator — cloned from the standalone mock.
@@ -1281,6 +1282,7 @@ const CopperEstimator = () => {
                     </div>
                 )}
             </div>
+            <RelatedGuides page="/copper-estimator" />
         </div>
     );
 };

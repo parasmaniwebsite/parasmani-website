@@ -7,6 +7,7 @@ import PlumbingFAQ from "./PlumbingAndWaterSupply/PlumbingFAQ";
 import PlumbingFooter from "./PlumbingAndWaterSupply/PlumbingFooter";
 import { useNavigate } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
+import RelatedGuides from "../../components/RelatedGuides";
 const PlumbingAndWaterSupply = () => {
   const navigate = useNavigate();
   return (
@@ -64,6 +65,8 @@ const PlumbingAndWaterSupply = () => {
 
       {/* 8 */}
       <PlumbingFAQ />
+
+      <RelatedGuides page="/plumbing-water-supply" />
 
       {/* 9 */}
       <PlumbingFooter />

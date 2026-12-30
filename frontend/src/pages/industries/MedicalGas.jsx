@@ -10,6 +10,7 @@ import FAQSection from "./medicalGas/FAQSectionMedicalGas";
 import MedicalGasFooter from "./medicalGas/MedicalGasFooter";
 import { useNavigate } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
+import RelatedGuides from "../../components/RelatedGuides";
 
 const MedicalGas = () => {
   const navigate = useNavigate()
@@ -78,6 +79,8 @@ const MedicalGas = () => {
 
       {/* 10. FAQ ACCORDION */}
       <FAQSection />
+
+      <RelatedGuides page="/medical-gas" />
 
       {/* 11. PERSISTENT FOOTER STRIP */}
       <MedicalGasFooter />

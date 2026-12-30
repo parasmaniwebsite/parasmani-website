@@ -7,6 +7,7 @@ import IndustrialFAQ from "./IndustrialAndProcessApplications/IndustrialFAQ";
 import IndustrialFooter from "./IndustrialAndProcessApplications/IndustrialFooter";
 import { useNavigate } from "react-router-dom";
 import WhatWeSupplySection from "../../components/WhatWeSupplySection";
+import RelatedGuides from "../../components/RelatedGuides";
 
 const IndustrialAndProcessApplications = () => {
   const navigate = useNavigate();
@@ -221,6 +222,8 @@ const IndustrialAndProcessApplications = () => {
 
       {/* 9 */}
       <IndustrialFAQ />
+
+      <RelatedGuides page="/industrial-process-application" />
 
       {/* 10 */}
       <IndustrialFooter />

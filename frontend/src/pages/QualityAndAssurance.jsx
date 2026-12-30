@@ -28,6 +28,7 @@ import testingAndInspectionhover4 from "../assets/about/qualityAssurance/testing
 import testingAndInspectionhover5 from "../assets/about/qualityAssurance/testingAndInspectionhover5.webp";
 import testingAndInspectionhover6 from "../assets/about/qualityAssurance/testingAndInspectionhover6.webp";
 import testingAndInspectionhover7 from "../assets/about/qualityAssurance/testingAndInspectionhover7.webp";
+import RelatedGuides from "../components/RelatedGuides";
 
 const processContainerVariants = {
   hidden: {},
@@ -484,6 +485,8 @@ const QualityAndAssurance = () => {
           </div>
         </div>
       </section>
+
+      <RelatedGuides page="/quality" />
     </div>
   );
 };
