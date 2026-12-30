@@ -93,8 +93,8 @@ export default function ApplicationsSection() {
             Important Installation Note — Brazing Rod Specification
           </h3>
           <p className="text-[14px] font-normal leading-[1.6] text-[#18234D]/80 max-w-[1020px] mx-auto">
-            Copper gas joints must be brazed with a silver-based alloy of
-            minimum 45% silver content (e.g. BAg-7 or equivalent).
+            Use a silver brazing alloy without phosphorus (e.g. BAg-7), and
+            follow your gas company's specification.
             Phosphor–copper rod (BCuP series) must not be used on gas piping —
             it is for HVAC refrigerant joints only. Always purge with nitrogen
             during brazing to prevent internal oxidation scale. All gas

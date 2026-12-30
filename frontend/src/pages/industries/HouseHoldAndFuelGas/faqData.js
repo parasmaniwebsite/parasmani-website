@@ -21,7 +21,7 @@ export const FAQ_DATA = [
 {
   id: "faq-3",
   question: "What brazing rod should I use for copper gas joints?",
-  answer: "Gas joints must be brazed with a silver-based brazing alloy with a minimum 45% silver content — typically BAg-7 or a similar high-silver alloy. Phosphor-copper brazing rod (BCuP-2, BCuP-5) must never be used for gas piping. Phosphor-copper is fine for HVAC refrigerant joints, but is not approved for gas applications. Always purge the pipe with dry nitrogen during brazing to prevent internal oxidation scale, which can contaminate the gas supply and block regulators."
+  answer: "Use a silver brazing alloy without phosphorus (e.g. BAg-7), and follow your gas company's specification. Phosphor-copper brazing rod (BCuP-2, BCuP-5) must never be used for gas piping. Phosphor-copper is fine for HVAC refrigerant joints, but is not approved for gas applications. Always purge the pipe with dry nitrogen during brazing to prevent internal oxidation scale, which can contaminate the gas supply and block regulators."
 },
 {
   id: "faq-4",
